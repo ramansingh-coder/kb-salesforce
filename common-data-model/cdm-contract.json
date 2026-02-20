@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Contract",
+  "description": "Canonical schema for a contract entity. Represents a formal agreement between parties, typically tied to an account.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the contract record"
+    },
+    "account_id": {
+      "type": "string",
+      "description": "ID of the account associated with this contract"
+    },
+    "contract_number": {
+      "type": "string",
+      "description": "System-generated or user-assigned contract number"
+    },
+    "status": {
+      "type": "string",
+      "description": "Current status of the contract (e.g., draft, in_approval, activated, terminated, expired)"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the contract term begins"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the contract term ends"
+    },
+    "contract_term_months": {
+      "type": "integer",
+      "description": "Duration of the contract in months"
+    },
+    "billing_address": {
+      "type": "object",
+      "description": "Billing address associated with the contract",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address including suite/unit number"
+        },
+        "city": {
+          "type": "string",
+          "description": "City or locality name"
+        },
+        "state": {
+          "type": "string",
+          "description": "State, province, or region"
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or ZIP code"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO country code"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude coordinate"
+        }
+      }
+    },
+    "shipping_address": {
+      "type": "object",
+      "description": "Shipping address associated with the contract",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address including suite/unit number"
+        },
+        "city": {
+          "type": "string",
+          "description": "City or locality name"
+        },
+        "state": {
+          "type": "string",
+          "description": "State, province, or region"
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or ZIP code"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO country code"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude coordinate"
+        }
+      }
+    },
+    "company_signer_id": {
+      "type": "string",
+      "description": "ID of the user who signed on behalf of the company"
+    },
+    "company_signed_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the company representative signed the contract"
+    },
+    "customer_signer_id": {
+      "type": "string",
+      "description": "ID of the contact who signed on behalf of the customer"
+    },
+    "customer_signer_title": {
+      "type": "string",
+      "description": "Job title of the customer signer"
+    },
+    "customer_signed_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the customer signed the contract"
+    },
+    "special_terms": {
+      "type": "string",
+      "description": "Special terms or conditions appended to the contract"
+    },
+    "description": {
+      "type": "string",
+      "description": "Free-text description of the contract"
+    },
+    "activated_by_id": {
+      "type": "string",
+      "description": "ID of the user who activated the contract"
+    },
+    "activated_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the contract was activated"
+    },
+    "owner_expiration_notice_days": {
+      "type": "integer",
+      "description": "Number of days before expiration to notify the owner"
+    },
+    "price_book_id": {
+      "type": "string",
+      "description": "ID of the price book associated with this contract"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "ID of the user who owns this contract"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified"
+    }
+  },
+  "required": [
+    "account_id"
+  ]
+}

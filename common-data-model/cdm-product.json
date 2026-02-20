@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Product",
+  "description": "Canonical schema for a product entity. Represents items or services offered for sale in the product catalog.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the product record"
+    },
+    "product_name": {
+      "type": "string",
+      "description": "Name of the product or service"
+    },
+    "product_code": {
+      "type": "string",
+      "description": "Internal code or reference number for the product"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the product or service"
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Whether the product is currently active and available for use"
+    },
+    "product_family": {
+      "type": "string",
+      "description": "Product family or category grouping"
+    },
+    "sku": {
+      "type": "string",
+      "description": "Stock Keeping Unit identifier"
+    },
+    "quantity_unit_of_measure": {
+      "type": "string",
+      "description": "Unit of measure for the product quantity (e.g., each, license, hour)"
+    },
+    "external_id": {
+      "type": "string",
+      "description": "Identifier from an external system for integration purposes"
+    },
+    "display_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL for the product detail page or image"
+    },
+    "is_archived": {
+      "type": "boolean",
+      "description": "Whether the product has been archived/retired"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified"
+    }
+  },
+  "required": [
+    "product_name"
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Order",
+  "description": "Canonical schema for an order entity. Represents a confirmed request to purchase products or services, typically linked to an account and contract.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the order record"
+    },
+    "order_number": {
+      "type": "string",
+      "description": "System-generated order number for reference"
+    },
+    "order_name": {
+      "type": "string",
+      "description": "User-assigned name or title for the order"
+    },
+    "account_id": {
+      "type": "string",
+      "description": "ID of the account placing the order"
+    },
+    "contract_id": {
+      "type": "string",
+      "description": "ID of the contract associated with this order"
+    },
+    "opportunity_id": {
+      "type": "string",
+      "description": "ID of the opportunity that originated this order"
+    },
+    "price_book_id": {
+      "type": "string",
+      "description": "ID of the price book used for this order"
+    },
+    "original_order_id": {
+      "type": "string",
+      "description": "ID of the original order (for reduction or amendment orders)"
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when the order takes effect"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when the order term ends"
+    },
+    "status": {
+      "type": "string",
+      "description": "Current status of the order (e.g., draft, activated, completed, cancelled)"
+    },
+    "order_type": {
+      "type": "string",
+      "description": "Classification of the order (e.g., new, renewal, amendment)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Free-text description or notes about the order"
+    },
+    "is_reduction_order": {
+      "type": "boolean",
+      "description": "Whether this order reduces quantities or amounts from an original order"
+    },
+    "billing_address": {
+      "type": "object",
+      "description": "Billing address for the order",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address including suite/unit number"
+        },
+        "city": {
+          "type": "string",
+          "description": "City or locality name"
+        },
+        "state": {
+          "type": "string",
+          "description": "State, province, or region"
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or ZIP code"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO country code"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude coordinate"
+        }
+      }
+    },
+    "shipping_address": {
+      "type": "object",
+      "description": "Shipping address for the order",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address including suite/unit number"
+        },
+        "city": {
+          "type": "string",
+          "description": "City or locality name"
+        },
+        "state": {
+          "type": "string",
+          "description": "State, province, or region"
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or ZIP code"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO country code"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude coordinate"
+        }
+      }
+    },
+    "bill_to_contact_id": {
+      "type": "string",
+      "description": "ID of the contact to bill"
+    },
+    "ship_to_contact_id": {
+      "type": "string",
+      "description": "ID of the contact to ship to"
+    },
+    "po_number": {
+      "type": "string",
+      "description": "Customer purchase order number"
+    },
+    "po_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the customer purchase order"
+    },
+    "order_reference_number": {
+      "type": "string",
+      "description": "External reference number for the order"
+    },
+    "total_amount": {
+      "type": "number",
+      "description": "Total monetary value of the order"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "ID of the user who owns this order"
+    },
+    "activated_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the order was activated"
+    },
+    "activated_by_id": {
+      "type": "string",
+      "description": "ID of the user who activated the order"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified"
+    }
+  },
+  "required": [
+    "account_id",
+    "effective_date",
+    "status",
+    "price_book_id"
+  ]
+}

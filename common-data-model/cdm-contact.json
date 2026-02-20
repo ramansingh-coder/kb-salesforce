@@ -1,0 +1,187 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Contact",
+  "description": "Canonical schema for a contact entity. Represents an individual person associated with an account or organization.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the contact record"
+    },
+    "account_id": {
+      "type": "string",
+      "description": "ID of the account this contact belongs to"
+    },
+    "first_name": {
+      "type": "string",
+      "description": "First (given) name of the contact"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Last (family) name of the contact"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Full display name of the contact (typically first + last)"
+    },
+    "salutation": {
+      "type": "string",
+      "description": "Honorific or title prefix (e.g., Mr., Ms., Dr.)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Job title or position of the contact"
+    },
+    "department": {
+      "type": "string",
+      "description": "Department within the organization"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Primary email address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Primary business phone number"
+    },
+    "mobile_phone": {
+      "type": "string",
+      "description": "Mobile or cellular phone number"
+    },
+    "home_phone": {
+      "type": "string",
+      "description": "Home phone number"
+    },
+    "other_phone": {
+      "type": "string",
+      "description": "Alternate or secondary phone number"
+    },
+    "fax": {
+      "type": "string",
+      "description": "Fax number"
+    },
+    "assistant_name": {
+      "type": "string",
+      "description": "Name of the contact's assistant"
+    },
+    "assistant_phone": {
+      "type": "string",
+      "description": "Phone number of the contact's assistant"
+    },
+    "reports_to_id": {
+      "type": "string",
+      "description": "ID of the contact this person reports to (for org chart hierarchy)"
+    },
+    "mailing_address": {
+      "type": "object",
+      "description": "Primary mailing address of the contact",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address including suite/unit number"
+        },
+        "city": {
+          "type": "string",
+          "description": "City or locality name"
+        },
+        "state": {
+          "type": "string",
+          "description": "State, province, or region"
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or ZIP code"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO country code"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude coordinate"
+        }
+      }
+    },
+    "other_address": {
+      "type": "object",
+      "description": "Alternate or secondary address of the contact",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address including suite/unit number"
+        },
+        "city": {
+          "type": "string",
+          "description": "City or locality name"
+        },
+        "state": {
+          "type": "string",
+          "description": "State, province, or region"
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or ZIP code"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO country code"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude coordinate"
+        }
+      }
+    },
+    "lead_source": {
+      "type": "string",
+      "description": "Original source of the contact (e.g., web, referral, trade show)"
+    },
+    "birthdate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of birth of the contact"
+    },
+    "description": {
+      "type": "string",
+      "description": "Free-text description or notes about the contact"
+    },
+    "email_opt_out": {
+      "type": "boolean",
+      "description": "Whether the contact has opted out of email communications"
+    },
+    "fax_opt_out": {
+      "type": "boolean",
+      "description": "Whether the contact has opted out of fax communications"
+    },
+    "do_not_call": {
+      "type": "boolean",
+      "description": "Whether the contact should not be contacted by phone"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "ID of the user who owns this contact"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified"
+    }
+  },
+  "required": [
+    "last_name"
+  ]
+}

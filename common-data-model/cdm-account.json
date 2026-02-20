@@ -1,0 +1,182 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Account",
+  "description": "Canonical schema for an account (company/organization) entity. Represents businesses, partners, competitors, or any organization tracked in the system.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the account record"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Name of the company or organization"
+    },
+    "account_type": {
+      "type": "string",
+      "description": "Classification of the account (e.g., customer, prospect, partner, competitor)"
+    },
+    "parent_account_id": {
+      "type": "string",
+      "description": "ID of the parent account for account hierarchies"
+    },
+    "billing_address": {
+      "type": "object",
+      "description": "Primary billing address for the account",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address including suite/unit number"
+        },
+        "city": {
+          "type": "string",
+          "description": "City or locality name"
+        },
+        "state": {
+          "type": "string",
+          "description": "State, province, or region"
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or ZIP code"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO country code"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude coordinate"
+        }
+      }
+    },
+    "shipping_address": {
+      "type": "object",
+      "description": "Primary shipping address for the account",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address including suite/unit number"
+        },
+        "city": {
+          "type": "string",
+          "description": "City or locality name"
+        },
+        "state": {
+          "type": "string",
+          "description": "State, province, or region"
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or ZIP code"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO country code"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude coordinate"
+        }
+      }
+    },
+    "phone": {
+      "type": "string",
+      "description": "Primary phone number for the account"
+    },
+    "fax": {
+      "type": "string",
+      "description": "Fax number for the account"
+    },
+    "account_number": {
+      "type": "string",
+      "description": "User-assigned account number or reference code"
+    },
+    "website_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of the company website"
+    },
+    "sic_code": {
+      "type": "string",
+      "description": "Standard Industrial Classification code"
+    },
+    "industry": {
+      "type": "string",
+      "description": "Industry sector the account operates in"
+    },
+    "annual_revenue": {
+      "type": "number",
+      "description": "Estimated annual revenue of the account"
+    },
+    "employee_count": {
+      "type": "integer",
+      "description": "Approximate number of employees"
+    },
+    "ownership_type": {
+      "type": "string",
+      "description": "Ownership structure (e.g., public, private, subsidiary, government)"
+    },
+    "ticker_symbol": {
+      "type": "string",
+      "description": "Stock ticker symbol for publicly traded companies"
+    },
+    "description": {
+      "type": "string",
+      "description": "Free-text description of the account"
+    },
+    "rating": {
+      "type": "string",
+      "description": "Account rating or classification (e.g., hot, warm, cold)"
+    },
+    "site": {
+      "type": "string",
+      "description": "Information about the account location (e.g., headquarters, branch)"
+    },
+    "account_source": {
+      "type": "string",
+      "description": "Source or origin of the account record (e.g., web, referral, trade show)"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "ID of the user who owns this account"
+    },
+    "duns_number": {
+      "type": "string",
+      "description": "Dun & Bradstreet Data Universal Numbering System identifier"
+    },
+    "naics_code": {
+      "type": "string",
+      "description": "North American Industry Classification System code"
+    },
+    "tradestyle": {
+      "type": "string",
+      "description": "Trade name or DBA (doing business as) name"
+    },
+    "year_started": {
+      "type": "string",
+      "description": "Year the company was founded or started"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified"
+    }
+  },
+  "required": [
+    "company_name"
+  ]
+}

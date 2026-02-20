@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Case",
+  "description": "Canonical schema for a case (support ticket) entity. Represents a customer issue, question, or feedback item that needs to be tracked and resolved.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the case record"
+    },
+    "case_number": {
+      "type": "string",
+      "description": "System-generated case number for reference"
+    },
+    "contact_id": {
+      "type": "string",
+      "description": "ID of the contact who reported the case"
+    },
+    "account_id": {
+      "type": "string",
+      "description": "ID of the account associated with this case"
+    },
+    "asset_id": {
+      "type": "string",
+      "description": "ID of the asset related to this case"
+    },
+    "parent_case_id": {
+      "type": "string",
+      "description": "ID of the parent case for case hierarchies"
+    },
+    "supplied_name": {
+      "type": "string",
+      "description": "Name provided by the person who submitted the case (e.g., via web form)"
+    },
+    "supplied_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email address provided by the person who submitted the case"
+    },
+    "supplied_phone": {
+      "type": "string",
+      "description": "Phone number provided by the person who submitted the case"
+    },
+    "supplied_company": {
+      "type": "string",
+      "description": "Company name provided by the person who submitted the case"
+    },
+    "case_type": {
+      "type": "string",
+      "description": "Classification of the case (e.g., question, problem, feature_request)"
+    },
+    "status": {
+      "type": "string",
+      "description": "Current status of the case (e.g., new, working, escalated, closed)"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason or root cause classification for the case"
+    },
+    "origin": {
+      "type": "string",
+      "description": "Channel through which the case was created (e.g., phone, email, web)"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Brief summary or title of the case"
+    },
+    "priority": {
+      "type": "string",
+      "description": "Priority level of the case (e.g., low, medium, high, critical)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the issue or request"
+    },
+    "is_closed": {
+      "type": "boolean",
+      "description": "Whether the case has been closed"
+    },
+    "closed_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the case was closed"
+    },
+    "is_escalated": {
+      "type": "boolean",
+      "description": "Whether the case has been escalated"
+    },
+    "comments": {
+      "type": "string",
+      "description": "Internal comments or notes on the case"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "ID of the user or queue that owns this case"
+    },
+    "entitlement_id": {
+      "type": "string",
+      "description": "ID of the entitlement (support agreement) associated with this case"
+    },
+    "service_contract_id": {
+      "type": "string",
+      "description": "ID of the service contract associated with this case"
+    },
+    "sla_start_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the SLA clock started"
+    },
+    "sla_exit_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the case exited the SLA process"
+    },
+    "milestone_status": {
+      "type": "string",
+      "description": "Current milestone status for entitlement processes"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified"
+    }
+  },
+  "required": []
+}

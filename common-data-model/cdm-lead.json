@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Lead",
+  "description": "Canonical schema for a lead entity. Represents a prospective customer or person who has expressed interest but has not yet been qualified and converted into a contact/account/opportunity.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the lead record"
+    },
+    "first_name": {
+      "type": "string",
+      "description": "First (given) name of the lead"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Last (family) name of the lead"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Full display name of the lead (typically first + last)"
+    },
+    "salutation": {
+      "type": "string",
+      "description": "Honorific or title prefix (e.g., Mr., Ms., Dr.)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Job title or position of the lead"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Name of the company or organization the lead belongs to"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Primary email address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Primary phone number"
+    },
+    "mobile_phone": {
+      "type": "string",
+      "description": "Mobile or cellular phone number"
+    },
+    "fax": {
+      "type": "string",
+      "description": "Fax number"
+    },
+    "website_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of the lead's company website"
+    },
+    "address": {
+      "type": "object",
+      "description": "Primary address of the lead",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address including suite/unit number"
+        },
+        "city": {
+          "type": "string",
+          "description": "City or locality name"
+        },
+        "state": {
+          "type": "string",
+          "description": "State, province, or region"
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or ZIP code"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO country code"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude coordinate"
+        }
+      }
+    },
+    "description": {
+      "type": "string",
+      "description": "Free-text description or notes about the lead"
+    },
+    "lead_source": {
+      "type": "string",
+      "description": "Source or origin of the lead (e.g., web, referral, trade show)"
+    },
+    "status": {
+      "type": "string",
+      "description": "Current status of the lead (e.g., open, contacted, qualified, unqualified, converted)"
+    },
+    "industry": {
+      "type": "string",
+      "description": "Industry sector of the lead's company"
+    },
+    "rating": {
+      "type": "string",
+      "description": "Rating or quality score of the lead (e.g., hot, warm, cold)"
+    },
+    "annual_revenue": {
+      "type": "number",
+      "description": "Estimated annual revenue of the lead's company"
+    },
+    "employee_count": {
+      "type": "integer",
+      "description": "Approximate number of employees at the lead's company"
+    },
+    "is_converted": {
+      "type": "boolean",
+      "description": "Whether the lead has been converted to a contact/account/opportunity"
+    },
+    "converted_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the lead was converted"
+    },
+    "converted_account_id": {
+      "type": "string",
+      "description": "ID of the account created or selected during lead conversion"
+    },
+    "converted_contact_id": {
+      "type": "string",
+      "description": "ID of the contact created during lead conversion"
+    },
+    "converted_opportunity_id": {
+      "type": "string",
+      "description": "ID of the opportunity created during lead conversion"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "ID of the user who owns this lead"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified"
+    }
+  },
+  "required": [
+    "last_name",
+    "company_name"
+  ]
+}

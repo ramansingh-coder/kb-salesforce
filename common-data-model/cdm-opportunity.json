@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Opportunity",
+  "description": "Canonical schema for an opportunity (deal) entity. Represents a potential revenue-generating event or sales deal being tracked through a pipeline.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the opportunity record"
+    },
+    "account_id": {
+      "type": "string",
+      "description": "ID of the account associated with this opportunity"
+    },
+    "deal_name": {
+      "type": "string",
+      "description": "Name or title of the deal/opportunity"
+    },
+    "description": {
+      "type": "string",
+      "description": "Free-text description of the opportunity"
+    },
+    "stage": {
+      "type": "string",
+      "description": "Current stage of the opportunity in the sales pipeline"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Total monetary value of the opportunity"
+    },
+    "probability_percent": {
+      "type": "number",
+      "description": "Estimated probability of closing the deal (0-100)"
+    },
+    "expected_revenue": {
+      "type": "number",
+      "description": "Calculated expected revenue (amount multiplied by probability)"
+    },
+    "quantity": {
+      "type": "number",
+      "description": "Total quantity of items in the opportunity"
+    },
+    "close_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Expected or actual close date of the deal"
+    },
+    "deal_type": {
+      "type": "string",
+      "description": "Type of deal (e.g., new_business, existing_business, renewal)"
+    },
+    "next_step": {
+      "type": "string",
+      "description": "Description of the next action to advance the deal"
+    },
+    "lead_source": {
+      "type": "string",
+      "description": "Original source that generated this opportunity"
+    },
+    "is_closed": {
+      "type": "boolean",
+      "description": "Whether the opportunity has reached a closed stage"
+    },
+    "is_won": {
+      "type": "boolean",
+      "description": "Whether the opportunity was won (closed-won)"
+    },
+    "forecast_category": {
+      "type": "string",
+      "description": "Forecast classification (e.g., pipeline, best_case, commit, closed)"
+    },
+    "campaign_id": {
+      "type": "string",
+      "description": "ID of the primary campaign associated with this opportunity"
+    },
+    "has_line_items": {
+      "type": "boolean",
+      "description": "Whether the opportunity has associated line items/products"
+    },
+    "price_book_id": {
+      "type": "string",
+      "description": "ID of the price book used for this opportunity"
+    },
+    "contact_id": {
+      "type": "string",
+      "description": "ID of the primary contact associated with this opportunity"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "ID of the user who owns this opportunity"
+    },
+    "fiscal_quarter": {
+      "type": "integer",
+      "description": "Fiscal quarter in which the close date falls (1-4)"
+    },
+    "fiscal_year": {
+      "type": "integer",
+      "description": "Fiscal year in which the close date falls"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified"
+    }
+  },
+  "required": [
+    "deal_name",
+    "stage",
+    "close_date"
+  ]
+}
