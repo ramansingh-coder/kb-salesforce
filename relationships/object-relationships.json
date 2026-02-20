@@ -1,0 +1,373 @@
+{
+  "metadata": {
+    "description": "Salesforce object relationships for the 10 core objects: Account, Contact, Opportunity, Contract, Lead, Case, Product2, PricebookEntry, Order, Campaign",
+    "version": "1.0",
+    "last_updated": "2026-02-20",
+    "salesforce_api_version": "60.0"
+  },
+  "relationships": [
+    {
+      "parent": "Account",
+      "child": "Contact",
+      "relationship_name": "Contacts",
+      "foreign_key": "AccountId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "An Account can have many Contacts. Contacts can exist without an Account."
+    },
+    {
+      "parent": "Account",
+      "child": "Opportunity",
+      "relationship_name": "Opportunities",
+      "foreign_key": "AccountId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "An Account can have many Opportunities. Opportunities can exist without an Account."
+    },
+    {
+      "parent": "Account",
+      "child": "Contract",
+      "relationship_name": "Contracts",
+      "foreign_key": "AccountId",
+      "type": "lookup",
+      "required": true,
+      "cascade_delete": false,
+      "description": "An Account can have many Contracts. AccountId is required on Contract."
+    },
+    {
+      "parent": "Account",
+      "child": "Case",
+      "relationship_name": "Cases",
+      "foreign_key": "AccountId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "An Account can have many Cases. Cases can exist without an Account."
+    },
+    {
+      "parent": "Account",
+      "child": "Order",
+      "relationship_name": "Orders",
+      "foreign_key": "AccountId",
+      "type": "lookup",
+      "required": true,
+      "cascade_delete": false,
+      "description": "An Account can have many Orders. AccountId is required on Order."
+    },
+    {
+      "parent": "Account",
+      "child": "Account",
+      "relationship_name": "ChildAccounts",
+      "foreign_key": "ParentId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "Self-referencing hierarchy. An Account can have a parent Account, enabling account hierarchies."
+    },
+    {
+      "parent": "Contact",
+      "child": "Case",
+      "relationship_name": "Cases",
+      "foreign_key": "ContactId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "A Contact can have many Cases. Cases can exist without a Contact."
+    },
+    {
+      "parent": "Contact",
+      "child": "Opportunity",
+      "relationship_name": "OpportunityContactRoles",
+      "foreign_key": null,
+      "type": "junction",
+      "required": false,
+      "cascade_delete": false,
+      "junction_object": "OpportunityContactRole",
+      "junction_fields": {
+        "contact_field": "ContactId",
+        "opportunity_field": "OpportunityId",
+        "role_field": "Role",
+        "is_primary_field": "IsPrimary"
+      },
+      "description": "Many-to-many relationship between Contact and Opportunity via OpportunityContactRole junction object."
+    },
+    {
+      "parent": "Contact",
+      "child": "Contract",
+      "relationship_name": "ContractsCustomerSigned",
+      "foreign_key": "CustomerSignedId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "The Contact who signed the contract on behalf of the customer."
+    },
+    {
+      "parent": "Contact",
+      "child": "Contract",
+      "relationship_name": "ContractsCompanySigned",
+      "foreign_key": "CompanySignedId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "The Contact who signed the contract on behalf of the company (your organization)."
+    },
+    {
+      "parent": "Contact",
+      "child": "Order",
+      "relationship_name": "OrdersBillTo",
+      "foreign_key": "BillToContactId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "The Contact designated as the bill-to contact on the Order."
+    },
+    {
+      "parent": "Contact",
+      "child": "Order",
+      "relationship_name": "OrdersShipTo",
+      "foreign_key": "ShipToContactId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "The Contact designated as the ship-to contact on the Order."
+    },
+    {
+      "parent": "Contact",
+      "child": "Order",
+      "relationship_name": "OrdersCustomerAuthorizedBy",
+      "foreign_key": "CustomerAuthorizedById",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "The Contact who authorized the Order on behalf of the customer."
+    },
+    {
+      "parent": "Contact",
+      "child": "Order",
+      "relationship_name": "OrdersCompanyAuthorizedBy",
+      "foreign_key": "CompanyAuthorizedById",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "The Contact who authorized the Order on behalf of the company (your organization)."
+    },
+    {
+      "parent": "Contact",
+      "child": "Contact",
+      "relationship_name": "DirectReports",
+      "foreign_key": "ReportsToId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "Self-referencing relationship. A Contact can report to another Contact, enabling org chart hierarchies."
+    },
+    {
+      "parent": "Opportunity",
+      "child": "Order",
+      "relationship_name": "Orders",
+      "foreign_key": "OpportunityId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "An Opportunity can have many Orders. Links an Order back to the originating Opportunity."
+    },
+    {
+      "parent": "Campaign",
+      "child": "Opportunity",
+      "relationship_name": "Opportunities",
+      "foreign_key": "CampaignId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "The primary Campaign that sourced/influenced the Opportunity."
+    },
+    {
+      "parent": "Contract",
+      "child": "Order",
+      "relationship_name": "Orders",
+      "foreign_key": "ContractId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "A Contract can have many Orders. Links an Order to its governing Contract."
+    },
+    {
+      "parent": "Product2",
+      "child": "PricebookEntry",
+      "relationship_name": "PricebookEntries",
+      "foreign_key": "Product2Id",
+      "type": "lookup",
+      "required": true,
+      "cascade_delete": true,
+      "description": "A Product can have many PricebookEntries (one per Pricebook). Product2Id is required."
+    },
+    {
+      "parent": "Pricebook2",
+      "child": "PricebookEntry",
+      "relationship_name": "PricebookEntries",
+      "foreign_key": "Pricebook2Id",
+      "type": "lookup",
+      "required": true,
+      "cascade_delete": true,
+      "description": "A Pricebook can have many PricebookEntries (one per Product). Pricebook2Id is required."
+    },
+    {
+      "parent": "Pricebook2",
+      "child": "Opportunity",
+      "relationship_name": "Opportunities",
+      "foreign_key": "Pricebook2Id",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "An Opportunity can be associated with a Pricebook to determine pricing for its line items."
+    },
+    {
+      "parent": "Pricebook2",
+      "child": "Order",
+      "relationship_name": "Orders",
+      "foreign_key": "Pricebook2Id",
+      "type": "lookup",
+      "required": true,
+      "cascade_delete": false,
+      "description": "An Order must be associated with a Pricebook. Pricebook2Id is required on Order."
+    },
+    {
+      "parent": "Campaign",
+      "child": "Lead",
+      "relationship_name": "CampaignMembers",
+      "foreign_key": null,
+      "type": "junction",
+      "required": false,
+      "cascade_delete": false,
+      "junction_object": "CampaignMember",
+      "junction_fields": {
+        "campaign_field": "CampaignId",
+        "lead_or_contact_field": "LeadId",
+        "status_field": "Status"
+      },
+      "description": "Many-to-many relationship between Campaign and Lead via CampaignMember junction object."
+    },
+    {
+      "parent": "Campaign",
+      "child": "Contact",
+      "relationship_name": "CampaignMembers",
+      "foreign_key": null,
+      "type": "junction",
+      "required": false,
+      "cascade_delete": false,
+      "junction_object": "CampaignMember",
+      "junction_fields": {
+        "campaign_field": "CampaignId",
+        "lead_or_contact_field": "ContactId",
+        "status_field": "Status"
+      },
+      "description": "Many-to-many relationship between Campaign and Contact via CampaignMember junction object."
+    },
+    {
+      "parent": "Case",
+      "child": "Case",
+      "relationship_name": "Cases",
+      "foreign_key": "ParentId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "Self-referencing relationship. A Case can have a parent Case, enabling case hierarchies."
+    },
+    {
+      "parent": "Campaign",
+      "child": "Campaign",
+      "relationship_name": "ChildCampaigns",
+      "foreign_key": "ParentId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "Self-referencing hierarchy. A Campaign can have a parent Campaign, enabling campaign hierarchies up to 5 levels."
+    },
+    {
+      "parent": "Asset",
+      "child": "Case",
+      "relationship_name": "Cases",
+      "foreign_key": "AssetId",
+      "type": "lookup",
+      "required": false,
+      "cascade_delete": false,
+      "description": "A Case can be linked to an Asset to track issues related to a specific product/asset the customer owns."
+    }
+  ],
+  "lead_conversion": {
+    "description": "Lead conversion is a special process that transforms a Lead into an Account, Contact, and optionally an Opportunity. This is not a standard lookup/master-detail relationship but a business process.",
+    "source": "Lead",
+    "targets": [
+      {
+        "object": "Account",
+        "behavior": "Creates new or merges into existing Account",
+        "field_mappings": "Lead.Company -> Account.Name, Lead.Industry -> Account.Industry, Lead.AnnualRevenue -> Account.AnnualRevenue, Lead.NumberOfEmployees -> Account.NumberOfEmployees, etc."
+      },
+      {
+        "object": "Contact",
+        "behavior": "Creates new Contact linked to the Account",
+        "field_mappings": "Lead.FirstName -> Contact.FirstName, Lead.LastName -> Contact.LastName, Lead.Email -> Contact.Email, Lead.Phone -> Contact.Phone, etc."
+      },
+      {
+        "object": "Opportunity",
+        "behavior": "Optionally creates a new Opportunity linked to the Account",
+        "field_mappings": "Lead.Company -> Opportunity.Name (appended with '-'), Lead.LeadSource -> Opportunity.LeadSource"
+      }
+    ],
+    "post_conversion_fields": {
+      "Lead.ConvertedAccountId": "The Account Id after conversion",
+      "Lead.ConvertedContactId": "The Contact Id after conversion",
+      "Lead.ConvertedOpportunityId": "The Opportunity Id after conversion (if created)",
+      "Lead.ConvertedDate": "The date the Lead was converted",
+      "Lead.IsConverted": "Boolean flag set to true after conversion"
+    }
+  },
+  "polymorphic_relationships": [
+    {
+      "field": "OwnerId",
+      "objects_with_field": ["Account", "Contact", "Opportunity", "Contract", "Lead", "Case", "Order", "Campaign"],
+      "can_reference": ["User", "Group (Queue)"],
+      "description": "OwnerId is a polymorphic lookup that can reference a User or a Queue (Group where Type = 'Queue'). Not all objects support Queue ownership."
+    },
+    {
+      "field": "CreatedById",
+      "objects_with_field": ["Account", "Contact", "Opportunity", "Contract", "Lead", "Case", "Product2", "PricebookEntry", "Order", "Campaign"],
+      "can_reference": ["User"],
+      "description": "The User who created the record. System-managed field."
+    },
+    {
+      "field": "LastModifiedById",
+      "objects_with_field": ["Account", "Contact", "Opportunity", "Contract", "Lead", "Case", "Product2", "PricebookEntry", "Order", "Campaign"],
+      "can_reference": ["User"],
+      "description": "The User who last modified the record. System-managed field."
+    },
+    {
+      "field": "WhoId",
+      "objects_with_field": ["Task", "Event"],
+      "can_reference": ["Contact", "Lead"],
+      "description": "Polymorphic lookup on Activity objects that can reference either a Contact or a Lead."
+    },
+    {
+      "field": "WhatId",
+      "objects_with_field": ["Task", "Event"],
+      "can_reference": ["Account", "Opportunity", "Contract", "Case", "Order", "Campaign"],
+      "description": "Polymorphic lookup on Activity objects that can reference various objects."
+    }
+  ],
+  "indirect_relationships": [
+    {
+      "object_a": "Opportunity",
+      "object_b": "Product2",
+      "through": "OpportunityLineItem -> PricebookEntry -> Product2",
+      "description": "Products are added to Opportunities via OpportunityLineItem which references a PricebookEntry, which in turn references a Product2."
+    },
+    {
+      "object_a": "Order",
+      "object_b": "Product2",
+      "through": "OrderItem -> PricebookEntry -> Product2",
+      "description": "Products are added to Orders via OrderItem which references a PricebookEntry, which in turn references a Product2."
+    }
+  ]
+}
