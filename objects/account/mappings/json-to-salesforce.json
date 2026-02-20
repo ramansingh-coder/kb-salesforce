@@ -1,0 +1,456 @@
+{
+  "source": "common-data-model",
+  "target": "salesforce",
+  "object": "Account",
+  "version": "1.0",
+  "description": "Mapping specification from Common Data Model (CDM) to Salesforce Account object. Defines field-level transformations for creating or updating Salesforce Account records from canonical CDM data.",
+  "mappings": [
+    {
+      "source_field": "id",
+      "target_field": "Id",
+      "source_type": "string",
+      "target_type": "id",
+      "required": false,
+      "transformation": null,
+      "notes": "Only used for updates. Omit when creating new records; Salesforce auto-generates the Id."
+    },
+    {
+      "source_field": "company_name",
+      "target_field": "Name",
+      "source_type": "string",
+      "target_type": "string",
+      "required": true,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 255 characters if source exceeds limit."
+    },
+    {
+      "source_field": "account_type",
+      "target_field": "Type",
+      "source_type": "string",
+      "target_type": "picklist",
+      "required": false,
+      "transformation": "picklist_match",
+      "notes": "Value must match a valid Salesforce picklist entry. Validate against org's active picklist values before sending."
+    },
+    {
+      "source_field": "parent_account_id",
+      "target_field": "ParentId",
+      "source_type": "string",
+      "target_type": "reference",
+      "required": false,
+      "transformation": "lookup_resolve",
+      "notes": "Must resolve to a valid Salesforce Account ID (18-char). If source uses external IDs, perform lookup first."
+    },
+    {
+      "source_field": "billing_address.street",
+      "target_field": "BillingStreet",
+      "source_type": "string",
+      "target_type": "textarea",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'street' from nested billing_address object. Truncate to 255 characters."
+    },
+    {
+      "source_field": "billing_address.city",
+      "target_field": "BillingCity",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'city' from nested billing_address object. Truncate to 40 characters."
+    },
+    {
+      "source_field": "billing_address.state",
+      "target_field": "BillingState",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'state' from nested billing_address object. When State/Country picklists are enabled, must use standardized values. Truncate to 80 characters."
+    },
+    {
+      "source_field": "billing_address.postal_code",
+      "target_field": "BillingPostalCode",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'postal_code' from nested billing_address object. Truncate to 20 characters."
+    },
+    {
+      "source_field": "billing_address.country",
+      "target_field": "BillingCountry",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'country' from nested billing_address object. When State/Country picklists are enabled, must use ISO 3166 codes. Truncate to 80 characters."
+    },
+    {
+      "source_field": "billing_address.latitude",
+      "target_field": "BillingLatitude",
+      "source_type": "number",
+      "target_type": "double",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'latitude' from nested billing_address object. Must be between -90 and 90."
+    },
+    {
+      "source_field": "billing_address.longitude",
+      "target_field": "BillingLongitude",
+      "source_type": "number",
+      "target_type": "double",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'longitude' from nested billing_address object. Must be between -180 and 180."
+    },
+    {
+      "source_field": "shipping_address.street",
+      "target_field": "ShippingStreet",
+      "source_type": "string",
+      "target_type": "textarea",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'street' from nested shipping_address object. Truncate to 255 characters."
+    },
+    {
+      "source_field": "shipping_address.city",
+      "target_field": "ShippingCity",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'city' from nested shipping_address object. Truncate to 40 characters."
+    },
+    {
+      "source_field": "shipping_address.state",
+      "target_field": "ShippingState",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'state' from nested shipping_address object. When State/Country picklists are enabled, must use standardized values. Truncate to 80 characters."
+    },
+    {
+      "source_field": "shipping_address.postal_code",
+      "target_field": "ShippingPostalCode",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'postal_code' from nested shipping_address object. Truncate to 20 characters."
+    },
+    {
+      "source_field": "shipping_address.country",
+      "target_field": "ShippingCountry",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'country' from nested shipping_address object. When State/Country picklists are enabled, must use ISO 3166 codes. Truncate to 80 characters."
+    },
+    {
+      "source_field": "shipping_address.latitude",
+      "target_field": "ShippingLatitude",
+      "source_type": "number",
+      "target_type": "double",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'latitude' from nested shipping_address object. Must be between -90 and 90."
+    },
+    {
+      "source_field": "shipping_address.longitude",
+      "target_field": "ShippingLongitude",
+      "source_type": "number",
+      "target_type": "double",
+      "required": false,
+      "transformation": "flatten_address",
+      "notes": "Extract 'longitude' from nested shipping_address object. Must be between -180 and 180."
+    },
+    {
+      "source_field": "phone",
+      "target_field": "Phone",
+      "source_type": "string",
+      "target_type": "phone",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Salesforce does not enforce format, but E.164 is recommended. Truncate to 40 characters."
+    },
+    {
+      "source_field": "fax",
+      "target_field": "Fax",
+      "source_type": "string",
+      "target_type": "phone",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 40 characters."
+    },
+    {
+      "source_field": "account_number",
+      "target_field": "AccountNumber",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 40 characters."
+    },
+    {
+      "source_field": "website_url",
+      "target_field": "Website",
+      "source_type": "string",
+      "target_type": "url",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Should include protocol prefix. Truncate to 255 characters."
+    },
+    {
+      "source_field": "sic_code",
+      "target_field": "Sic",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 20 characters."
+    },
+    {
+      "source_field": "sic_description",
+      "target_field": "SicDesc",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 80 characters."
+    },
+    {
+      "source_field": "industry",
+      "target_field": "Industry",
+      "source_type": "string",
+      "target_type": "picklist",
+      "required": false,
+      "transformation": "picklist_match",
+      "notes": "Value must match a valid Salesforce Industry picklist entry."
+    },
+    {
+      "source_field": "annual_revenue",
+      "target_field": "AnnualRevenue",
+      "source_type": "number",
+      "target_type": "currency",
+      "required": false,
+      "transformation": "currency_convert",
+      "notes": "Convert to org's default currency if source currency differs. Must be non-negative. Precision 18, scale 0 (whole numbers only in standard field)."
+    },
+    {
+      "source_field": "employee_count",
+      "target_field": "NumberOfEmployees",
+      "source_type": "integer",
+      "target_type": "int",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Must be a non-negative integer."
+    },
+    {
+      "source_field": "ownership_type",
+      "target_field": "Ownership",
+      "source_type": "string",
+      "target_type": "picklist",
+      "required": false,
+      "transformation": "picklist_match",
+      "notes": "Value must match a valid Salesforce Ownership picklist entry."
+    },
+    {
+      "source_field": "ticker_symbol",
+      "target_field": "TickerSymbol",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 20 characters."
+    },
+    {
+      "source_field": "description",
+      "target_field": "Description",
+      "source_type": "string",
+      "target_type": "textarea",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 32,000 characters."
+    },
+    {
+      "source_field": "rating",
+      "target_field": "Rating",
+      "source_type": "string",
+      "target_type": "picklist",
+      "required": false,
+      "transformation": "picklist_match",
+      "notes": "Value must match: Hot, Warm, or Cold."
+    },
+    {
+      "source_field": "site",
+      "target_field": "Site",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 80 characters."
+    },
+    {
+      "source_field": "account_source",
+      "target_field": "AccountSource",
+      "source_type": "string",
+      "target_type": "picklist",
+      "required": false,
+      "transformation": "picklist_match",
+      "notes": "Value must match a valid Salesforce AccountSource picklist entry."
+    },
+    {
+      "source_field": "owner_id",
+      "target_field": "OwnerId",
+      "source_type": "string",
+      "target_type": "reference",
+      "required": false,
+      "transformation": "lookup_resolve",
+      "notes": "Must resolve to a valid, active Salesforce User ID. Defaults to the API user if omitted on create."
+    },
+    {
+      "source_field": "data_com_key",
+      "target_field": "Jigsaw",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 20 characters."
+    },
+    {
+      "source_field": "clean_status",
+      "target_field": "CleanStatus",
+      "source_type": "string",
+      "target_type": "picklist",
+      "required": false,
+      "transformation": "picklist_match",
+      "notes": "Value must match a valid CleanStatus picklist entry. Requires Data.com Clean."
+    },
+    {
+      "source_field": "duns_number",
+      "target_field": "DunsNumber",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Must be exactly 9 digits."
+    },
+    {
+      "source_field": "tradestyle",
+      "target_field": "Tradestyle",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 255 characters."
+    },
+    {
+      "source_field": "naics_code",
+      "target_field": "NaicsCode",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 8 characters."
+    },
+    {
+      "source_field": "naics_description",
+      "target_field": "NaicsDesc",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Truncate to 120 characters."
+    },
+    {
+      "source_field": "year_started",
+      "target_field": "YearStarted",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Four-digit year string."
+    },
+    {
+      "source_field": "dandb_company_id",
+      "target_field": "DandBCompanyId",
+      "source_type": "string",
+      "target_type": "reference",
+      "required": false,
+      "transformation": "lookup_resolve",
+      "notes": "Must resolve to a valid DandBCompany record ID in Salesforce."
+    },
+    {
+      "source_field": "operating_hours_id",
+      "target_field": "OperatingHoursId",
+      "source_type": "string",
+      "target_type": "reference",
+      "required": false,
+      "transformation": "lookup_resolve",
+      "notes": "Must resolve to a valid OperatingHours record ID. Requires Field Service."
+    }
+  ],
+  "unmapped_target_fields": [
+    {
+      "field": "Id",
+      "reason": "System-generated on create. Use source 'id' field only for update operations."
+    },
+    {
+      "field": "IsDeleted",
+      "reason": "System-managed. Cannot be set via API."
+    },
+    {
+      "field": "MasterRecordId",
+      "reason": "System-managed. Set during merge operations only."
+    },
+    {
+      "field": "PhotoUrl",
+      "reason": "System-generated. Cannot be set directly."
+    },
+    {
+      "field": "JigsawCompanyId",
+      "reason": "System-derived from Jigsaw field. Read-only."
+    },
+    {
+      "field": "CreatedDate",
+      "reason": "System-generated audit field. Read-only."
+    },
+    {
+      "field": "CreatedById",
+      "reason": "System-generated audit field. Read-only."
+    },
+    {
+      "field": "LastModifiedDate",
+      "reason": "System-generated audit field. Read-only."
+    },
+    {
+      "field": "LastModifiedById",
+      "reason": "System-generated audit field. Read-only."
+    },
+    {
+      "field": "SystemModstamp",
+      "reason": "System-generated audit field. Read-only."
+    },
+    {
+      "field": "LastActivityDate",
+      "reason": "System-calculated. Read-only."
+    },
+    {
+      "field": "LastViewedDate",
+      "reason": "System-managed per-user field. Read-only."
+    },
+    {
+      "field": "LastReferencedDate",
+      "reason": "System-managed per-user field. Read-only."
+    }
+  ],
+  "transformation_definitions": {
+    "flatten_address": "Extract individual fields from a nested address object. If the source address object is null, set all corresponding target fields to null.",
+    "picklist_match": "Validate source value against Salesforce picklist values. If no match, either reject or map to a default value based on configuration.",
+    "lookup_resolve": "Resolve external identifier to a Salesforce 18-character record ID via SOQL lookup or external ID matching.",
+    "currency_convert": "Convert source currency amount to the target org's default currency using the configured exchange rate, if the source currency differs."
+  }
+}

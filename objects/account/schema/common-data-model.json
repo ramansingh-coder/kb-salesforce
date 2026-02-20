@@ -1,0 +1,314 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Account",
+  "description": "Common Data Model schema for Account/Organization entity. Platform-agnostic representation using snake_case naming conventions. Designed to serve as a canonical interchange format between Salesforce, HubSpot, Dynamics 365, and other CRM systems.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the account record in the source system."
+    },
+    "company_name": {
+      "type": "string",
+      "maxLength": 255,
+      "description": "Primary name of the company or organization."
+    },
+    "account_type": {
+      "type": ["string", "null"],
+      "enum": [
+        "Prospect",
+        "Customer - Direct",
+        "Customer - Channel",
+        "Channel Partner / Reseller",
+        "Installation Partner",
+        "Technology Partner",
+        "Other",
+        null
+      ],
+      "description": "Classification of the account relationship type."
+    },
+    "parent_account_id": {
+      "type": ["string", "null"],
+      "description": "Reference to the parent account for establishing organizational hierarchies."
+    },
+    "billing_address": {
+      "type": ["object", "null"],
+      "description": "Primary billing address for the account.",
+      "properties": {
+        "street": {
+          "type": ["string", "null"],
+          "maxLength": 255,
+          "description": "Street address including suite/unit number."
+        },
+        "city": {
+          "type": ["string", "null"],
+          "maxLength": 40,
+          "description": "City name."
+        },
+        "state": {
+          "type": ["string", "null"],
+          "maxLength": 80,
+          "description": "State, province, or region. ISO 3166-2 subdivision code recommended."
+        },
+        "postal_code": {
+          "type": ["string", "null"],
+          "maxLength": 20,
+          "description": "Postal or ZIP code."
+        },
+        "country": {
+          "type": ["string", "null"],
+          "maxLength": 80,
+          "description": "Country name or ISO 3166-1 alpha-2 code."
+        },
+        "latitude": {
+          "type": ["number", "null"],
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Geographic latitude coordinate."
+        },
+        "longitude": {
+          "type": ["number", "null"],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Geographic longitude coordinate."
+        }
+      },
+      "additionalProperties": false
+    },
+    "shipping_address": {
+      "type": ["object", "null"],
+      "description": "Primary shipping/delivery address for the account.",
+      "properties": {
+        "street": {
+          "type": ["string", "null"],
+          "maxLength": 255,
+          "description": "Street address including suite/unit number."
+        },
+        "city": {
+          "type": ["string", "null"],
+          "maxLength": 40,
+          "description": "City name."
+        },
+        "state": {
+          "type": ["string", "null"],
+          "maxLength": 80,
+          "description": "State, province, or region. ISO 3166-2 subdivision code recommended."
+        },
+        "postal_code": {
+          "type": ["string", "null"],
+          "maxLength": 20,
+          "description": "Postal or ZIP code."
+        },
+        "country": {
+          "type": ["string", "null"],
+          "maxLength": 80,
+          "description": "Country name or ISO 3166-1 alpha-2 code."
+        },
+        "latitude": {
+          "type": ["number", "null"],
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Geographic latitude coordinate."
+        },
+        "longitude": {
+          "type": ["number", "null"],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Geographic longitude coordinate."
+        }
+      },
+      "additionalProperties": false
+    },
+    "phone": {
+      "type": ["string", "null"],
+      "maxLength": 40,
+      "description": "Primary phone number. E.164 format recommended for international compatibility."
+    },
+    "fax": {
+      "type": ["string", "null"],
+      "maxLength": 40,
+      "description": "Fax number."
+    },
+    "account_number": {
+      "type": ["string", "null"],
+      "maxLength": 40,
+      "description": "External account number or identifier assigned by the organization."
+    },
+    "website_url": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "maxLength": 255,
+      "description": "URL of the account's primary website. Should include protocol (https://)."
+    },
+    "photo_url": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "URL to the account's photo or logo."
+    },
+    "sic_code": {
+      "type": ["string", "null"],
+      "maxLength": 20,
+      "description": "Standard Industrial Classification (SIC) code."
+    },
+    "sic_description": {
+      "type": ["string", "null"],
+      "maxLength": 80,
+      "description": "Human-readable description of the SIC code."
+    },
+    "naics_code": {
+      "type": ["string", "null"],
+      "maxLength": 8,
+      "description": "North American Industry Classification System (NAICS) code."
+    },
+    "naics_description": {
+      "type": ["string", "null"],
+      "maxLength": 120,
+      "description": "Human-readable description of the NAICS code."
+    },
+    "industry": {
+      "type": ["string", "null"],
+      "description": "Industry classification of the account."
+    },
+    "annual_revenue": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Estimated annual revenue in the organization's default currency."
+    },
+    "annual_revenue_currency": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code for the annual revenue value (e.g., USD, EUR, GBP)."
+    },
+    "employee_count": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Number of employees at the account's organization."
+    },
+    "ownership_type": {
+      "type": ["string", "null"],
+      "enum": ["Public", "Private", "Subsidiary", "Other", null],
+      "description": "Ownership classification of the organization."
+    },
+    "ticker_symbol": {
+      "type": ["string", "null"],
+      "maxLength": 20,
+      "description": "Stock ticker symbol for publicly traded companies."
+    },
+    "description": {
+      "type": ["string", "null"],
+      "maxLength": 32000,
+      "description": "Free-text description of the account."
+    },
+    "rating": {
+      "type": ["string", "null"],
+      "enum": ["Hot", "Warm", "Cold", null],
+      "description": "Account priority or temperature rating."
+    },
+    "site": {
+      "type": ["string", "null"],
+      "maxLength": 80,
+      "description": "Name of the account's specific location or site (e.g., Headquarters, London Office)."
+    },
+    "account_source": {
+      "type": ["string", "null"],
+      "description": "Source or channel through which the account was acquired."
+    },
+    "owner_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the user who owns this account record."
+    },
+    "duns_number": {
+      "type": ["string", "null"],
+      "maxLength": 9,
+      "pattern": "^[0-9]{9}$",
+      "description": "Dun & Bradstreet D-U-N-S Number. A unique nine-digit business identifier."
+    },
+    "tradestyle": {
+      "type": ["string", "null"],
+      "maxLength": 255,
+      "description": "Trade name or DBA (doing business as) name."
+    },
+    "year_started": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}$",
+      "description": "Year the company was established. Four-digit year format."
+    },
+    "data_com_key": {
+      "type": ["string", "null"],
+      "maxLength": 20,
+      "description": "External data enrichment key (e.g., Data.com/Jigsaw identifier)."
+    },
+    "clean_status": {
+      "type": ["string", "null"],
+      "enum": [
+        "Matched",
+        "Different",
+        "Acknowledged",
+        "NotFound",
+        "Inactive",
+        "Pending",
+        "SelectMatch",
+        "Skipped",
+        null
+      ],
+      "description": "Data cleansing status indicating match quality against external data sources."
+    },
+    "dandb_company_id": {
+      "type": ["string", "null"],
+      "description": "Reference to a Dun & Bradstreet company record for firmographic enrichment."
+    },
+    "operating_hours_id": {
+      "type": ["string", "null"],
+      "description": "Reference to the operating hours schedule associated with this account."
+    },
+    "is_deleted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indicates whether the record has been soft-deleted."
+    },
+    "master_record_id": {
+      "type": ["string", "null"],
+      "description": "If this record was merged, references the surviving master record."
+    },
+    "created_date": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the record was created."
+    },
+    "created_by_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the user who created this record."
+    },
+    "last_modified_date": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the record was last modified."
+    },
+    "last_modified_by_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the user who last modified this record."
+    },
+    "system_modstamp": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of the last system modification, including automated processes."
+    },
+    "last_activity_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date of the most recent activity associated with this account."
+    },
+    "last_viewed_date": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Timestamp when the current user last viewed this record."
+    },
+    "last_referenced_date": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Timestamp when the current user last referenced this record."
+    }
+  },
+  "required": ["company_name"],
+  "additionalProperties": true
+}

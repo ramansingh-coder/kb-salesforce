@@ -1,0 +1,295 @@
+{
+  "object": "Account",
+  "api_version": "59.0",
+  "description": "Standard picklist field definitions for the Salesforce Account object. Values listed are the out-of-the-box defaults. Actual values may differ per org due to administrator customization. Query the Describe API for org-specific values.",
+  "picklists": {
+    "Type": {
+      "field_name": "Type",
+      "label": "Account Type",
+      "restricted": false,
+      "dependent_picklist": false,
+      "controlling_field": null,
+      "default_value": null,
+      "values": [
+        {
+          "value": "Prospect",
+          "label": "Prospect",
+          "active": true,
+          "default": false,
+          "description": "A potential customer that has not yet made a purchase."
+        },
+        {
+          "value": "Customer - Direct",
+          "label": "Customer - Direct",
+          "active": true,
+          "default": false,
+          "description": "A customer that purchases directly from the organization."
+        },
+        {
+          "value": "Customer - Channel",
+          "label": "Customer - Channel",
+          "active": true,
+          "default": false,
+          "description": "A customer that purchases through a channel partner or reseller."
+        },
+        {
+          "value": "Channel Partner / Reseller",
+          "label": "Channel Partner / Reseller",
+          "active": true,
+          "default": false,
+          "description": "A partner organization that resells products or services."
+        },
+        {
+          "value": "Installation Partner",
+          "label": "Installation Partner",
+          "active": true,
+          "default": false,
+          "description": "A partner that handles product installation or deployment."
+        },
+        {
+          "value": "Technology Partner",
+          "label": "Technology Partner",
+          "active": true,
+          "default": false,
+          "description": "A technology alliance or integration partner."
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "active": true,
+          "default": false,
+          "description": "Any other account relationship type."
+        }
+      ]
+    },
+    "Industry": {
+      "field_name": "Industry",
+      "label": "Industry",
+      "restricted": false,
+      "dependent_picklist": false,
+      "controlling_field": null,
+      "default_value": null,
+      "values": [
+        { "value": "Agriculture", "label": "Agriculture", "active": true, "default": false },
+        { "value": "Apparel", "label": "Apparel", "active": true, "default": false },
+        { "value": "Banking", "label": "Banking", "active": true, "default": false },
+        { "value": "Biotechnology", "label": "Biotechnology", "active": true, "default": false },
+        { "value": "Chemicals", "label": "Chemicals", "active": true, "default": false },
+        { "value": "Communications", "label": "Communications", "active": true, "default": false },
+        { "value": "Construction", "label": "Construction", "active": true, "default": false },
+        { "value": "Consulting", "label": "Consulting", "active": true, "default": false },
+        { "value": "Education", "label": "Education", "active": true, "default": false },
+        { "value": "Electronics", "label": "Electronics", "active": true, "default": false },
+        { "value": "Energy", "label": "Energy", "active": true, "default": false },
+        { "value": "Engineering", "label": "Engineering", "active": true, "default": false },
+        { "value": "Entertainment", "label": "Entertainment", "active": true, "default": false },
+        { "value": "Environmental", "label": "Environmental", "active": true, "default": false },
+        { "value": "Finance", "label": "Finance", "active": true, "default": false },
+        { "value": "Food & Beverage", "label": "Food & Beverage", "active": true, "default": false },
+        { "value": "Government", "label": "Government", "active": true, "default": false },
+        { "value": "Healthcare", "label": "Healthcare", "active": true, "default": false },
+        { "value": "Hospitality", "label": "Hospitality", "active": true, "default": false },
+        { "value": "Insurance", "label": "Insurance", "active": true, "default": false },
+        { "value": "Machinery", "label": "Machinery", "active": true, "default": false },
+        { "value": "Manufacturing", "label": "Manufacturing", "active": true, "default": false },
+        { "value": "Media", "label": "Media", "active": true, "default": false },
+        { "value": "Not For Profit", "label": "Not For Profit", "active": true, "default": false },
+        { "value": "Recreation", "label": "Recreation", "active": true, "default": false },
+        { "value": "Retail", "label": "Retail", "active": true, "default": false },
+        { "value": "Shipping", "label": "Shipping", "active": true, "default": false },
+        { "value": "Technology", "label": "Technology", "active": true, "default": false },
+        { "value": "Telecommunications", "label": "Telecommunications", "active": true, "default": false },
+        { "value": "Transportation", "label": "Transportation", "active": true, "default": false },
+        { "value": "Utilities", "label": "Utilities", "active": true, "default": false },
+        { "value": "Other", "label": "Other", "active": true, "default": false }
+      ]
+    },
+    "Rating": {
+      "field_name": "Rating",
+      "label": "Account Rating",
+      "restricted": false,
+      "dependent_picklist": false,
+      "controlling_field": null,
+      "default_value": null,
+      "values": [
+        {
+          "value": "Hot",
+          "label": "Hot",
+          "active": true,
+          "default": false,
+          "description": "High priority. Account shows strong buying signals or is actively engaged."
+        },
+        {
+          "value": "Warm",
+          "label": "Warm",
+          "active": true,
+          "default": false,
+          "description": "Moderate priority. Account shows some interest and engagement."
+        },
+        {
+          "value": "Cold",
+          "label": "Cold",
+          "active": true,
+          "default": false,
+          "description": "Low priority. Minimal engagement or early-stage contact."
+        }
+      ]
+    },
+    "Ownership": {
+      "field_name": "Ownership",
+      "label": "Ownership",
+      "restricted": false,
+      "dependent_picklist": false,
+      "controlling_field": null,
+      "default_value": null,
+      "values": [
+        {
+          "value": "Public",
+          "label": "Public",
+          "active": true,
+          "default": false,
+          "description": "Publicly traded company with stock listed on an exchange."
+        },
+        {
+          "value": "Private",
+          "label": "Private",
+          "active": true,
+          "default": false,
+          "description": "Privately held company not publicly traded."
+        },
+        {
+          "value": "Subsidiary",
+          "label": "Subsidiary",
+          "active": true,
+          "default": false,
+          "description": "A company that is owned or controlled by a parent company."
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "active": true,
+          "default": false,
+          "description": "Other ownership structure (e.g., government entity, non-profit, cooperative)."
+        }
+      ]
+    },
+    "AccountSource": {
+      "field_name": "AccountSource",
+      "label": "Account Source",
+      "restricted": false,
+      "dependent_picklist": false,
+      "controlling_field": null,
+      "default_value": null,
+      "values": [
+        {
+          "value": "Web",
+          "label": "Web",
+          "active": true,
+          "default": false,
+          "description": "Account was generated from a web form, landing page, or website interaction."
+        },
+        {
+          "value": "Phone Inquiry",
+          "label": "Phone Inquiry",
+          "active": true,
+          "default": false,
+          "description": "Account was created from an inbound phone call or inquiry."
+        },
+        {
+          "value": "Partner Referral",
+          "label": "Partner Referral",
+          "active": true,
+          "default": false,
+          "description": "Account was referred by a business partner."
+        },
+        {
+          "value": "Purchased List",
+          "label": "Purchased List",
+          "active": true,
+          "default": false,
+          "description": "Account data was obtained from a purchased contact or company list."
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "active": true,
+          "default": false,
+          "description": "Account was acquired through another channel not listed above."
+        }
+      ]
+    },
+    "CleanStatus": {
+      "field_name": "CleanStatus",
+      "label": "Clean Status",
+      "restricted": true,
+      "dependent_picklist": false,
+      "controlling_field": null,
+      "default_value": null,
+      "prerequisite": "Requires Data.com Clean license to be enabled in the org.",
+      "values": [
+        {
+          "value": "Matched",
+          "label": "Matched",
+          "active": true,
+          "default": false,
+          "description": "Record has been matched to a Data.com record and all fields are in sync."
+        },
+        {
+          "value": "Different",
+          "label": "Different",
+          "active": true,
+          "default": false,
+          "description": "Record was matched but differences exist between the Salesforce record and Data.com data."
+        },
+        {
+          "value": "Acknowledged",
+          "label": "Acknowledged",
+          "active": true,
+          "default": false,
+          "description": "A user has reviewed the differences and acknowledged them without accepting the Data.com values."
+        },
+        {
+          "value": "NotFound",
+          "label": "Not Found",
+          "active": true,
+          "default": false,
+          "description": "No matching record was found in Data.com."
+        },
+        {
+          "value": "Inactive",
+          "label": "Inactive",
+          "active": true,
+          "default": false,
+          "description": "The matched Data.com company record is flagged as inactive or out of business."
+        },
+        {
+          "value": "Pending",
+          "label": "Pending",
+          "active": true,
+          "default": false,
+          "description": "The record is queued for cleaning but has not been processed yet."
+        },
+        {
+          "value": "SelectMatch",
+          "label": "Select Match",
+          "active": true,
+          "default": false,
+          "description": "Multiple potential matches were found in Data.com. User selection is required."
+        },
+        {
+          "value": "Skipped",
+          "label": "Skipped",
+          "active": true,
+          "default": false,
+          "description": "The record was skipped during the clean operation, typically due to insufficient data for matching."
+        }
+      ]
+    }
+  },
+  "notes": {
+    "customization": "Administrators can add, remove, rename, or reorder picklist values. Always query the Describe API to get the current active values for a specific org: GET /services/data/v59.0/sobjects/Account/describe",
+    "record_types": "When Record Types are configured, different sets of picklist values may be available for each Record Type. Use the Record Type Describe to get record-type-specific values.",
+    "restricted_vs_unrestricted": "Unrestricted picklists (Type, Industry, Rating, Ownership, AccountSource) will accept any string value via API, even values not in the picklist definition. Restricted picklists (CleanStatus) will reject invalid values with INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST error.",
+    "state_country_picklists": "When State and Country Picklists are enabled, BillingState, BillingCountry, ShippingState, and ShippingCountry become restricted picklist fields with standardized ISO values."
+  }
+}

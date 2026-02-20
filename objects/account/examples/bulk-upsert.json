@@ -1,0 +1,48 @@
+{
+  "_comment": "Bulk API 2.0 upsert request. First, create a job, then upload the data as CSV. The external ID field is used to match existing records for update or create new ones.",
+  "_api": "Bulk API 2.0",
+  "_workflow": [
+    "1. Create job: POST /services/data/v59.0/jobs/ingest",
+    "2. Upload data: PUT /services/data/v59.0/jobs/ingest/{jobId}/batches",
+    "3. Close job: PATCH /services/data/v59.0/jobs/ingest/{jobId} with {\"state\": \"UploadComplete\"}",
+    "4. Monitor: GET /services/data/v59.0/jobs/ingest/{jobId}"
+  ],
+  "job_creation_request": {
+    "_endpoint": "POST /services/data/v59.0/jobs/ingest",
+    "_content_type": "application/json",
+    "object": "Account",
+    "externalIdFieldName": "AccountNumber",
+    "contentType": "CSV",
+    "operation": "upsert",
+    "lineEnding": "LF"
+  },
+  "csv_data_description": "Upload the following CSV as the request body to PUT /services/data/v59.0/jobs/ingest/{jobId}/batches with Content-Type: text/csv",
+  "csv_data": "AccountNumber,Name,Type,Industry,Phone,Website,AnnualRevenue,NumberOfEmployees,Ownership,Rating,BillingStreet,BillingCity,BillingState,BillingPostalCode,BillingCountry,Description\nACC-001234,\"Acme Corporation\",\"Customer - Direct\",Technology,\"+1 (415) 555-1234\",https://www.acmecorp.com,5000000000,12500,Public,Hot,\"1 Market Street\",San Francisco,CA,94105,US,\"Global technology company specializing in enterprise software.\"\nACC-005678,\"Pinnacle Systems Inc.\",Prospect,Manufacturing,\"+1 (312) 555-4567\",https://www.pinnaclesystems.com,120000000,850,Private,Warm,\"200 West Adams Street\",Chicago,IL,60606,US,\"Precision manufacturing company focused on aerospace components.\"\nACC-009012,\"Meridian Healthcare Group\",\"Customer - Channel\",Healthcare,\"+1 (617) 555-7890\",https://www.meridianhealthcare.com,890000000,4200,Public,Hot,\"75 State Street\",Boston,MA,02109,US,\"Healthcare services provider operating 15 hospitals across New England.\"\nACC-003456,\"Summit Financial Partners\",\"Technology Partner\",Finance,\"+1 (212) 555-2345\",https://www.summitfp.com,2300000000,6800,Public,Warm,\"One World Trade Center\",New York,NY,10007,US,\"Financial services firm specializing in wealth management and investment banking.\"\nACC-007890,\"Redwood Environmental Solutions\",Prospect,Environmental,\"+1 (503) 555-6789\",https://www.redwoodenv.com,45000000,220,Private,Cold,\"1120 NW Couch Street\",Portland,OR,97209,US,\"Environmental consulting and remediation services company.\"",
+  "close_job_request": {
+    "_endpoint": "PATCH /services/data/v59.0/jobs/ingest/{jobId}",
+    "_content_type": "application/json",
+    "state": "UploadComplete"
+  },
+  "sample_job_status_response": {
+    "id": "750xx000000005HAAQ",
+    "operation": "upsert",
+    "object": "Account",
+    "createdById": "005xx000001SvogAAC",
+    "createdDate": "2024-11-20T10:00:00.000+0000",
+    "systemModstamp": "2024-11-20T10:01:30.000+0000",
+    "state": "JobComplete",
+    "externalIdFieldName": "AccountNumber",
+    "concurrencyMode": "Parallel",
+    "contentType": "CSV",
+    "apiVersion": 59.0,
+    "jobType": "V2Ingest",
+    "lineEnding": "LF",
+    "columnDelimiter": "COMMA",
+    "numberRecordsProcessed": 5,
+    "numberRecordsFailed": 0,
+    "retries": 0,
+    "totalProcessingTime": 1250,
+    "apiActiveProcessingTime": 800,
+    "apexProcessingTime": 350
+  }
+}

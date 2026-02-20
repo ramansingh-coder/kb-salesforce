@@ -1,0 +1,292 @@
+{
+  "object": "Account",
+  "api_version": "59.0",
+  "description": "Validation rules and field requirements for the Salesforce Account object. Includes required fields, conditionally required fields, uniqueness constraints, and common validation rules.",
+  "required_fields": [
+    {
+      "field": "Name",
+      "type": "string",
+      "max_length": 255,
+      "message": "Account Name is required.",
+      "error_code": "REQUIRED_FIELD_MISSING",
+      "notes": "For Person Accounts, Name is derived from FirstName + LastName and should not be set directly."
+    }
+  ],
+  "conditionally_required": [
+    {
+      "field": "OwnerId",
+      "type": "reference",
+      "condition": "Always required on the record, but defaults to the creating user if not specified on create.",
+      "message": "Account Owner is required. If not provided, the API user is assigned as the owner.",
+      "default_behavior": "Set to the ID of the user making the API call."
+    },
+    {
+      "field": "RecordTypeId",
+      "type": "reference",
+      "condition": "Required when the org has multiple active Record Types for the Account object.",
+      "message": "Record Type is required when multiple Account Record Types are active.",
+      "default_behavior": "Uses the default Record Type for the user's profile."
+    },
+    {
+      "field": "LastName",
+      "type": "string",
+      "condition": "Required when creating a Person Account (PersonAccount Record Type).",
+      "message": "Last Name is required for Person Account records.",
+      "default_behavior": null
+    },
+    {
+      "field": "CurrencyIsoCode",
+      "type": "string",
+      "condition": "Available and relevant only when multi-currency is enabled in the org.",
+      "message": "Currency ISO Code must be a valid, active currency code when multi-currency is enabled.",
+      "default_behavior": "Defaults to the org's corporate currency."
+    }
+  ],
+  "unique_fields": [
+    {
+      "field": "Id",
+      "scope": "global",
+      "system_enforced": true,
+      "message": "Salesforce ID is globally unique and system-enforced."
+    },
+    {
+      "field": "AccountNumber",
+      "scope": "not_enforced",
+      "system_enforced": false,
+      "message": "AccountNumber is not unique by default. Uniqueness must be enforced via custom validation rules or duplicate rules if required."
+    }
+  ],
+  "field_validations": [
+    {
+      "field": "Name",
+      "rule": "max_length",
+      "parameters": { "max": 255 },
+      "message": "Account Name must not exceed 255 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "AnnualRevenue",
+      "rule": "non_negative",
+      "parameters": { "min": 0 },
+      "message": "Annual Revenue must be a non-negative value.",
+      "error_code": "FIELD_INTEGRITY_EXCEPTION"
+    },
+    {
+      "field": "NumberOfEmployees",
+      "rule": "non_negative_integer",
+      "parameters": { "min": 0, "type": "integer" },
+      "message": "Number of Employees must be a non-negative integer.",
+      "error_code": "FIELD_INTEGRITY_EXCEPTION"
+    },
+    {
+      "field": "ParentId",
+      "rule": "no_circular_reference",
+      "parameters": {},
+      "message": "Parent Account cannot create a circular reference. An account cannot be its own parent, nor can it reference a descendant account.",
+      "error_code": "CIRCULAR_DEPENDENCY"
+    },
+    {
+      "field": "ParentId",
+      "rule": "valid_reference",
+      "parameters": { "object": "Account" },
+      "message": "Parent Account ID must reference a valid, existing Account record.",
+      "error_code": "INVALID_CROSS_REFERENCE_KEY"
+    },
+    {
+      "field": "OwnerId",
+      "rule": "active_user_reference",
+      "parameters": { "object": "User", "must_be_active": true },
+      "message": "Owner must be an active User.",
+      "error_code": "INACTIVE_OWNER_OR_USER"
+    },
+    {
+      "field": "Website",
+      "rule": "url_format",
+      "parameters": { "max_length": 255 },
+      "message": "Website must be a valid URL format and not exceed 255 characters.",
+      "error_code": "FIELD_INTEGRITY_EXCEPTION"
+    },
+    {
+      "field": "BillingLatitude",
+      "rule": "range",
+      "parameters": { "min": -90, "max": 90 },
+      "message": "Billing Latitude must be between -90 and 90.",
+      "error_code": "FIELD_INTEGRITY_EXCEPTION"
+    },
+    {
+      "field": "BillingLongitude",
+      "rule": "range",
+      "parameters": { "min": -180, "max": 180 },
+      "message": "Billing Longitude must be between -180 and 180.",
+      "error_code": "FIELD_INTEGRITY_EXCEPTION"
+    },
+    {
+      "field": "ShippingLatitude",
+      "rule": "range",
+      "parameters": { "min": -90, "max": 90 },
+      "message": "Shipping Latitude must be between -90 and 90.",
+      "error_code": "FIELD_INTEGRITY_EXCEPTION"
+    },
+    {
+      "field": "ShippingLongitude",
+      "rule": "range",
+      "parameters": { "min": -180, "max": 180 },
+      "message": "Shipping Longitude must be between -180 and 180.",
+      "error_code": "FIELD_INTEGRITY_EXCEPTION"
+    },
+    {
+      "field": "DunsNumber",
+      "rule": "pattern",
+      "parameters": { "regex": "^[0-9]{9}$", "max_length": 9 },
+      "message": "D-U-N-S Number must be exactly 9 numeric digits.",
+      "error_code": "FIELD_INTEGRITY_EXCEPTION"
+    },
+    {
+      "field": "YearStarted",
+      "rule": "pattern",
+      "parameters": { "regex": "^[0-9]{4}$", "max_length": 4 },
+      "message": "Year Started must be a 4-digit year.",
+      "error_code": "FIELD_INTEGRITY_EXCEPTION"
+    },
+    {
+      "field": "BillingCity",
+      "rule": "max_length",
+      "parameters": { "max": 40 },
+      "message": "Billing City must not exceed 40 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "BillingState",
+      "rule": "max_length",
+      "parameters": { "max": 80 },
+      "message": "Billing State/Province must not exceed 80 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "BillingPostalCode",
+      "rule": "max_length",
+      "parameters": { "max": 20 },
+      "message": "Billing Postal Code must not exceed 20 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "BillingCountry",
+      "rule": "max_length",
+      "parameters": { "max": 80 },
+      "message": "Billing Country must not exceed 80 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "ShippingCity",
+      "rule": "max_length",
+      "parameters": { "max": 40 },
+      "message": "Shipping City must not exceed 40 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "ShippingState",
+      "rule": "max_length",
+      "parameters": { "max": 80 },
+      "message": "Shipping State/Province must not exceed 80 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "ShippingPostalCode",
+      "rule": "max_length",
+      "parameters": { "max": 20 },
+      "message": "Shipping Postal Code must not exceed 20 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "ShippingCountry",
+      "rule": "max_length",
+      "parameters": { "max": 80 },
+      "message": "Shipping Country must not exceed 80 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "Phone",
+      "rule": "max_length",
+      "parameters": { "max": 40 },
+      "message": "Phone must not exceed 40 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "Fax",
+      "rule": "max_length",
+      "parameters": { "max": 40 },
+      "message": "Fax must not exceed 40 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "AccountNumber",
+      "rule": "max_length",
+      "parameters": { "max": 40 },
+      "message": "Account Number must not exceed 40 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "TickerSymbol",
+      "rule": "max_length",
+      "parameters": { "max": 20 },
+      "message": "Ticker Symbol must not exceed 20 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "Description",
+      "rule": "max_length",
+      "parameters": { "max": 32000 },
+      "message": "Description must not exceed 32,000 characters.",
+      "error_code": "STRING_TOO_LONG"
+    },
+    {
+      "field": "Site",
+      "rule": "max_length",
+      "parameters": { "max": 80 },
+      "message": "Account Site must not exceed 80 characters.",
+      "error_code": "STRING_TOO_LONG"
+    }
+  ],
+  "common_api_errors": [
+    {
+      "error_code": "REQUIRED_FIELD_MISSING",
+      "description": "A required field was not provided in the request.",
+      "fields": ["Name"]
+    },
+    {
+      "error_code": "INVALID_CROSS_REFERENCE_KEY",
+      "description": "A reference field (ParentId, OwnerId, etc.) points to a record that does not exist or is inaccessible.",
+      "fields": ["ParentId", "OwnerId", "DandBCompanyId", "OperatingHoursId"]
+    },
+    {
+      "error_code": "INACTIVE_OWNER_OR_USER",
+      "description": "The specified OwnerId references an inactive user.",
+      "fields": ["OwnerId"]
+    },
+    {
+      "error_code": "CIRCULAR_DEPENDENCY",
+      "description": "Setting ParentId would create a circular reference in the account hierarchy.",
+      "fields": ["ParentId"]
+    },
+    {
+      "error_code": "STRING_TOO_LONG",
+      "description": "A string value exceeds the maximum allowed length for the field.",
+      "fields": ["Name", "Description", "BillingStreet", "ShippingStreet", "and others"]
+    },
+    {
+      "error_code": "INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST",
+      "description": "The value provided for a restricted picklist field is not in the list of allowed values.",
+      "fields": ["Type", "Industry", "Rating", "Ownership", "AccountSource", "CleanStatus"]
+    },
+    {
+      "error_code": "FIELD_INTEGRITY_EXCEPTION",
+      "description": "A field value violates an integrity constraint (wrong data type, out of range, etc.).",
+      "fields": ["AnnualRevenue", "NumberOfEmployees", "BillingLatitude", "BillingLongitude"]
+    },
+    {
+      "error_code": "DUPLICATE_VALUE",
+      "description": "A duplicate rule was triggered and the record matches an existing record.",
+      "fields": ["Depends on duplicate rule configuration"]
+    }
+  ]
+}

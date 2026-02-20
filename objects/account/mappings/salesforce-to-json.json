@@ -1,0 +1,506 @@
+{
+  "source": "salesforce",
+  "target": "common-data-model",
+  "object": "Account",
+  "version": "1.0",
+  "description": "Mapping specification from Salesforce Account object to Common Data Model (CDM). Defines field-level transformations for converting Salesforce Account records to the canonical CDM format.",
+  "mappings": [
+    {
+      "source_field": "Id",
+      "target_field": "id",
+      "source_type": "id",
+      "target_type": "string",
+      "required": true,
+      "transformation": null,
+      "notes": "Direct mapping. Salesforce 18-character ID preserved as string."
+    },
+    {
+      "source_field": "Name",
+      "target_field": "company_name",
+      "source_type": "string",
+      "target_type": "string",
+      "required": true,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "Type",
+      "target_field": "account_type",
+      "source_type": "picklist",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Picklist value passed through as string. Null if not set."
+    },
+    {
+      "source_field": "ParentId",
+      "target_field": "parent_account_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Salesforce Account ID preserved as string. Null if no parent."
+    },
+    {
+      "source_field": "BillingStreet",
+      "target_field": "billing_address.street",
+      "source_type": "textarea",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into billing_address object as 'street' property."
+    },
+    {
+      "source_field": "BillingCity",
+      "target_field": "billing_address.city",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into billing_address object as 'city' property."
+    },
+    {
+      "source_field": "BillingState",
+      "target_field": "billing_address.state",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into billing_address object as 'state' property."
+    },
+    {
+      "source_field": "BillingPostalCode",
+      "target_field": "billing_address.postal_code",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into billing_address object as 'postal_code' property."
+    },
+    {
+      "source_field": "BillingCountry",
+      "target_field": "billing_address.country",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into billing_address object as 'country' property."
+    },
+    {
+      "source_field": "BillingLatitude",
+      "target_field": "billing_address.latitude",
+      "source_type": "double",
+      "target_type": "number",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into billing_address object as 'latitude' property."
+    },
+    {
+      "source_field": "BillingLongitude",
+      "target_field": "billing_address.longitude",
+      "source_type": "double",
+      "target_type": "number",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into billing_address object as 'longitude' property."
+    },
+    {
+      "source_field": "ShippingStreet",
+      "target_field": "shipping_address.street",
+      "source_type": "textarea",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into shipping_address object as 'street' property."
+    },
+    {
+      "source_field": "ShippingCity",
+      "target_field": "shipping_address.city",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into shipping_address object as 'city' property."
+    },
+    {
+      "source_field": "ShippingState",
+      "target_field": "shipping_address.state",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into shipping_address object as 'state' property."
+    },
+    {
+      "source_field": "ShippingPostalCode",
+      "target_field": "shipping_address.postal_code",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into shipping_address object as 'postal_code' property."
+    },
+    {
+      "source_field": "ShippingCountry",
+      "target_field": "shipping_address.country",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into shipping_address object as 'country' property."
+    },
+    {
+      "source_field": "ShippingLatitude",
+      "target_field": "shipping_address.latitude",
+      "source_type": "double",
+      "target_type": "number",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into shipping_address object as 'latitude' property."
+    },
+    {
+      "source_field": "ShippingLongitude",
+      "target_field": "shipping_address.longitude",
+      "source_type": "double",
+      "target_type": "number",
+      "required": false,
+      "transformation": "nest_address",
+      "notes": "Nest into shipping_address object as 'longitude' property."
+    },
+    {
+      "source_field": "Phone",
+      "target_field": "phone",
+      "source_type": "phone",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "Fax",
+      "target_field": "fax",
+      "source_type": "phone",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "AccountNumber",
+      "target_field": "account_number",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "Website",
+      "target_field": "website_url",
+      "source_type": "url",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "PhotoUrl",
+      "target_field": "photo_url",
+      "source_type": "url",
+      "target_type": "string",
+      "required": false,
+      "transformation": "prepend_instance_url",
+      "notes": "Salesforce returns a relative path. Prepend the Salesforce instance URL to form a fully qualified URL."
+    },
+    {
+      "source_field": "Sic",
+      "target_field": "sic_code",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "SicDesc",
+      "target_field": "sic_description",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "Industry",
+      "target_field": "industry",
+      "source_type": "picklist",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Picklist value passed through as string."
+    },
+    {
+      "source_field": "AnnualRevenue",
+      "target_field": "annual_revenue",
+      "source_type": "currency",
+      "target_type": "number",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Consider populating annual_revenue_currency from CurrencyIsoCode if multi-currency is enabled."
+    },
+    {
+      "source_field": "NumberOfEmployees",
+      "target_field": "employee_count",
+      "source_type": "int",
+      "target_type": "integer",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "Ownership",
+      "target_field": "ownership_type",
+      "source_type": "picklist",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Picklist value passed through as string."
+    },
+    {
+      "source_field": "TickerSymbol",
+      "target_field": "ticker_symbol",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "Description",
+      "target_field": "description",
+      "source_type": "textarea",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "Rating",
+      "target_field": "rating",
+      "source_type": "picklist",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "Site",
+      "target_field": "site",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "AccountSource",
+      "target_field": "account_source",
+      "source_type": "picklist",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "OwnerId",
+      "target_field": "owner_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Salesforce User ID preserved as string."
+    },
+    {
+      "source_field": "Jigsaw",
+      "target_field": "data_com_key",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "CleanStatus",
+      "target_field": "clean_status",
+      "source_type": "picklist",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "DunsNumber",
+      "target_field": "duns_number",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "Tradestyle",
+      "target_field": "tradestyle",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "NaicsCode",
+      "target_field": "naics_code",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "NaicsDesc",
+      "target_field": "naics_description",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "YearStarted",
+      "target_field": "year_started",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "DandBCompanyId",
+      "target_field": "dandb_company_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Salesforce DandBCompany ID preserved as string."
+    },
+    {
+      "source_field": "OperatingHoursId",
+      "target_field": "operating_hours_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Salesforce OperatingHours ID preserved as string."
+    },
+    {
+      "source_field": "IsDeleted",
+      "target_field": "is_deleted",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "MasterRecordId",
+      "target_field": "master_record_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Only populated for merged records retrieved via queryAll()."
+    },
+    {
+      "source_field": "CreatedDate",
+      "target_field": "created_date",
+      "source_type": "datetime",
+      "target_type": "string",
+      "required": false,
+      "transformation": "iso8601_format",
+      "notes": "Ensure output is in ISO 8601 format with timezone (e.g., 2024-01-15T10:30:00.000+0000)."
+    },
+    {
+      "source_field": "CreatedById",
+      "target_field": "created_by_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "LastModifiedDate",
+      "target_field": "last_modified_date",
+      "source_type": "datetime",
+      "target_type": "string",
+      "required": false,
+      "transformation": "iso8601_format",
+      "notes": "Ensure output is in ISO 8601 format with timezone."
+    },
+    {
+      "source_field": "LastModifiedById",
+      "target_field": "last_modified_by_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping."
+    },
+    {
+      "source_field": "SystemModstamp",
+      "target_field": "system_modstamp",
+      "source_type": "datetime",
+      "target_type": "string",
+      "required": false,
+      "transformation": "iso8601_format",
+      "notes": "Ensure output is in ISO 8601 format with timezone."
+    },
+    {
+      "source_field": "LastActivityDate",
+      "target_field": "last_activity_date",
+      "source_type": "date",
+      "target_type": "string",
+      "required": false,
+      "transformation": null,
+      "notes": "Direct mapping. Date-only format (YYYY-MM-DD)."
+    },
+    {
+      "source_field": "LastViewedDate",
+      "target_field": "last_viewed_date",
+      "source_type": "datetime",
+      "target_type": "string",
+      "required": false,
+      "transformation": "iso8601_format",
+      "notes": "Ensure output is in ISO 8601 format. May be null."
+    },
+    {
+      "source_field": "LastReferencedDate",
+      "target_field": "last_referenced_date",
+      "source_type": "datetime",
+      "target_type": "string",
+      "required": false,
+      "transformation": "iso8601_format",
+      "notes": "Ensure output is in ISO 8601 format. May be null."
+    }
+  ],
+  "unmapped_source_fields": [
+    {
+      "field": "JigsawCompanyId",
+      "reason": "Derived field. The Jigsaw field (mapped to data_com_key) is the primary source. JigsawCompanyId is redundant."
+    }
+  ],
+  "transformation_definitions": {
+    "nest_address": "Combine individual flat address fields (Street, City, State, PostalCode, Country, Latitude, Longitude) into a nested address object. If all address fields are null, set the address object to null.",
+    "prepend_instance_url": "Prepend the Salesforce instance base URL to the relative path returned by Salesforce to produce a fully qualified URL.",
+    "iso8601_format": "Ensure the datetime value is formatted as an ISO 8601 string with timezone offset (e.g., 2024-01-15T10:30:00.000Z)."
+  }
+}

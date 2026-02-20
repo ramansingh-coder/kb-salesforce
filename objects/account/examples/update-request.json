@@ -1,0 +1,17 @@
+{
+  "_comment": "PATCH /services/data/v59.0/sobjects/Account/001xx000003DGbYAAW - Partial update of an existing Account. Only fields being changed are included. Id is specified in the URL, not the body.",
+  "_method": "PATCH",
+  "_endpoint": "/services/data/v59.0/sobjects/Account/001xx000003DGbYAAW",
+  "_content_type": "application/json",
+  "Phone": "+1 (415) 555-9876",
+  "AnnualRevenue": 5500000000,
+  "NumberOfEmployees": 13200,
+  "Rating": "Hot",
+  "Type": "Customer - Direct",
+  "Description": "Acme Corporation is a leading global technology company specializing in enterprise software solutions, cloud computing infrastructure, and digital transformation services. Founded in 1998, Acme serves over 12,000 customers across 50 countries. Recently expanded into AI-powered analytics and automation platforms.",
+  "BillingStreet": "100 California Street\nFloor 25",
+  "BillingCity": "San Francisco",
+  "BillingState": "CA",
+  "BillingPostalCode": "94111",
+  "BillingCountry": "US"
+}
