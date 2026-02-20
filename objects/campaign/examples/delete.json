@@ -1,0 +1,69 @@
+{
+  "description": "Examples of deleting Salesforce Campaign records via the REST API.",
+  "endpoint": "DELETE /services/data/v59.0/sobjects/Campaign/{Id}",
+  "examples": [
+    {
+      "name": "Delete a Campaign",
+      "description": "Soft-delete a campaign record, moving it to the Recycle Bin.",
+      "endpoint": "DELETE /services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG",
+      "request": null,
+      "response": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Salesforce performs a soft delete. The record is moved to the Recycle Bin and can be restored within 15 days. The IsDeleted field is set to true."
+    },
+    {
+      "name": "Delete a Parent Campaign",
+      "description": "Delete a campaign that has child campaigns in a hierarchy.",
+      "endpoint": "DELETE /services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG",
+      "request": null,
+      "response": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Deleting a parent campaign does NOT cascade-delete child campaigns. Child campaigns have their ParentId set to null and become top-level campaigns. Hierarchy rollup fields are recalculated accordingly."
+    },
+    {
+      "name": "Query Deleted Campaigns",
+      "description": "Retrieve soft-deleted campaign records from the Recycle Bin using queryAll.",
+      "query": "SELECT Id, Name, Type, Status, IsDeleted, LastModifiedDate FROM Campaign WHERE IsDeleted = true ALL ROWS",
+      "response": {
+        "totalSize": 1,
+        "done": true,
+        "records": [
+          {
+            "attributes": {
+              "type": "Campaign",
+              "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG"
+            },
+            "Id": "701Hn00000AbCdEFG",
+            "Name": "Cancelled Q1 Direct Mail",
+            "Type": "Direct Mail",
+            "Status": "Aborted",
+            "IsDeleted": true,
+            "LastModifiedDate": "2026-02-15T11:00:00.000+0000"
+          }
+        ]
+      },
+      "notes": "Use the ALL ROWS keyword or queryAll() API to retrieve deleted records. Records remain in the Recycle Bin for 15 days before permanent deletion."
+    },
+    {
+      "name": "Undelete a Campaign",
+      "description": "Restore a soft-deleted campaign from the Recycle Bin.",
+      "endpoint": "POST /services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG?_HttpMethod=PATCH",
+      "alternativeEndpoint": "Use the undelete() SOAP API call or REST Composite resource",
+      "request": {
+        "method": "undelete",
+        "ids": ["701Hn00000AbCdEFG"]
+      },
+      "notes": "Undelete restores the campaign and its field values. However, CampaignMember records that were cascade-deleted may not be restored. Verify member associations after undelete."
+    }
+  ],
+  "cascadeBehavior": {
+    "campaignMembers": "CampaignMember records associated with the deleted campaign are cascade-deleted (moved to Recycle Bin).",
+    "opportunities": "Opportunity records are NOT deleted. The Opportunity.CampaignId field is set to null on the associated Opportunities.",
+    "childCampaigns": "Child campaigns are NOT deleted. Their ParentId is set to null, making them top-level campaigns.",
+    "activities": "Tasks and Events associated with the campaign via WhatId are NOT deleted. Their WhatId is set to null."
+  }
+}

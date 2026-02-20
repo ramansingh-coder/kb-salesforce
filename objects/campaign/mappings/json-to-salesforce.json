@@ -1,0 +1,240 @@
+{
+  "mappingName": "CDM Campaign to Salesforce Campaign",
+  "direction": "json-to-salesforce",
+  "sourceFormat": "CDM (Common Data Model)",
+  "targetFormat": "Salesforce Campaign",
+  "version": "1.0.0",
+  "fieldMappings": [
+    {
+      "source": "id",
+      "target": "Id",
+      "type": "string",
+      "notes": "System-generated on create. Only used for update/upsert operations.",
+      "createable": false,
+      "updateable": false
+    },
+    {
+      "source": "campaign_name",
+      "target": "Name",
+      "type": "string",
+      "required": true,
+      "notes": "Required field. Maximum 80 characters."
+    },
+    {
+      "source": "parent_campaign_id",
+      "target": "ParentId",
+      "type": "reference",
+      "required": false,
+      "notes": "Must reference a valid Campaign ID. Maximum hierarchy depth of 5 levels."
+    },
+    {
+      "source": "campaign_type",
+      "target": "Type",
+      "type": "picklist",
+      "required": false,
+      "notes": "Must match an active picklist value. Standard values: Conference, Webinar, Trade Show, Public Relations, Partners, Referral Program, Advertisement, Banner Ads, Direct Mail, Email, Telemarketing, Other."
+    },
+    {
+      "source": "status",
+      "target": "Status",
+      "type": "picklist",
+      "required": false,
+      "notes": "Must match an active picklist value. Standard values: Planned, In Progress, Completed, Aborted."
+    },
+    {
+      "source": "start_date",
+      "target": "StartDate",
+      "type": "date",
+      "required": false,
+      "transform": "Format as YYYY-MM-DD. Strip any time component."
+    },
+    {
+      "source": "end_date",
+      "target": "EndDate",
+      "type": "date",
+      "required": false,
+      "transform": "Format as YYYY-MM-DD. Strip any time component."
+    },
+    {
+      "source": "expected_revenue",
+      "target": "ExpectedRevenue",
+      "type": "currency",
+      "required": false,
+      "notes": "Numeric value. Currency determined by org default or record currency in multi-currency orgs."
+    },
+    {
+      "source": "budgeted_cost",
+      "target": "BudgetedCost",
+      "type": "currency",
+      "required": false,
+      "notes": "Numeric value representing the planned budget."
+    },
+    {
+      "source": "actual_cost",
+      "target": "ActualCost",
+      "type": "currency",
+      "required": false,
+      "notes": "Numeric value representing actual expenditure."
+    },
+    {
+      "source": "expected_response_percent",
+      "target": "ExpectedResponse",
+      "type": "percent",
+      "required": false,
+      "transform": "Pass as numeric percentage value (e.g., 25.0 for 25%). Salesforce stores as percentage."
+    },
+    {
+      "source": "number_sent",
+      "target": "NumberSent",
+      "type": "double",
+      "required": false,
+      "notes": "Whole number representing count of targeted individuals."
+    },
+    {
+      "source": "is_active",
+      "target": "IsActive",
+      "type": "boolean",
+      "required": false,
+      "transform": "Convert to boolean. Defaults to false if not provided."
+    },
+    {
+      "source": "description",
+      "target": "Description",
+      "type": "textarea",
+      "required": false,
+      "notes": "Maximum 32,000 characters. Truncate if source exceeds limit."
+    },
+    {
+      "source": "owner_id",
+      "target": "OwnerId",
+      "type": "reference",
+      "required": false,
+      "notes": "Must reference a valid, active User ID. Defaults to the API user if not specified on create."
+    },
+    {
+      "source": "campaign_member_record_type_id",
+      "target": "CampaignMemberRecordTypeId",
+      "type": "reference",
+      "required": false,
+      "notes": "Must reference a valid RecordType configured for CampaignMember."
+    }
+  ],
+  "unmappedTargetFields": [
+    {
+      "field": "NumberOfLeads",
+      "reason": "Read-only aggregate. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "NumberOfConvertedLeads",
+      "reason": "Read-only aggregate. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "NumberOfContacts",
+      "reason": "Read-only aggregate. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "NumberOfResponses",
+      "reason": "Read-only aggregate. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "NumberOfWonOpportunities",
+      "reason": "Read-only aggregate. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "NumberOfOpportunities",
+      "reason": "Read-only aggregate. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "AmountAllOpportunities",
+      "reason": "Read-only aggregate. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "AmountWonOpportunities",
+      "reason": "Read-only aggregate. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyNumberOfLeads",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyNumberOfConvertedLeads",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyNumberOfContacts",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyNumberOfResponses",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyNumberOfWonOpportunities",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyNumberOfOpportunities",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyAmountAllOpportunities",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyAmountWonOpportunities",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyNumberSent",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyExpectedRevenue",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyBudgetedCost",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "HierarchyActualCost",
+      "reason": "Read-only hierarchy rollup. Auto-calculated by Salesforce."
+    },
+    {
+      "field": "CreatedDate",
+      "reason": "System-generated. Read-only."
+    },
+    {
+      "field": "CreatedById",
+      "reason": "System-generated. Read-only."
+    },
+    {
+      "field": "LastModifiedDate",
+      "reason": "System-generated. Read-only."
+    },
+    {
+      "field": "LastModifiedById",
+      "reason": "System-generated. Read-only."
+    },
+    {
+      "field": "SystemModstamp",
+      "reason": "System-generated. Read-only."
+    },
+    {
+      "field": "LastActivityDate",
+      "reason": "System-generated. Read-only."
+    },
+    {
+      "field": "LastViewedDate",
+      "reason": "System-generated. Read-only."
+    },
+    {
+      "field": "LastReferencedDate",
+      "reason": "System-generated. Read-only."
+    },
+    {
+      "field": "IsDeleted",
+      "reason": "System-generated. Read-only."
+    }
+  ]
+}

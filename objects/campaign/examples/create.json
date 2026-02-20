@@ -1,0 +1,110 @@
+{
+  "description": "Examples of creating Salesforce Campaign records via the REST API.",
+  "endpoint": "POST /services/data/v59.0/sobjects/Campaign",
+  "examples": [
+    {
+      "name": "Minimal Create",
+      "description": "Create a campaign with only the required field (Name).",
+      "request": {
+        "Name": "Q3 2026 Product Launch"
+      },
+      "response": {
+        "id": "701Hn00000AbCdEFG",
+        "success": true,
+        "errors": []
+      },
+      "notes": "Name is the only required field. Status defaults to 'Planned', IsActive defaults to false."
+    },
+    {
+      "name": "Full Create - Email Campaign",
+      "description": "Create a fully populated email marketing campaign.",
+      "request": {
+        "Name": "FY2026 Spring Email Nurture",
+        "Type": "Email",
+        "Status": "Planned",
+        "StartDate": "2026-04-01",
+        "EndDate": "2026-06-30",
+        "ExpectedRevenue": 500000.00,
+        "BudgetedCost": 25000.00,
+        "ActualCost": 0.00,
+        "ExpectedResponse": 12.5,
+        "NumberSent": 50000,
+        "IsActive": true,
+        "Description": "Multi-touch email nurture campaign targeting mid-market prospects in the financial services vertical. Includes 6 emails over 90 days with progressive profiling."
+      },
+      "response": {
+        "id": "701Hn00000BcDeFGH",
+        "success": true,
+        "errors": []
+      },
+      "notes": "All writable fields populated. Read-only aggregate and hierarchy fields will be auto-populated by Salesforce as CampaignMembers and Opportunities are associated."
+    },
+    {
+      "name": "Create with Parent - Child Campaign",
+      "description": "Create a child campaign under an existing parent campaign hierarchy.",
+      "request": {
+        "Name": "Spring Webinar - Cloud Security",
+        "ParentId": "701Hn00000AbCdEFG",
+        "Type": "Webinar",
+        "Status": "Planned",
+        "StartDate": "2026-04-15",
+        "EndDate": "2026-04-15",
+        "ExpectedRevenue": 75000.00,
+        "BudgetedCost": 5000.00,
+        "IsActive": true,
+        "Description": "Individual webinar session under the FY2026 Spring Webinar Series parent campaign. Topic: Enterprise Cloud Security Best Practices.",
+        "ExpectedResponse": 25.0,
+        "NumberSent": 3000
+      },
+      "response": {
+        "id": "701Hn00000CdEfGHI",
+        "success": true,
+        "errors": []
+      },
+      "notes": "ParentId must reference a valid, existing Campaign record. Maximum hierarchy depth is 5 levels. This child campaign's stats will roll up to the parent's Hierarchy* fields."
+    },
+    {
+      "name": "Create - Trade Show Campaign",
+      "description": "Create a trade show campaign with budget tracking.",
+      "request": {
+        "Name": "Dreamforce 2026",
+        "Type": "Trade Show",
+        "Status": "Planned",
+        "StartDate": "2026-09-15",
+        "EndDate": "2026-09-18",
+        "ExpectedRevenue": 2000000.00,
+        "BudgetedCost": 350000.00,
+        "IsActive": true,
+        "Description": "Salesforce Dreamforce 2026 conference. Includes booth, speaking sessions, customer dinner, and partner meetings."
+      },
+      "response": {
+        "id": "701Hn00000DeFgHIJ",
+        "success": true,
+        "errors": []
+      },
+      "notes": "Large-scale campaign. Track ROI after the event by updating ActualCost and monitoring AmountWonOpportunities."
+    },
+    {
+      "name": "Create with CampaignMember RecordType",
+      "description": "Create a campaign with a specific CampaignMember record type for custom member tracking.",
+      "request": {
+        "Name": "Partner Referral Program Q2 2026",
+        "Type": "Referral Program",
+        "Status": "In Progress",
+        "StartDate": "2026-04-01",
+        "EndDate": "2026-06-30",
+        "IsActive": true,
+        "Description": "Partner referral incentive program for Q2. Partners earn commission on referred deals that close.",
+        "CampaignMemberRecordTypeId": "012Hn00000AbCdEFG",
+        "ExpectedRevenue": 1000000.00,
+        "BudgetedCost": 50000.00
+      },
+      "response": {
+        "id": "701Hn00000EfGhIJK",
+        "success": true,
+        "errors": []
+      },
+      "notes": "CampaignMemberRecordTypeId controls which page layouts and picklist values are shown for CampaignMember records created under this campaign."
+    }
+  ]
+}

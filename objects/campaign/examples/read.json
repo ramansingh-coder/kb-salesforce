@@ -1,0 +1,236 @@
+{
+  "description": "Examples of reading Salesforce Campaign records via the REST API and SOQL.",
+  "examples": [
+    {
+      "name": "Get by ID",
+      "description": "Retrieve a single campaign record by its Salesforce ID.",
+      "endpoint": "GET /services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG",
+      "response": {
+        "attributes": {
+          "type": "Campaign",
+          "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG"
+        },
+        "Id": "701Hn00000AbCdEFG",
+        "IsDeleted": false,
+        "Name": "FY2026 Spring Email Nurture",
+        "ParentId": null,
+        "Type": "Email",
+        "Status": "In Progress",
+        "StartDate": "2026-04-01",
+        "EndDate": "2026-06-30",
+        "ExpectedRevenue": 500000.00,
+        "BudgetedCost": 25000.00,
+        "ActualCost": 18500.00,
+        "ExpectedResponse": 12.5,
+        "NumberSent": 50000,
+        "IsActive": true,
+        "Description": "Multi-touch email nurture campaign targeting mid-market prospects in the financial services vertical.",
+        "NumberOfLeads": 1250,
+        "NumberOfConvertedLeads": 180,
+        "NumberOfContacts": 3200,
+        "NumberOfResponses": 890,
+        "NumberOfWonOpportunities": 22,
+        "NumberOfOpportunities": 65,
+        "AmountAllOpportunities": 3250000.00,
+        "AmountWonOpportunities": 1450000.00,
+        "HierarchyNumberOfLeads": 1250,
+        "HierarchyNumberOfConvertedLeads": 180,
+        "HierarchyNumberOfContacts": 3200,
+        "HierarchyNumberOfResponses": 890,
+        "HierarchyNumberOfWonOpportunities": 22,
+        "HierarchyNumberOfOpportunities": 65,
+        "HierarchyAmountAllOpportunities": 3250000.00,
+        "HierarchyAmountWonOpportunities": 1450000.00,
+        "HierarchyNumberSent": 50000,
+        "HierarchyExpectedRevenue": 500000.00,
+        "HierarchyBudgetedCost": 25000.00,
+        "HierarchyActualCost": 18500.00,
+        "OwnerId": "005Hn00000AbCdEFG",
+        "CreatedDate": "2026-02-01T10:00:00.000+0000",
+        "CreatedById": "005Hn00000AbCdEFG",
+        "LastModifiedDate": "2026-05-15T14:30:00.000+0000",
+        "LastModifiedById": "005Hn00000AbCdEFG",
+        "SystemModstamp": "2026-05-15T14:30:00.000+0000",
+        "LastActivityDate": "2026-05-14",
+        "LastViewedDate": "2026-05-15T14:30:00.000+0000",
+        "LastReferencedDate": "2026-05-15T14:30:00.000+0000",
+        "CampaignMemberRecordTypeId": null
+      }
+    },
+    {
+      "name": "SOQL - Active Campaigns",
+      "description": "Query all active campaigns with key fields.",
+      "query": "SELECT Id, Name, Type, Status, StartDate, EndDate, IsActive, NumberOfLeads, NumberOfContacts, NumberOfResponses, NumberOfOpportunities, AmountWonOpportunities, OwnerId FROM Campaign WHERE IsActive = true ORDER BY StartDate DESC",
+      "response": {
+        "totalSize": 3,
+        "done": true,
+        "records": [
+          {
+            "attributes": {
+              "type": "Campaign",
+              "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG"
+            },
+            "Id": "701Hn00000AbCdEFG",
+            "Name": "FY2026 Spring Email Nurture",
+            "Type": "Email",
+            "Status": "In Progress",
+            "StartDate": "2026-04-01",
+            "EndDate": "2026-06-30",
+            "IsActive": true,
+            "NumberOfLeads": 1250,
+            "NumberOfContacts": 3200,
+            "NumberOfResponses": 890,
+            "NumberOfOpportunities": 65,
+            "AmountWonOpportunities": 1450000.00,
+            "OwnerId": "005Hn00000AbCdEFG"
+          },
+          {
+            "attributes": {
+              "type": "Campaign",
+              "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000BcDeFGH"
+            },
+            "Id": "701Hn00000BcDeFGH",
+            "Name": "Partner Referral Program Q2 2026",
+            "Type": "Referral Program",
+            "Status": "In Progress",
+            "StartDate": "2026-04-01",
+            "EndDate": "2026-06-30",
+            "IsActive": true,
+            "NumberOfLeads": 85,
+            "NumberOfContacts": 120,
+            "NumberOfResponses": 42,
+            "NumberOfOpportunities": 18,
+            "AmountWonOpportunities": 320000.00,
+            "OwnerId": "005Hn00000BcDeFGH"
+          },
+          {
+            "attributes": {
+              "type": "Campaign",
+              "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000CdEfGHI"
+            },
+            "Id": "701Hn00000CdEfGHI",
+            "Name": "Q1 2026 Webinar - AI in Finance",
+            "Type": "Webinar",
+            "Status": "Completed",
+            "StartDate": "2026-02-20",
+            "EndDate": "2026-02-20",
+            "IsActive": true,
+            "NumberOfLeads": 420,
+            "NumberOfContacts": 680,
+            "NumberOfResponses": 310,
+            "NumberOfOpportunities": 28,
+            "AmountWonOpportunities": 560000.00,
+            "OwnerId": "005Hn00000AbCdEFG"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SOQL - Campaign Hierarchy",
+      "description": "Query campaigns with hierarchy rollup data for a parent campaign and its children.",
+      "query": "SELECT Id, Name, ParentId, Parent.Name, Type, Status, NumberOfLeads, NumberOfContacts, HierarchyNumberOfLeads, HierarchyNumberOfContacts, HierarchyAmountWonOpportunities FROM Campaign WHERE ParentId = '701Hn00000AbCdEFG' OR Id = '701Hn00000AbCdEFG' ORDER BY ParentId NULLS FIRST, Name",
+      "response": {
+        "totalSize": 4,
+        "done": true,
+        "records": [
+          {
+            "attributes": { "type": "Campaign", "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG" },
+            "Id": "701Hn00000AbCdEFG",
+            "Name": "FY2026 Spring Webinar Series",
+            "ParentId": null,
+            "Parent": null,
+            "Type": "Webinar",
+            "Status": "In Progress",
+            "NumberOfLeads": 50,
+            "NumberOfContacts": 120,
+            "HierarchyNumberOfLeads": 890,
+            "HierarchyNumberOfContacts": 1450,
+            "HierarchyAmountWonOpportunities": 2800000.00
+          },
+          {
+            "attributes": { "type": "Campaign", "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000DeFgHIJ" },
+            "Id": "701Hn00000DeFgHIJ",
+            "Name": "Webinar - AI in Healthcare",
+            "ParentId": "701Hn00000AbCdEFG",
+            "Parent": { "attributes": { "type": "Campaign" }, "Name": "FY2026 Spring Webinar Series" },
+            "Type": "Webinar",
+            "Status": "Completed",
+            "NumberOfLeads": 280,
+            "NumberOfContacts": 450,
+            "HierarchyNumberOfLeads": 280,
+            "HierarchyNumberOfContacts": 450,
+            "HierarchyAmountWonOpportunities": 950000.00
+          },
+          {
+            "attributes": { "type": "Campaign", "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000EfGhIJK" },
+            "Id": "701Hn00000EfGhIJK",
+            "Name": "Webinar - Cloud Security",
+            "ParentId": "701Hn00000AbCdEFG",
+            "Parent": { "attributes": { "type": "Campaign" }, "Name": "FY2026 Spring Webinar Series" },
+            "Type": "Webinar",
+            "Status": "In Progress",
+            "NumberOfLeads": 310,
+            "NumberOfContacts": 520,
+            "HierarchyNumberOfLeads": 310,
+            "HierarchyNumberOfContacts": 520,
+            "HierarchyAmountWonOpportunities": 1100000.00
+          },
+          {
+            "attributes": { "type": "Campaign", "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000FgHiJKL" },
+            "Id": "701Hn00000FgHiJKL",
+            "Name": "Webinar - Data Analytics Trends",
+            "ParentId": "701Hn00000AbCdEFG",
+            "Parent": { "attributes": { "type": "Campaign" }, "Name": "FY2026 Spring Webinar Series" },
+            "Type": "Webinar",
+            "Status": "Planned",
+            "NumberOfLeads": 250,
+            "NumberOfContacts": 360,
+            "HierarchyNumberOfLeads": 250,
+            "HierarchyNumberOfContacts": 360,
+            "HierarchyAmountWonOpportunities": 750000.00
+          }
+        ]
+      }
+    },
+    {
+      "name": "SOQL - Campaign ROI Analysis",
+      "description": "Query campaigns with financial data for ROI analysis.",
+      "query": "SELECT Id, Name, Type, Status, BudgetedCost, ActualCost, ExpectedRevenue, AmountWonOpportunities, AmountAllOpportunities, NumberOfWonOpportunities, NumberOfOpportunities FROM Campaign WHERE Status = 'Completed' AND ActualCost > 0 ORDER BY AmountWonOpportunities DESC NULLS LAST",
+      "response": {
+        "totalSize": 2,
+        "done": true,
+        "records": [
+          {
+            "attributes": { "type": "Campaign", "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG" },
+            "Id": "701Hn00000AbCdEFG",
+            "Name": "Dreamforce 2025",
+            "Type": "Trade Show",
+            "Status": "Completed",
+            "BudgetedCost": 350000.00,
+            "ActualCost": 325000.00,
+            "ExpectedRevenue": 2000000.00,
+            "AmountWonOpportunities": 4200000.00,
+            "AmountAllOpportunities": 8500000.00,
+            "NumberOfWonOpportunities": 45,
+            "NumberOfOpportunities": 120
+          },
+          {
+            "attributes": { "type": "Campaign", "url": "/services/data/v59.0/sobjects/Campaign/701Hn00000BcDeFGH" },
+            "Id": "701Hn00000BcDeFGH",
+            "Name": "Q4 2025 Direct Mail Campaign",
+            "Type": "Direct Mail",
+            "Status": "Completed",
+            "BudgetedCost": 45000.00,
+            "ActualCost": 42000.00,
+            "ExpectedRevenue": 200000.00,
+            "AmountWonOpportunities": 185000.00,
+            "AmountAllOpportunities": 420000.00,
+            "NumberOfWonOpportunities": 8,
+            "NumberOfOpportunities": 22
+          }
+        ]
+      },
+      "notes": "ROI can be calculated as ((AmountWonOpportunities - ActualCost) / ActualCost) * 100. For the first record: ((4200000 - 325000) / 325000) * 100 = 1192.3% ROI."
+    }
+  ]
+}

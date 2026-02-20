@@ -1,0 +1,147 @@
+{
+  "object": "Campaign",
+  "description": "Standard picklist field values for the Campaign object. Values may be customized per Salesforce org by the administrator. Always validate against the target org's active picklist values before data loading.",
+  "picklists": [
+    {
+      "field": "Type",
+      "label": "Type",
+      "restrictedPicklist": false,
+      "description": "Classifies the campaign by marketing channel or tactic. Non-restricted picklist: custom values can be entered via API even if not in the picklist definition, unless the org has enabled restricted picklist enforcement.",
+      "values": [
+        {
+          "value": "Conference",
+          "active": true,
+          "defaultValue": false,
+          "description": "In-person or virtual conferences and summits."
+        },
+        {
+          "value": "Webinar",
+          "active": true,
+          "defaultValue": false,
+          "description": "Online webinars and virtual events."
+        },
+        {
+          "value": "Trade Show",
+          "active": true,
+          "defaultValue": false,
+          "description": "Industry trade shows and exhibitions."
+        },
+        {
+          "value": "Public Relations",
+          "active": true,
+          "defaultValue": false,
+          "description": "PR campaigns, press releases, and media outreach."
+        },
+        {
+          "value": "Partners",
+          "active": true,
+          "defaultValue": false,
+          "description": "Partner co-marketing and joint campaigns."
+        },
+        {
+          "value": "Referral Program",
+          "active": true,
+          "defaultValue": false,
+          "description": "Customer or partner referral incentive programs."
+        },
+        {
+          "value": "Advertisement",
+          "active": true,
+          "defaultValue": false,
+          "description": "Paid advertising campaigns (print, digital, broadcast)."
+        },
+        {
+          "value": "Banner Ads",
+          "active": true,
+          "defaultValue": false,
+          "description": "Online display and banner advertising."
+        },
+        {
+          "value": "Direct Mail",
+          "active": true,
+          "defaultValue": false,
+          "description": "Physical direct mail campaigns."
+        },
+        {
+          "value": "Email",
+          "active": true,
+          "defaultValue": false,
+          "description": "Email marketing campaigns and nurture sequences."
+        },
+        {
+          "value": "Telemarketing",
+          "active": true,
+          "defaultValue": false,
+          "description": "Outbound phone campaigns and telemarketing."
+        },
+        {
+          "value": "Other",
+          "active": true,
+          "defaultValue": false,
+          "description": "Campaign types not covered by other categories."
+        }
+      ]
+    },
+    {
+      "field": "Status",
+      "label": "Status",
+      "restrictedPicklist": false,
+      "description": "Indicates the current lifecycle stage of the campaign. Defaults to 'Planned' for new records.",
+      "values": [
+        {
+          "value": "Planned",
+          "active": true,
+          "defaultValue": true,
+          "description": "Campaign is in the planning phase. Not yet launched."
+        },
+        {
+          "value": "In Progress",
+          "active": true,
+          "defaultValue": false,
+          "description": "Campaign is currently active and running."
+        },
+        {
+          "value": "Completed",
+          "active": true,
+          "defaultValue": false,
+          "description": "Campaign has finished execution. Results are being tracked."
+        },
+        {
+          "value": "Aborted",
+          "active": true,
+          "defaultValue": false,
+          "description": "Campaign was cancelled or terminated before completion."
+        }
+      ]
+    }
+  ],
+  "relatedPicklists": [
+    {
+      "object": "CampaignMember",
+      "field": "Status",
+      "label": "Member Status",
+      "description": "CampaignMember status values are configured per-campaign via the CampaignMemberStatus object, not as a standard picklist on Campaign. Each campaign has its own set of member statuses.",
+      "defaultValues": [
+        {
+          "value": "Sent",
+          "isResponded": false,
+          "isDefault": true,
+          "description": "Default status for new members. Indicates the campaign communication was sent but no response recorded."
+        },
+        {
+          "value": "Responded",
+          "isResponded": true,
+          "isDefault": false,
+          "description": "Indicates the member responded to the campaign. Counts toward NumberOfResponses."
+        }
+      ],
+      "customizationNotes": "Organizations commonly add custom statuses such as 'Registered', 'Attended', 'No Show', 'Downloaded', 'Clicked', etc. Each custom status must have its IsResponded flag configured to determine whether it counts as a response."
+    }
+  ],
+  "validationNotes": {
+    "apiValidation": "For non-restricted picklists, the API accepts any string value, even if not in the picklist definition. For restricted picklists, the API rejects invalid values with INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST.",
+    "recommendation": "Always query the target org's picklist metadata via the Describe API before data loading to ensure values match. Use: GET /services/data/v59.0/sobjects/Campaign/describe",
+    "nullHandling": "Both Type and Status accept null values. Setting to null clears the field.",
+    "caseHandling": "Picklist values are case-sensitive in the API. 'email' will not match 'Email'."
+  }
+}

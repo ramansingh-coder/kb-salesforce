@@ -1,0 +1,104 @@
+{
+  "description": "Examples of updating Salesforce Campaign records via the REST API.",
+  "endpoint": "PATCH /services/data/v59.0/sobjects/Campaign/{Id}",
+  "examples": [
+    {
+      "name": "Update Status to In Progress",
+      "description": "Transition a campaign from Planned to In Progress when the campaign launches.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG",
+      "request": {
+        "Status": "In Progress",
+        "IsActive": true
+      },
+      "response": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "HTTP 204 No Content indicates success. Setting IsActive to true makes the campaign visible in lookup dialogs."
+    },
+    {
+      "name": "Update Financial Fields",
+      "description": "Update actual cost and expected revenue mid-campaign.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG",
+      "request": {
+        "ActualCost": 42500.00,
+        "ExpectedRevenue": 750000.00,
+        "NumberSent": 62000
+      },
+      "response": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Financial fields can be updated at any time. Useful for tracking costs as they accrue during the campaign."
+    },
+    {
+      "name": "Complete a Campaign",
+      "description": "Mark a campaign as completed with final cost figures.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG",
+      "request": {
+        "Status": "Completed",
+        "ActualCost": 48200.00,
+        "EndDate": "2026-06-28"
+      },
+      "response": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Updating Status to Completed does not automatically set IsActive to false. Update both fields if you want to deactivate the campaign."
+    },
+    {
+      "name": "Reparent a Campaign",
+      "description": "Move a campaign to a different parent in the campaign hierarchy.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Campaign/701Hn00000CdEfGHI",
+      "request": {
+        "ParentId": "701Hn00000BcDeFGH"
+      },
+      "response": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Changing ParentId triggers recalculation of Hierarchy* rollup fields on both the old and new parent branches. Ensure the move does not exceed the 5-level hierarchy limit."
+    },
+    {
+      "name": "Remove Parent (Make Top-Level)",
+      "description": "Detach a campaign from its parent, making it a top-level campaign.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Campaign/701Hn00000CdEfGHI",
+      "request": {
+        "ParentId": null
+      },
+      "response": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Setting ParentId to null makes the campaign a root-level campaign. Hierarchy rollup fields on the former parent will be recalculated."
+    },
+    {
+      "name": "Transfer Ownership",
+      "description": "Reassign campaign ownership to a different user.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG",
+      "request": {
+        "OwnerId": "005Hn00000NewOwner"
+      },
+      "response": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "New owner must be an active User with the Marketing User permission. Ownership transfer does not affect CampaignMember records."
+    },
+    {
+      "name": "Abort a Campaign",
+      "description": "Cancel a campaign and deactivate it.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Campaign/701Hn00000AbCdEFG",
+      "request": {
+        "Status": "Aborted",
+        "IsActive": false,
+        "Description": "Campaign aborted due to budget reallocation. Existing members and opportunity associations preserved for reporting."
+      },
+      "response": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Aborting and deactivating preserves all historical data. CampaignMember records and Opportunity associations remain intact for reporting purposes."
+    }
+  ]
+}

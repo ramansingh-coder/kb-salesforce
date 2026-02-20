@@ -1,0 +1,84 @@
+{
+  "description": "Common SOQL query examples for the Salesforce Campaign object.",
+  "examples": [
+    {
+      "name": "All Active Campaigns",
+      "description": "Retrieve all active campaigns ordered by start date.",
+      "query": "SELECT Id, Name, Type, Status, StartDate, EndDate, IsActive, OwnerId FROM Campaign WHERE IsActive = true ORDER BY StartDate DESC",
+      "useCase": "Populate a campaign selection dropdown in an integration UI."
+    },
+    {
+      "name": "Campaigns by Type",
+      "description": "Find all webinar campaigns created in the current year.",
+      "query": "SELECT Id, Name, Status, StartDate, EndDate, NumberOfLeads, NumberOfContacts, NumberOfResponses FROM Campaign WHERE Type = 'Webinar' AND CreatedDate = THIS_YEAR ORDER BY StartDate ASC",
+      "useCase": "Marketing team reporting on webinar program performance."
+    },
+    {
+      "name": "Campaigns by Status",
+      "description": "Find all campaigns currently in progress.",
+      "query": "SELECT Id, Name, Type, StartDate, EndDate, BudgetedCost, ActualCost, NumberOfLeads, NumberOfContacts FROM Campaign WHERE Status = 'In Progress' ORDER BY EndDate ASC",
+      "useCase": "Operations dashboard showing campaigns requiring active management."
+    },
+    {
+      "name": "Campaign with Full Statistics",
+      "description": "Retrieve a single campaign with all aggregate and hierarchy statistics.",
+      "query": "SELECT Id, Name, Type, Status, StartDate, EndDate, ExpectedRevenue, BudgetedCost, ActualCost, ExpectedResponse, NumberSent, IsActive, Description, NumberOfLeads, NumberOfConvertedLeads, NumberOfContacts, NumberOfResponses, NumberOfWonOpportunities, NumberOfOpportunities, AmountAllOpportunities, AmountWonOpportunities, HierarchyNumberOfLeads, HierarchyNumberOfConvertedLeads, HierarchyNumberOfContacts, HierarchyNumberOfResponses, HierarchyNumberOfWonOpportunities, HierarchyNumberOfOpportunities, HierarchyAmountAllOpportunities, HierarchyAmountWonOpportunities, HierarchyNumberSent, HierarchyExpectedRevenue, HierarchyBudgetedCost, HierarchyActualCost, OwnerId, Owner.Name, CreatedDate, LastModifiedDate FROM Campaign WHERE Id = '701Hn00000AbCdEFG'",
+      "useCase": "Campaign detail view with complete statistics and hierarchy data."
+    },
+    {
+      "name": "Top-Level Campaigns (No Parent)",
+      "description": "Retrieve root campaigns that are at the top of their hierarchy.",
+      "query": "SELECT Id, Name, Type, Status, HierarchyNumberOfLeads, HierarchyNumberOfContacts, HierarchyAmountWonOpportunities, HierarchyBudgetedCost, HierarchyActualCost FROM Campaign WHERE ParentId = null AND IsActive = true ORDER BY Name ASC",
+      "useCase": "Campaign hierarchy overview showing only parent campaigns with rolled-up totals."
+    },
+    {
+      "name": "Child Campaigns of a Parent",
+      "description": "Retrieve all direct child campaigns under a specific parent.",
+      "query": "SELECT Id, Name, Type, Status, StartDate, EndDate, NumberOfLeads, NumberOfContacts, NumberOfResponses, AmountWonOpportunities FROM Campaign WHERE ParentId = '701Hn00000AbCdEFG' ORDER BY StartDate ASC",
+      "useCase": "Drill down into a parent campaign to see individual child campaign performance."
+    },
+    {
+      "name": "ROI Analysis - Completed Campaigns",
+      "description": "Retrieve completed campaigns with cost and revenue data for ROI calculation.",
+      "query": "SELECT Id, Name, Type, ActualCost, AmountWonOpportunities, AmountAllOpportunities, NumberOfWonOpportunities, NumberOfOpportunities, NumberOfResponses, NumberOfLeads, NumberOfContacts FROM Campaign WHERE Status = 'Completed' AND ActualCost > 0 ORDER BY AmountWonOpportunities DESC NULLS LAST LIMIT 50",
+      "useCase": "Executive dashboard for campaign ROI analysis. Calculate ROI as ((AmountWonOpportunities - ActualCost) / ActualCost) * 100."
+    },
+    {
+      "name": "Campaigns with No Responses",
+      "description": "Find active campaigns that have members but no responses yet.",
+      "query": "SELECT Id, Name, Type, Status, StartDate, NumberOfLeads, NumberOfContacts, NumberOfResponses, NumberSent FROM Campaign WHERE IsActive = true AND (NumberOfLeads > 0 OR NumberOfContacts > 0) AND NumberOfResponses = 0 ORDER BY StartDate ASC",
+      "useCase": "Identify campaigns that may need attention or follow-up."
+    },
+    {
+      "name": "Campaign Member Count by Campaign",
+      "description": "Aggregate query to get total member counts per campaign.",
+      "query": "SELECT CampaignId, Campaign.Name, COUNT(Id) MemberCount, SUM(HasResponded) RespondedCount FROM CampaignMember GROUP BY CampaignId, Campaign.Name ORDER BY MemberCount DESC LIMIT 20",
+      "useCase": "Identify the campaigns with the most members for workload planning."
+    },
+    {
+      "name": "Campaigns with Opportunities",
+      "description": "Find campaigns that have generated opportunities, including pipeline and closed values.",
+      "query": "SELECT Id, Name, Type, Status, NumberOfOpportunities, NumberOfWonOpportunities, AmountAllOpportunities, AmountWonOpportunities FROM Campaign WHERE NumberOfOpportunities > 0 ORDER BY AmountAllOpportunities DESC NULLS LAST LIMIT 25",
+      "useCase": "Sales-marketing alignment report showing campaign-influenced pipeline."
+    },
+    {
+      "name": "Recently Modified Campaigns",
+      "description": "Find campaigns modified in the last 7 days for incremental sync.",
+      "query": "SELECT Id, Name, Type, Status, StartDate, EndDate, IsActive, LastModifiedDate, SystemModstamp FROM Campaign WHERE LastModifiedDate >= LAST_N_DAYS:7 ORDER BY LastModifiedDate DESC",
+      "useCase": "Incremental data sync between Salesforce and an external system."
+    },
+    {
+      "name": "Budget Variance Analysis",
+      "description": "Compare budgeted vs actual costs for campaigns that have both values set.",
+      "query": "SELECT Id, Name, Type, Status, BudgetedCost, ActualCost, ExpectedRevenue, AmountWonOpportunities FROM Campaign WHERE BudgetedCost > 0 AND ActualCost > 0 ORDER BY (ActualCost - BudgetedCost) DESC",
+      "useCase": "Finance reporting to identify campaigns over or under budget.",
+      "notes": "SOQL does not support arithmetic in ORDER BY. Sort client-side by (ActualCost - BudgetedCost) for true variance ordering."
+    },
+    {
+      "name": "Campaigns Owned by a Specific User",
+      "description": "Retrieve all campaigns owned by a specific marketing user.",
+      "query": "SELECT Id, Name, Type, Status, StartDate, EndDate, IsActive, NumberOfLeads, NumberOfContacts FROM Campaign WHERE OwnerId = '005Hn00000AbCdEFG' ORDER BY CreatedDate DESC",
+      "useCase": "User workload view showing all campaigns assigned to a marketing manager."
+    }
+  ]
+}

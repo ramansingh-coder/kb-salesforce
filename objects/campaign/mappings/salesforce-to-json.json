@@ -1,0 +1,289 @@
+{
+  "mappingName": "Salesforce Campaign to CDM Campaign",
+  "direction": "salesforce-to-json",
+  "sourceFormat": "Salesforce Campaign",
+  "targetFormat": "CDM (Common Data Model)",
+  "version": "1.0.0",
+  "fieldMappings": [
+    {
+      "source": "Id",
+      "target": "id",
+      "type": "string",
+      "notes": "18-character Salesforce ID."
+    },
+    {
+      "source": "Name",
+      "target": "campaign_name",
+      "type": "string",
+      "notes": "Campaign name. Always populated."
+    },
+    {
+      "source": "ParentId",
+      "target": "parent_campaign_id",
+      "type": "reference",
+      "nullable": true,
+      "notes": "Null if no parent campaign."
+    },
+    {
+      "source": "Type",
+      "target": "campaign_type",
+      "type": "picklist",
+      "nullable": true,
+      "notes": "May contain custom picklist values not in standard enum."
+    },
+    {
+      "source": "Status",
+      "target": "status",
+      "type": "picklist",
+      "nullable": true,
+      "notes": "May contain custom picklist values not in standard enum."
+    },
+    {
+      "source": "StartDate",
+      "target": "start_date",
+      "type": "date",
+      "nullable": true,
+      "transform": "Output as YYYY-MM-DD string or null."
+    },
+    {
+      "source": "EndDate",
+      "target": "end_date",
+      "type": "date",
+      "nullable": true,
+      "transform": "Output as YYYY-MM-DD string or null."
+    },
+    {
+      "source": "ExpectedRevenue",
+      "target": "expected_revenue",
+      "type": "currency",
+      "nullable": true,
+      "transform": "Numeric value. Null if not set."
+    },
+    {
+      "source": "BudgetedCost",
+      "target": "budgeted_cost",
+      "type": "currency",
+      "nullable": true,
+      "transform": "Numeric value. Null if not set."
+    },
+    {
+      "source": "ActualCost",
+      "target": "actual_cost",
+      "type": "currency",
+      "nullable": true,
+      "transform": "Numeric value. Null if not set."
+    },
+    {
+      "source": "ExpectedResponse",
+      "target": "expected_response_percent",
+      "type": "percent",
+      "nullable": true,
+      "transform": "Salesforce returns the percentage value directly (e.g., 25.0 for 25%)."
+    },
+    {
+      "source": "NumberSent",
+      "target": "number_sent",
+      "type": "double",
+      "nullable": true,
+      "transform": "Numeric value. Null if not set."
+    },
+    {
+      "source": "IsActive",
+      "target": "is_active",
+      "type": "boolean",
+      "notes": "Always returns true or false."
+    },
+    {
+      "source": "Description",
+      "target": "description",
+      "type": "textarea",
+      "nullable": true,
+      "notes": "May contain rich text or plain text depending on org configuration."
+    },
+    {
+      "source": "NumberOfLeads",
+      "target": "leads_count",
+      "type": "int",
+      "notes": "Read-only aggregate. Always returns an integer (0 if no leads)."
+    },
+    {
+      "source": "NumberOfConvertedLeads",
+      "target": "converted_leads_count",
+      "type": "int",
+      "notes": "Read-only aggregate."
+    },
+    {
+      "source": "NumberOfContacts",
+      "target": "contacts_count",
+      "type": "int",
+      "notes": "Read-only aggregate."
+    },
+    {
+      "source": "NumberOfResponses",
+      "target": "responses_count",
+      "type": "int",
+      "notes": "Read-only aggregate."
+    },
+    {
+      "source": "NumberOfWonOpportunities",
+      "target": "won_opportunities_count",
+      "type": "int",
+      "notes": "Read-only aggregate."
+    },
+    {
+      "source": "NumberOfOpportunities",
+      "target": "opportunities_count",
+      "type": "int",
+      "notes": "Read-only aggregate."
+    },
+    {
+      "source": "AmountAllOpportunities",
+      "target": "amount_all_opportunities",
+      "type": "currency",
+      "nullable": true,
+      "notes": "Read-only aggregate. Null if no opportunities."
+    },
+    {
+      "source": "AmountWonOpportunities",
+      "target": "amount_won_opportunities",
+      "type": "currency",
+      "nullable": true,
+      "notes": "Read-only aggregate. Null if no won opportunities."
+    },
+    {
+      "source": "HierarchyNumberOfLeads",
+      "target": "hierarchy_leads_count",
+      "type": "int",
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyNumberOfConvertedLeads",
+      "target": "hierarchy_converted_leads_count",
+      "type": "int",
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyNumberOfContacts",
+      "target": "hierarchy_contacts_count",
+      "type": "int",
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyNumberOfResponses",
+      "target": "hierarchy_responses_count",
+      "type": "int",
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyNumberOfWonOpportunities",
+      "target": "hierarchy_won_opportunities_count",
+      "type": "int",
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyNumberOfOpportunities",
+      "target": "hierarchy_opportunities_count",
+      "type": "int",
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyAmountAllOpportunities",
+      "target": "hierarchy_amount_all_opportunities",
+      "type": "currency",
+      "nullable": true,
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyAmountWonOpportunities",
+      "target": "hierarchy_amount_won_opportunities",
+      "type": "currency",
+      "nullable": true,
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyNumberSent",
+      "target": "hierarchy_number_sent",
+      "type": "double",
+      "nullable": true,
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyExpectedRevenue",
+      "target": "hierarchy_expected_revenue",
+      "type": "currency",
+      "nullable": true,
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyBudgetedCost",
+      "target": "hierarchy_budgeted_cost",
+      "type": "currency",
+      "nullable": true,
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "HierarchyActualCost",
+      "target": "hierarchy_actual_cost",
+      "type": "currency",
+      "nullable": true,
+      "notes": "Read-only hierarchy rollup."
+    },
+    {
+      "source": "OwnerId",
+      "target": "owner_id",
+      "type": "reference",
+      "notes": "18-character User ID."
+    },
+    {
+      "source": "CampaignMemberRecordTypeId",
+      "target": "campaign_member_record_type_id",
+      "type": "reference",
+      "nullable": true,
+      "notes": "Null if no custom RecordType is assigned."
+    },
+    {
+      "source": "IsDeleted",
+      "target": "is_deleted",
+      "type": "boolean",
+      "notes": "Only available via queryAll(). Indicates soft-deletion."
+    },
+    {
+      "source": "CreatedDate",
+      "target": "created_at",
+      "type": "datetime",
+      "transform": "Salesforce returns ISO 8601 format. Map directly."
+    },
+    {
+      "source": "LastModifiedDate",
+      "target": "updated_at",
+      "type": "datetime",
+      "transform": "Salesforce returns ISO 8601 format. Map directly."
+    }
+  ],
+  "unmappedSourceFields": [
+    {
+      "field": "CreatedById",
+      "reason": "Audit field not included in CDM. Available if needed for audit trail."
+    },
+    {
+      "field": "LastModifiedById",
+      "reason": "Audit field not included in CDM. Available if needed for audit trail."
+    },
+    {
+      "field": "SystemModstamp",
+      "reason": "System field used for replication. Use updated_at (LastModifiedDate) for general purposes."
+    },
+    {
+      "field": "LastActivityDate",
+      "reason": "Activity tracking field not included in CDM."
+    },
+    {
+      "field": "LastViewedDate",
+      "reason": "User-specific viewing metadata not included in CDM."
+    },
+    {
+      "field": "LastReferencedDate",
+      "reason": "User-specific reference metadata not included in CDM."
+    }
+  ]
+}
