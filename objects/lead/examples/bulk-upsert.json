@@ -1,0 +1,187 @@
+{
+  "_documentation": {
+    "description": "Example payload for bulk upserting Lead records via the Salesforce Bulk API v2 or Composite API.",
+    "bulk_api_v2_endpoint": "POST /services/data/v59.0/jobs/ingest",
+    "composite_endpoint": "POST /services/data/v59.0/composite/sobjects/Lead/{externalIdField}",
+    "notes": [
+      "Bulk API v2 uses CSV format for data upload. The JSON below represents the logical structure.",
+      "Composite API supports up to 200 records per request in JSON format.",
+      "Upsert requires an External ID field for matching. If using Salesforce Id, use the 'Id' field.",
+      "Records with a matching external ID are updated; records without a match are created.",
+      "LastName and Company are required for all records (both creates and updates).",
+      "For Bulk API v2, set operation to 'upsert' and specify the external ID field in the job configuration."
+    ]
+  },
+  "_bulk_api_v2_job_config": {
+    "object": "Lead",
+    "contentType": "CSV",
+    "operation": "upsert",
+    "externalIdFieldName": "Email",
+    "lineEnding": "LF"
+  },
+  "_composite_upsert_by_email": {
+    "_description": "Upsert leads using Email as the external ID. Matching leads are updated; new emails create new leads.",
+    "_endpoint": "PATCH /services/data/v59.0/composite/sobjects/Lead/Email",
+    "allOrNone": false,
+    "records": [
+      {
+        "attributes": { "type": "Lead" },
+        "Email": "sarah.johnson@globalfintech.io",
+        "FirstName": "Sarah",
+        "LastName": "Johnson",
+        "Salutation": "Ms.",
+        "Title": "Director of Product",
+        "Company": "Global FinTech Solutions",
+        "Phone": "(212) 555-0143",
+        "MobilePhone": "(212) 555-0187",
+        "Street": "350 Fifth Avenue\nSuite 4500",
+        "City": "New York",
+        "State": "NY",
+        "PostalCode": "10118",
+        "Country": "United States",
+        "Website": "https://www.globalfintech.io",
+        "LeadSource": "Web",
+        "Status": "Open - Not Contacted",
+        "Industry": "Finance",
+        "Rating": "Warm",
+        "AnnualRevenue": 120000000,
+        "NumberOfEmployees": 2500,
+        "Description": "Downloaded whitepaper on AI-driven analytics. Signed up for product newsletter."
+      },
+      {
+        "attributes": { "type": "Lead" },
+        "Email": "james.thompson@healthbridgesys.com",
+        "FirstName": "James",
+        "LastName": "Thompson",
+        "Salutation": "Mr.",
+        "Title": "Chief Information Officer",
+        "Company": "HealthBridge Systems",
+        "Phone": "(617) 555-0256",
+        "Street": "100 Cambridge Street",
+        "City": "Boston",
+        "State": "MA",
+        "PostalCode": "02114",
+        "Country": "United States",
+        "Website": "https://www.healthbridgesys.com",
+        "LeadSource": "Phone Inquiry",
+        "Status": "Working - Contacted",
+        "Industry": "Healthcare",
+        "Rating": "Hot",
+        "AnnualRevenue": 85000000,
+        "NumberOfEmployees": 1200,
+        "Description": "Called in after attending our webinar on healthcare data compliance. Needs solution for 15 hospital network. Current vendor contract expires in 90 days."
+      },
+      {
+        "attributes": { "type": "Lead" },
+        "Email": "akiko.tanaka@nipponmanufacturing.co.jp",
+        "FirstName": "Akiko",
+        "LastName": "Tanaka",
+        "Title": "General Manager, Digital Transformation",
+        "Company": "Nippon Manufacturing Group",
+        "Phone": "+81-3-5555-0198",
+        "Street": "2-3-1 Marunouchi",
+        "City": "Chiyoda-ku, Tokyo",
+        "PostalCode": "100-0005",
+        "Country": "Japan",
+        "Website": "https://www.nipponmfg.co.jp",
+        "LeadSource": "Partner Referral",
+        "Status": "Open - Not Contacted",
+        "Industry": "Manufacturing",
+        "Rating": "Warm",
+        "AnnualRevenue": 500000000,
+        "NumberOfEmployees": 8500,
+        "Description": "Referred by consulting partner Deloitte Japan. Looking for IoT analytics platform for smart factory initiative across 12 plants."
+      },
+      {
+        "attributes": { "type": "Lead" },
+        "Email": "carlos.mendez@energiaverde.mx",
+        "FirstName": "Carlos",
+        "LastName": "Mendez",
+        "Salutation": "Mr.",
+        "Title": "VP of Operations",
+        "Company": "Energia Verde S.A. de C.V.",
+        "Phone": "+52-55-5555-0312",
+        "MobilePhone": "+52-55-5555-0399",
+        "Street": "Av. Paseo de la Reforma 505\nPiso 28",
+        "City": "Mexico City",
+        "State": "CDMX",
+        "PostalCode": "06500",
+        "Country": "Mexico",
+        "Website": "https://www.energiaverde.mx",
+        "LeadSource": "Purchased List",
+        "Status": "Open - Not Contacted",
+        "Industry": "Energy",
+        "Rating": "Cold",
+        "AnnualRevenue": 200000000,
+        "NumberOfEmployees": 3200,
+        "Description": "Sourced from renewable energy industry conference attendee list. Company expanding solar operations across Latin America."
+      },
+      {
+        "attributes": { "type": "Lead" },
+        "Email": "priya.sharma@edutech-innovations.in",
+        "FirstName": "Priya",
+        "LastName": "Sharma",
+        "Salutation": "Dr.",
+        "Title": "Founder & CEO",
+        "Company": "EduTech Innovations Pvt. Ltd.",
+        "Phone": "+91-11-5555-0445",
+        "MobilePhone": "+91-98765-43210",
+        "Street": "Cyber Hub, DLF Phase 2",
+        "City": "Gurugram",
+        "State": "Haryana",
+        "PostalCode": "122002",
+        "Country": "India",
+        "Website": "https://www.edutechinnovations.in",
+        "LeadSource": "Other",
+        "Status": "Working - Contacted",
+        "Industry": "Education",
+        "Rating": "Hot",
+        "AnnualRevenue": 15000000,
+        "NumberOfEmployees": 200,
+        "Description": "Met at SaaStr Annual conference. Building next-gen LMS platform for Indian universities. Needs analytics and reporting module. Decision maker with full budget authority."
+      }
+    ]
+  },
+  "_composite_upsert_by_id": {
+    "_description": "Upsert leads using Salesforce Id. Useful for syncing records where IDs are already known.",
+    "_endpoint": "PATCH /services/data/v59.0/composite/sobjects/Lead/Id",
+    "allOrNone": false,
+    "records": [
+      {
+        "attributes": { "type": "Lead" },
+        "Id": "00Q5g00000BzKxYEAV",
+        "Status": "Working - Contacted",
+        "Rating": "Hot",
+        "Description": "Updated after product demo. Very interested. Requesting proposal by end of week."
+      },
+      {
+        "attributes": { "type": "Lead" },
+        "Id": "00Q5g00000CxKz1EAF",
+        "Phone": "(415) 555-0240",
+        "Title": "CTO & Co-Founder",
+        "AnnualRevenue": 35000000
+      }
+    ]
+  },
+  "_example_response_composite": {
+    "_description": "Composite API response for batch upsert.",
+    "results": [
+      { "id": "00Q5g00000DnLm2EAF", "success": true, "errors": [], "created": true },
+      { "id": "00Q5g00000EnMn3EAF", "success": true, "errors": [], "created": false },
+      { "id": "00Q5g00000FnNo4EAF", "success": true, "errors": [], "created": true },
+      {
+        "id": null,
+        "success": false,
+        "errors": [
+          {
+            "statusCode": "REQUIRED_FIELD_MISSING",
+            "message": "Required fields are missing: [Company]",
+            "fields": ["Company"]
+          }
+        ],
+        "created": false
+      },
+      { "id": "00Q5g00000GnOp5EAF", "success": true, "errors": [], "created": false }
+    ]
+  }
+}

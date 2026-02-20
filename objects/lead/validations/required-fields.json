@@ -1,0 +1,107 @@
+{
+  "object": "Lead",
+  "version": "1.0.0",
+  "description": "Required field validation rules for Salesforce Lead object creation and updates.",
+  "requiredForCreate": [
+    {
+      "salesforceField": "LastName",
+      "cdmField": "last_name",
+      "type": "string",
+      "maxLength": 80,
+      "errorCode": "REQUIRED_FIELD_MISSING",
+      "errorMessage": "Required fields are missing: [LastName]",
+      "notes": "Always required. Cannot be null or empty string."
+    },
+    {
+      "salesforceField": "Company",
+      "cdmField": "company_name",
+      "type": "string",
+      "maxLength": 255,
+      "errorCode": "REQUIRED_FIELD_MISSING",
+      "errorMessage": "Required fields are missing: [Company]",
+      "notes": "Always required. Unlike Contact, Lead must have a company name. Cannot be null or empty string."
+    }
+  ],
+  "requiredWithDefaults": [
+    {
+      "salesforceField": "Status",
+      "cdmField": "status",
+      "type": "picklist",
+      "defaultValue": "Open - Not Contacted",
+      "errorCode": "INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST",
+      "notes": "Required but has a default value. If omitted, defaults to 'Open - Not Contacted'. If provided, must be a valid picklist value."
+    },
+    {
+      "salesforceField": "OwnerId",
+      "cdmField": "owner_id",
+      "type": "reference",
+      "defaultBehavior": "Defaults to the authenticated API user or is set by lead assignment rules.",
+      "notes": "Effectively required but Salesforce auto-populates. Only specify to override default assignment."
+    }
+  ],
+  "requiredForUpdate": {
+    "description": "No additional fields are required for update operations beyond identifying the record.",
+    "identifiers": [
+      {
+        "field": "Id",
+        "description": "The 18-character Salesforce record ID. Specified in the URL path for PATCH requests."
+      }
+    ],
+    "notes": "On update, only the fields being changed need to be included. However, if LastName or Company are included, they cannot be set to null or empty."
+  },
+  "conditionallyRequired": [
+    {
+      "salesforceField": "RecordTypeId",
+      "condition": "Required when the org has multiple Lead record types defined.",
+      "notes": "If not specified and multiple record types exist, the default record type for the user's profile is used."
+    },
+    {
+      "salesforceField": "CurrencyIsoCode",
+      "condition": "Required when multi-currency is enabled in the org.",
+      "notes": "Determines the currency for the AnnualRevenue field. Defaults to the org's corporate currency."
+    }
+  ],
+  "validationRules": {
+    "description": "Common validation checks applied before sending to Salesforce.",
+    "rules": [
+      {
+        "field": "LastName",
+        "rule": "not_null_not_empty",
+        "check": "value != null && value.trim().length > 0",
+        "errorMessage": "LastName is required and cannot be blank."
+      },
+      {
+        "field": "Company",
+        "rule": "not_null_not_empty",
+        "check": "value != null && value.trim().length > 0",
+        "errorMessage": "Company is required and cannot be blank."
+      },
+      {
+        "field": "LastName",
+        "rule": "max_length",
+        "check": "value.length <= 80",
+        "errorMessage": "LastName cannot exceed 80 characters."
+      },
+      {
+        "field": "Company",
+        "rule": "max_length",
+        "check": "value.length <= 255",
+        "errorMessage": "Company cannot exceed 255 characters."
+      },
+      {
+        "field": "Email",
+        "rule": "email_format",
+        "check": "value matches /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+        "errorMessage": "Email must be a valid email address format.",
+        "appliesWhen": "value is not null"
+      },
+      {
+        "field": "Status",
+        "rule": "valid_picklist",
+        "check": "value in ['Open - Not Contacted', 'Working - Contacted', 'Closed - Converted', 'Closed - Not Converted']",
+        "errorMessage": "Status must be a valid Lead Status picklist value.",
+        "appliesWhen": "value is not null"
+      }
+    ]
+  }
+}

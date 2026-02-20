@@ -1,0 +1,260 @@
+{
+  "object": "Lead",
+  "version": "1.0.0",
+  "description": "Standard picklist field values for the Salesforce Lead object. Custom orgs may have additional or modified values. Always validate against the target org's describe metadata.",
+  "picklists": {
+    "Salutation": {
+      "label": "Salutation",
+      "apiName": "Salutation",
+      "restricted": false,
+      "dependentPicklist": false,
+      "values": [
+        {
+          "value": "Mr.",
+          "label": "Mr.",
+          "active": true,
+          "defaultValue": false
+        },
+        {
+          "value": "Ms.",
+          "label": "Ms.",
+          "active": true,
+          "defaultValue": false
+        },
+        {
+          "value": "Mrs.",
+          "label": "Mrs.",
+          "active": true,
+          "defaultValue": false
+        },
+        {
+          "value": "Dr.",
+          "label": "Dr.",
+          "active": true,
+          "defaultValue": false
+        },
+        {
+          "value": "Prof.",
+          "label": "Prof.",
+          "active": true,
+          "defaultValue": false
+        }
+      ]
+    },
+    "LeadSource": {
+      "label": "Lead Source",
+      "apiName": "LeadSource",
+      "restricted": false,
+      "dependentPicklist": false,
+      "sharedWith": ["Contact.LeadSource", "Opportunity.LeadSource"],
+      "values": [
+        {
+          "value": "Web",
+          "label": "Web",
+          "active": true,
+          "defaultValue": false
+        },
+        {
+          "value": "Phone Inquiry",
+          "label": "Phone Inquiry",
+          "active": true,
+          "defaultValue": false
+        },
+        {
+          "value": "Partner Referral",
+          "label": "Partner Referral",
+          "active": true,
+          "defaultValue": false
+        },
+        {
+          "value": "Purchased List",
+          "label": "Purchased List",
+          "active": true,
+          "defaultValue": false
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "active": true,
+          "defaultValue": false
+        }
+      ]
+    },
+    "Status": {
+      "label": "Lead Status",
+      "apiName": "Status",
+      "restricted": true,
+      "dependentPicklist": false,
+      "notes": "Restricted picklist. Values must match exactly. Statuses have an additional 'Converted' metadata flag that determines which statuses can be used during lead conversion.",
+      "values": [
+        {
+          "value": "Open - Not Contacted",
+          "label": "Open - Not Contacted",
+          "active": true,
+          "defaultValue": true,
+          "converted": false,
+          "description": "Lead has been created but no contact attempt has been made."
+        },
+        {
+          "value": "Working - Contacted",
+          "label": "Working - Contacted",
+          "active": true,
+          "defaultValue": false,
+          "converted": false,
+          "description": "Lead has been contacted and is actively being worked."
+        },
+        {
+          "value": "Closed - Converted",
+          "label": "Closed - Converted",
+          "active": true,
+          "defaultValue": false,
+          "converted": true,
+          "description": "Lead has been qualified and converted to Account, Contact, and optionally Opportunity."
+        },
+        {
+          "value": "Closed - Not Converted",
+          "label": "Closed - Not Converted",
+          "active": true,
+          "defaultValue": false,
+          "converted": false,
+          "description": "Lead has been disqualified or is no longer being pursued."
+        }
+      ]
+    },
+    "Industry": {
+      "label": "Industry",
+      "apiName": "Industry",
+      "restricted": false,
+      "dependentPicklist": false,
+      "sharedWith": ["Account.Industry"],
+      "values": [
+        { "value": "Agriculture", "label": "Agriculture", "active": true, "defaultValue": false },
+        { "value": "Apparel", "label": "Apparel", "active": true, "defaultValue": false },
+        { "value": "Banking", "label": "Banking", "active": true, "defaultValue": false },
+        { "value": "Biotechnology", "label": "Biotechnology", "active": true, "defaultValue": false },
+        { "value": "Chemicals", "label": "Chemicals", "active": true, "defaultValue": false },
+        { "value": "Communications", "label": "Communications", "active": true, "defaultValue": false },
+        { "value": "Construction", "label": "Construction", "active": true, "defaultValue": false },
+        { "value": "Consulting", "label": "Consulting", "active": true, "defaultValue": false },
+        { "value": "Education", "label": "Education", "active": true, "defaultValue": false },
+        { "value": "Electronics", "label": "Electronics", "active": true, "defaultValue": false },
+        { "value": "Energy", "label": "Energy", "active": true, "defaultValue": false },
+        { "value": "Engineering", "label": "Engineering", "active": true, "defaultValue": false },
+        { "value": "Entertainment", "label": "Entertainment", "active": true, "defaultValue": false },
+        { "value": "Environmental", "label": "Environmental", "active": true, "defaultValue": false },
+        { "value": "Finance", "label": "Finance", "active": true, "defaultValue": false },
+        { "value": "Food & Beverage", "label": "Food & Beverage", "active": true, "defaultValue": false },
+        { "value": "Government", "label": "Government", "active": true, "defaultValue": false },
+        { "value": "Healthcare", "label": "Healthcare", "active": true, "defaultValue": false },
+        { "value": "Hospitality", "label": "Hospitality", "active": true, "defaultValue": false },
+        { "value": "Insurance", "label": "Insurance", "active": true, "defaultValue": false },
+        { "value": "Machinery", "label": "Machinery", "active": true, "defaultValue": false },
+        { "value": "Manufacturing", "label": "Manufacturing", "active": true, "defaultValue": false },
+        { "value": "Media", "label": "Media", "active": true, "defaultValue": false },
+        { "value": "Not For Profit", "label": "Not For Profit", "active": true, "defaultValue": false },
+        { "value": "Other", "label": "Other", "active": true, "defaultValue": false },
+        { "value": "Recreation", "label": "Recreation", "active": true, "defaultValue": false },
+        { "value": "Retail", "label": "Retail", "active": true, "defaultValue": false },
+        { "value": "Shipping", "label": "Shipping", "active": true, "defaultValue": false },
+        { "value": "Technology", "label": "Technology", "active": true, "defaultValue": false },
+        { "value": "Telecommunications", "label": "Telecommunications", "active": true, "defaultValue": false },
+        { "value": "Transportation", "label": "Transportation", "active": true, "defaultValue": false },
+        { "value": "Utilities", "label": "Utilities", "active": true, "defaultValue": false }
+      ]
+    },
+    "Rating": {
+      "label": "Rating",
+      "apiName": "Rating",
+      "restricted": false,
+      "dependentPicklist": false,
+      "values": [
+        {
+          "value": "Hot",
+          "label": "Hot",
+          "active": true,
+          "defaultValue": false,
+          "description": "High likelihood of conversion. Immediate follow-up recommended."
+        },
+        {
+          "value": "Warm",
+          "label": "Warm",
+          "active": true,
+          "defaultValue": false,
+          "description": "Moderate interest. Requires nurturing and continued engagement."
+        },
+        {
+          "value": "Cold",
+          "label": "Cold",
+          "active": true,
+          "defaultValue": false,
+          "description": "Low immediate interest. May be suitable for long-term nurture campaigns."
+        }
+      ]
+    },
+    "CleanStatus": {
+      "label": "Clean Status",
+      "apiName": "CleanStatus",
+      "restricted": true,
+      "dependentPicklist": false,
+      "notes": "Restricted picklist managed by Data.com Clean. Values are system-defined and should not be customized.",
+      "values": [
+        {
+          "value": "Matched",
+          "label": "Matched",
+          "active": true,
+          "defaultValue": false,
+          "description": "Record was matched to a Data.com record and data is consistent."
+        },
+        {
+          "value": "Different",
+          "label": "Different",
+          "active": true,
+          "defaultValue": false,
+          "description": "Record was matched but field values differ from the Data.com record."
+        },
+        {
+          "value": "Acknowledged",
+          "label": "Acknowledged",
+          "active": true,
+          "defaultValue": false,
+          "description": "User reviewed differences and chose to keep the current Salesforce values."
+        },
+        {
+          "value": "NotFound",
+          "label": "Not Found",
+          "active": true,
+          "defaultValue": false,
+          "description": "No matching record was found in Data.com."
+        },
+        {
+          "value": "Inactive",
+          "label": "Inactive",
+          "active": true,
+          "defaultValue": false,
+          "description": "The matched Data.com record is flagged as inactive (e.g., person left the company)."
+        },
+        {
+          "value": "Pending",
+          "label": "Pending",
+          "active": true,
+          "defaultValue": false,
+          "description": "Record is queued for clean processing but has not yet been processed."
+        },
+        {
+          "value": "SelectMatch",
+          "label": "Select Match",
+          "active": true,
+          "defaultValue": false,
+          "description": "Multiple potential matches found in Data.com. User action required to select the correct match."
+        },
+        {
+          "value": "Skipped",
+          "label": "Skipped",
+          "active": true,
+          "defaultValue": false,
+          "description": "Record was excluded from the clean process (e.g., by clean rule configuration)."
+        }
+      ]
+    }
+  }
+}

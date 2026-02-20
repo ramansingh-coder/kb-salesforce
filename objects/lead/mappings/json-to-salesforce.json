@@ -1,0 +1,274 @@
+{
+  "mapping": {
+    "source": "common-data-model",
+    "target": "salesforce",
+    "object": "Lead",
+    "version": "1.0.0",
+    "description": "Maps Common Data Model (CDM) lead fields to Salesforce Lead object fields."
+  },
+  "fieldMappings": [
+    {
+      "source": "id",
+      "target": "Id",
+      "direction": "inbound_only",
+      "notes": "Salesforce Id is system-generated. Used for updates and upserts only."
+    },
+    {
+      "source": "first_name",
+      "target": "FirstName",
+      "transform": null
+    },
+    {
+      "source": "last_name",
+      "target": "LastName",
+      "transform": null,
+      "required": true
+    },
+    {
+      "source": "full_name",
+      "target": "Name",
+      "direction": "read_only",
+      "notes": "Salesforce Name is a read-only compound field. Do not send on create/update. Derive from FirstName + LastName."
+    },
+    {
+      "source": "salutation",
+      "target": "Salutation",
+      "transform": null
+    },
+    {
+      "source": "title",
+      "target": "Title",
+      "transform": null
+    },
+    {
+      "source": "company_name",
+      "target": "Company",
+      "transform": null,
+      "required": true
+    },
+    {
+      "source": "email",
+      "target": "Email",
+      "transform": null
+    },
+    {
+      "source": "phone",
+      "target": "Phone",
+      "transform": null
+    },
+    {
+      "source": "mobile_phone",
+      "target": "MobilePhone",
+      "transform": null
+    },
+    {
+      "source": "fax",
+      "target": "Fax",
+      "transform": null
+    },
+    {
+      "source": "website_url",
+      "target": "Website",
+      "transform": null
+    },
+    {
+      "source": "address.street",
+      "target": "Street",
+      "transform": null,
+      "notes": "Lead has a single address (no billing/shipping distinction)."
+    },
+    {
+      "source": "address.city",
+      "target": "City",
+      "transform": null
+    },
+    {
+      "source": "address.state",
+      "target": "State",
+      "transform": null
+    },
+    {
+      "source": "address.postal_code",
+      "target": "PostalCode",
+      "transform": null
+    },
+    {
+      "source": "address.country",
+      "target": "Country",
+      "transform": null
+    },
+    {
+      "source": "address.latitude",
+      "target": "Latitude",
+      "transform": "to_double"
+    },
+    {
+      "source": "address.longitude",
+      "target": "Longitude",
+      "transform": "to_double"
+    },
+    {
+      "source": "description",
+      "target": "Description",
+      "transform": null
+    },
+    {
+      "source": "lead_source",
+      "target": "LeadSource",
+      "transform": null,
+      "notes": "Must match a valid picklist value in the target org."
+    },
+    {
+      "source": "status",
+      "target": "Status",
+      "transform": null,
+      "notes": "Must match a valid picklist value. Defaults to 'Open - Not Contacted' if not provided."
+    },
+    {
+      "source": "industry",
+      "target": "Industry",
+      "transform": null,
+      "notes": "Must match a valid picklist value in the target org."
+    },
+    {
+      "source": "rating",
+      "target": "Rating",
+      "transform": null
+    },
+    {
+      "source": "annual_revenue",
+      "target": "AnnualRevenue",
+      "transform": "to_double",
+      "notes": "Numeric value. Salesforce stores as currency using the org's default currency."
+    },
+    {
+      "source": "employee_count",
+      "target": "NumberOfEmployees",
+      "transform": "to_integer"
+    },
+    {
+      "source": "owner_id",
+      "target": "OwnerId",
+      "transform": null,
+      "notes": "Must be a valid Salesforce User ID or Queue ID. Omit to default to the API user."
+    },
+    {
+      "source": "is_converted",
+      "target": "IsConverted",
+      "direction": "read_only",
+      "notes": "Read-only. Cannot be set directly; use the convertLead API."
+    },
+    {
+      "source": "converted_date",
+      "target": "ConvertedDate",
+      "direction": "read_only",
+      "notes": "Read-only. Populated by the system during conversion."
+    },
+    {
+      "source": "converted_account_id",
+      "target": "ConvertedAccountId",
+      "direction": "read_only",
+      "notes": "Read-only. Populated by the system during conversion."
+    },
+    {
+      "source": "converted_contact_id",
+      "target": "ConvertedContactId",
+      "direction": "read_only",
+      "notes": "Read-only. Populated by the system during conversion."
+    },
+    {
+      "source": "converted_opportunity_id",
+      "target": "ConvertedOpportunityId",
+      "direction": "read_only",
+      "notes": "Read-only. Populated by the system during conversion."
+    },
+    {
+      "source": "created_at",
+      "target": "CreatedDate",
+      "direction": "read_only",
+      "transform": "to_salesforce_datetime",
+      "notes": "Read-only. System-generated timestamp."
+    },
+    {
+      "source": "updated_at",
+      "target": "LastModifiedDate",
+      "direction": "read_only",
+      "transform": "to_salesforce_datetime",
+      "notes": "Read-only. System-generated timestamp."
+    }
+  ],
+  "unmappedSalesforceFields": [
+    {
+      "field": "PhotoUrl",
+      "reason": "System-generated. No CDM equivalent."
+    },
+    {
+      "field": "IsUnreadByOwner",
+      "reason": "Salesforce-specific UI tracking field. No CDM equivalent."
+    },
+    {
+      "field": "Jigsaw",
+      "reason": "Data.com-specific field. No CDM equivalent."
+    },
+    {
+      "field": "JigsawContactId",
+      "reason": "Data.com-specific read-only field. No CDM equivalent."
+    },
+    {
+      "field": "CleanStatus",
+      "reason": "Data.com Clean-specific field. No CDM equivalent."
+    },
+    {
+      "field": "CompanyDunsNumber",
+      "reason": "D&B-specific field. No CDM equivalent."
+    },
+    {
+      "field": "DandBCompanyId",
+      "reason": "D&B-specific reference. No CDM equivalent."
+    },
+    {
+      "field": "EmailBouncedReason",
+      "reason": "Email delivery-specific field. No CDM equivalent."
+    },
+    {
+      "field": "EmailBouncedDate",
+      "reason": "Email delivery-specific field. No CDM equivalent."
+    },
+    {
+      "field": "IndividualId",
+      "reason": "Privacy/compliance-specific field. No CDM equivalent."
+    },
+    {
+      "field": "SystemModstamp",
+      "reason": "System-level audit field. Not exposed in CDM."
+    },
+    {
+      "field": "LastActivityDate",
+      "reason": "Activity rollup field. Not exposed in CDM."
+    },
+    {
+      "field": "LastViewedDate",
+      "reason": "User-specific UI tracking field. Not exposed in CDM."
+    },
+    {
+      "field": "LastReferencedDate",
+      "reason": "User-specific UI tracking field. Not exposed in CDM."
+    },
+    {
+      "field": "IsDeleted",
+      "reason": "Recycle Bin tracking field. Not exposed in CDM."
+    },
+    {
+      "field": "MasterRecordId",
+      "reason": "Merge tracking field. Not exposed in CDM."
+    },
+    {
+      "field": "CreatedById",
+      "reason": "Audit field. Not exposed in CDM."
+    },
+    {
+      "field": "LastModifiedById",
+      "reason": "Audit field. Not exposed in CDM."
+    }
+  ]
+}

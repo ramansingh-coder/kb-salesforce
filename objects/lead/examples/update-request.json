@@ -1,0 +1,65 @@
+{
+  "_documentation": {
+    "description": "Example Salesforce REST API request to update an existing Lead record.",
+    "endpoint": "PATCH /services/data/v59.0/sobjects/Lead/{LeadId}",
+    "content_type": "application/json",
+    "notes": [
+      "Only include fields that need to be updated. Omitted fields are not changed.",
+      "The Lead Id is specified in the URL path, not in the request body.",
+      "Converted leads (IsConverted = true) cannot be updated and will return CANNOT_UPDATE_CONVERTED_LEAD.",
+      "Changing OwnerId triggers lead assignment and sets IsUnreadByOwner to true.",
+      "Picklist values must match the target org's configured values.",
+      "A successful update returns HTTP 204 No Content with an empty response body."
+    ]
+  },
+  "_example_status_progression": {
+    "_description": "Move lead from 'Open' to 'Working' after initial contact.",
+    "_endpoint": "PATCH /services/data/v59.0/sobjects/Lead/00Q5g00000CxKz1EAF",
+    "Status": "Working - Contacted",
+    "Description": "Initial phone call completed on 2025-01-15. David confirmed interest and is gathering requirements from his analytics team. Follow-up demo scheduled for 2025-01-22."
+  },
+  "_example_field_update": {
+    "_description": "Update lead's contact and qualification information.",
+    "_endpoint": "PATCH /services/data/v59.0/sobjects/Lead/00Q5g00000CxKz1EAF",
+    "Rating": "Hot",
+    "Phone": "(415) 555-0238",
+    "Title": "CTO & Co-Founder",
+    "AnnualRevenue": 35000000,
+    "NumberOfEmployees": 380,
+    "Description": "Updated after discovery call. Company recently received Series C funding. Budget approved for new analytics platform. Timeline: decision by end of Q1."
+  },
+  "_example_owner_reassignment": {
+    "_description": "Reassign lead to a different sales rep.",
+    "_endpoint": "PATCH /services/data/v59.0/sobjects/Lead/00Q5g00000CxKz1EAF",
+    "OwnerId": "0055g00000Def2gHIJ"
+  },
+  "_example_address_update": {
+    "_description": "Update the lead's address after they relocated.",
+    "_endpoint": "PATCH /services/data/v59.0/sobjects/Lead/00Q5g00000CxKz1EAF",
+    "Street": "1 Infinite Loop\nBuilding 5",
+    "City": "Cupertino",
+    "State": "CA",
+    "PostalCode": "95014",
+    "Country": "United States"
+  },
+  "_example_close_not_converted": {
+    "_description": "Close a lead that will not be converted (disqualified).",
+    "_endpoint": "PATCH /services/data/v59.0/sobjects/Lead/00Q5g00000CxKz1EAF",
+    "Status": "Closed - Not Converted",
+    "Description": "Lead disqualified - company decided to build in-house solution. No further follow-up planned."
+  },
+  "_example_response_success": {
+    "_status_code": 204,
+    "_body": null
+  },
+  "_example_response_error_converted_lead": {
+    "message": "cannot update a converted lead",
+    "errorCode": "CANNOT_UPDATE_CONVERTED_LEAD",
+    "fields": []
+  },
+  "_example_response_error_not_found": {
+    "message": "Provided external ID field does not exist or is not accessible: 00Q5g00000INVALID",
+    "errorCode": "NOT_FOUND",
+    "fields": []
+  }
+}

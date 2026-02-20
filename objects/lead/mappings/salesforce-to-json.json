@@ -1,0 +1,263 @@
+{
+  "mapping": {
+    "source": "salesforce",
+    "target": "common-data-model",
+    "object": "Lead",
+    "version": "1.0.0",
+    "description": "Maps Salesforce Lead object fields to Common Data Model (CDM) lead fields."
+  },
+  "fieldMappings": [
+    {
+      "source": "Id",
+      "target": "id",
+      "transform": null
+    },
+    {
+      "source": "FirstName",
+      "target": "first_name",
+      "transform": null
+    },
+    {
+      "source": "LastName",
+      "target": "last_name",
+      "transform": null,
+      "required": true
+    },
+    {
+      "source": "Name",
+      "target": "full_name",
+      "transform": null,
+      "notes": "Salesforce compound field. Maps directly to full_name in CDM."
+    },
+    {
+      "source": "Salutation",
+      "target": "salutation",
+      "transform": null
+    },
+    {
+      "source": "Title",
+      "target": "title",
+      "transform": null
+    },
+    {
+      "source": "Company",
+      "target": "company_name",
+      "transform": null,
+      "required": true
+    },
+    {
+      "source": "Email",
+      "target": "email",
+      "transform": null
+    },
+    {
+      "source": "Phone",
+      "target": "phone",
+      "transform": null
+    },
+    {
+      "source": "MobilePhone",
+      "target": "mobile_phone",
+      "transform": null
+    },
+    {
+      "source": "Fax",
+      "target": "fax",
+      "transform": null
+    },
+    {
+      "source": "Website",
+      "target": "website_url",
+      "transform": null
+    },
+    {
+      "source": "Street",
+      "target": "address.street",
+      "transform": null,
+      "notes": "Lead has a single address. Maps to a nested address object in CDM."
+    },
+    {
+      "source": "City",
+      "target": "address.city",
+      "transform": null
+    },
+    {
+      "source": "State",
+      "target": "address.state",
+      "transform": null
+    },
+    {
+      "source": "PostalCode",
+      "target": "address.postal_code",
+      "transform": null
+    },
+    {
+      "source": "Country",
+      "target": "address.country",
+      "transform": null
+    },
+    {
+      "source": "Latitude",
+      "target": "address.latitude",
+      "transform": "to_number"
+    },
+    {
+      "source": "Longitude",
+      "target": "address.longitude",
+      "transform": "to_number"
+    },
+    {
+      "source": "Description",
+      "target": "description",
+      "transform": null
+    },
+    {
+      "source": "LeadSource",
+      "target": "lead_source",
+      "transform": null
+    },
+    {
+      "source": "Status",
+      "target": "status",
+      "transform": null
+    },
+    {
+      "source": "Industry",
+      "target": "industry",
+      "transform": null
+    },
+    {
+      "source": "Rating",
+      "target": "rating",
+      "transform": null
+    },
+    {
+      "source": "AnnualRevenue",
+      "target": "annual_revenue",
+      "transform": "to_number",
+      "notes": "Salesforce currency value converted to a plain number."
+    },
+    {
+      "source": "NumberOfEmployees",
+      "target": "employee_count",
+      "transform": "to_integer"
+    },
+    {
+      "source": "OwnerId",
+      "target": "owner_id",
+      "transform": null
+    },
+    {
+      "source": "IsConverted",
+      "target": "is_converted",
+      "transform": "to_boolean"
+    },
+    {
+      "source": "ConvertedDate",
+      "target": "converted_date",
+      "transform": "to_iso_date",
+      "notes": "Salesforce date format YYYY-MM-DD maps directly to ISO 8601 date."
+    },
+    {
+      "source": "ConvertedAccountId",
+      "target": "converted_account_id",
+      "transform": null
+    },
+    {
+      "source": "ConvertedContactId",
+      "target": "converted_contact_id",
+      "transform": null
+    },
+    {
+      "source": "ConvertedOpportunityId",
+      "target": "converted_opportunity_id",
+      "transform": null
+    },
+    {
+      "source": "CreatedDate",
+      "target": "created_at",
+      "transform": "to_iso_datetime",
+      "notes": "Salesforce datetime to ISO 8601 format."
+    },
+    {
+      "source": "LastModifiedDate",
+      "target": "updated_at",
+      "transform": "to_iso_datetime",
+      "notes": "Salesforce datetime to ISO 8601 format."
+    }
+  ],
+  "unmappedSalesforceFields": [
+    {
+      "field": "PhotoUrl",
+      "reason": "System-generated URL. No CDM equivalent."
+    },
+    {
+      "field": "IsUnreadByOwner",
+      "reason": "Salesforce-specific UI state. No CDM equivalent."
+    },
+    {
+      "field": "Jigsaw",
+      "reason": "Data.com-specific identifier. No CDM equivalent."
+    },
+    {
+      "field": "JigsawContactId",
+      "reason": "Data.com-specific identifier. No CDM equivalent."
+    },
+    {
+      "field": "CleanStatus",
+      "reason": "Data.com Clean-specific status. No CDM equivalent."
+    },
+    {
+      "field": "CompanyDunsNumber",
+      "reason": "D&B-specific identifier. No CDM equivalent."
+    },
+    {
+      "field": "DandBCompanyId",
+      "reason": "D&B-specific reference. No CDM equivalent."
+    },
+    {
+      "field": "EmailBouncedReason",
+      "reason": "Email delivery tracking. No CDM equivalent."
+    },
+    {
+      "field": "EmailBouncedDate",
+      "reason": "Email delivery tracking. No CDM equivalent."
+    },
+    {
+      "field": "IndividualId",
+      "reason": "Privacy compliance reference. No CDM equivalent."
+    },
+    {
+      "field": "SystemModstamp",
+      "reason": "System audit timestamp. Not exposed in CDM."
+    },
+    {
+      "field": "LastActivityDate",
+      "reason": "Activity summary field. Not exposed in CDM."
+    },
+    {
+      "field": "LastViewedDate",
+      "reason": "User-specific UI tracking. Not exposed in CDM."
+    },
+    {
+      "field": "LastReferencedDate",
+      "reason": "User-specific UI tracking. Not exposed in CDM."
+    },
+    {
+      "field": "IsDeleted",
+      "reason": "Recycle Bin flag. Not exposed in CDM."
+    },
+    {
+      "field": "MasterRecordId",
+      "reason": "Merge tracking reference. Not exposed in CDM."
+    },
+    {
+      "field": "CreatedById",
+      "reason": "Audit reference. Not exposed in CDM."
+    },
+    {
+      "field": "LastModifiedById",
+      "reason": "Audit reference. Not exposed in CDM."
+    }
+  ]
+}

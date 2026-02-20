@@ -1,0 +1,259 @@
+{
+  "entity": "lead",
+  "version": "1.0.0",
+  "description": "Common Data Model schema for Leads. Provides a normalized, system-agnostic representation of lead/prospect data that can be mapped to and from Salesforce Lead objects and other CRM platforms.",
+  "primary_key": "id",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Unique identifier for the lead record.",
+      "required": true,
+      "max_length": 36
+    },
+    {
+      "name": "first_name",
+      "type": "string",
+      "description": "The lead's first (given) name.",
+      "required": false,
+      "max_length": 40
+    },
+    {
+      "name": "last_name",
+      "type": "string",
+      "description": "The lead's last (family) name.",
+      "required": true,
+      "max_length": 80
+    },
+    {
+      "name": "full_name",
+      "type": "string",
+      "description": "The lead's full display name. Typically computed from first_name and last_name.",
+      "required": false,
+      "max_length": 121,
+      "computed": true
+    },
+    {
+      "name": "salutation",
+      "type": "string",
+      "description": "Honorific or title prefix (e.g., Mr., Ms., Dr.).",
+      "required": false,
+      "max_length": 40,
+      "enum": ["Mr.", "Ms.", "Mrs.", "Dr.", "Prof."]
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "The lead's job title or role.",
+      "required": false,
+      "max_length": 128
+    },
+    {
+      "name": "company_name",
+      "type": "string",
+      "description": "The name of the lead's company or organization.",
+      "required": true,
+      "max_length": 255
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "format": "email",
+      "description": "The lead's primary email address.",
+      "required": false,
+      "max_length": 80
+    },
+    {
+      "name": "phone",
+      "type": "string",
+      "format": "phone",
+      "description": "The lead's primary phone number.",
+      "required": false,
+      "max_length": 40
+    },
+    {
+      "name": "mobile_phone",
+      "type": "string",
+      "format": "phone",
+      "description": "The lead's mobile phone number.",
+      "required": false,
+      "max_length": 40
+    },
+    {
+      "name": "fax",
+      "type": "string",
+      "format": "phone",
+      "description": "The lead's fax number.",
+      "required": false,
+      "max_length": 40
+    },
+    {
+      "name": "website_url",
+      "type": "string",
+      "format": "uri",
+      "description": "The lead's company or personal website URL.",
+      "required": false,
+      "max_length": 255
+    },
+    {
+      "name": "address",
+      "type": "object",
+      "description": "The lead's mailing address. Leads have a single address (unlike Accounts which have billing and shipping).",
+      "required": false,
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address including suite or unit number.",
+          "max_length": 255
+        },
+        "city": {
+          "type": "string",
+          "description": "City name.",
+          "max_length": 40
+        },
+        "state": {
+          "type": "string",
+          "description": "State, province, or region.",
+          "max_length": 80
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or ZIP code.",
+          "max_length": 20
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO code.",
+          "max_length": 80
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude coordinate. Range: -90 to 90.",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude coordinate. Range: -180 to 180.",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Detailed notes or description about the lead.",
+      "required": false,
+      "max_length": 32000
+    },
+    {
+      "name": "lead_source",
+      "type": "string",
+      "description": "The channel or method through which the lead was acquired.",
+      "required": false,
+      "max_length": 40,
+      "enum": ["Web", "Phone Inquiry", "Partner Referral", "Purchased List", "Other"]
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Current status of the lead in the sales pipeline.",
+      "required": false,
+      "max_length": 40,
+      "enum": ["Open - Not Contacted", "Working - Contacted", "Closed - Converted", "Closed - Not Converted"]
+    },
+    {
+      "name": "industry",
+      "type": "string",
+      "description": "Primary business industry of the lead's company.",
+      "required": false,
+      "max_length": 40
+    },
+    {
+      "name": "rating",
+      "type": "string",
+      "description": "Qualitative rating of the lead's likelihood to convert.",
+      "required": false,
+      "max_length": 40,
+      "enum": ["Hot", "Warm", "Cold"]
+    },
+    {
+      "name": "annual_revenue",
+      "type": "number",
+      "description": "Estimated annual revenue of the lead's company in the org's default currency.",
+      "required": false,
+      "minimum": 0
+    },
+    {
+      "name": "employee_count",
+      "type": "integer",
+      "description": "Approximate number of employees at the lead's company.",
+      "required": false,
+      "minimum": 0
+    },
+    {
+      "name": "owner_id",
+      "type": "string",
+      "description": "Identifier of the user or team responsible for the lead.",
+      "required": false,
+      "max_length": 36
+    },
+    {
+      "name": "is_converted",
+      "type": "boolean",
+      "description": "Whether the lead has been converted to an Account, Contact, and optionally an Opportunity.",
+      "required": false,
+      "default": false,
+      "read_only": true
+    },
+    {
+      "name": "converted_date",
+      "type": "string",
+      "format": "date",
+      "description": "The date the lead was converted. ISO 8601 format (YYYY-MM-DD).",
+      "required": false,
+      "read_only": true
+    },
+    {
+      "name": "converted_account_id",
+      "type": "string",
+      "description": "Identifier of the Account record created or matched during conversion.",
+      "required": false,
+      "max_length": 36,
+      "read_only": true
+    },
+    {
+      "name": "converted_contact_id",
+      "type": "string",
+      "description": "Identifier of the Contact record created or matched during conversion.",
+      "required": false,
+      "max_length": 36,
+      "read_only": true
+    },
+    {
+      "name": "converted_opportunity_id",
+      "type": "string",
+      "description": "Identifier of the Opportunity record created during conversion. May be null if opportunity creation was not selected.",
+      "required": false,
+      "max_length": 36,
+      "read_only": true
+    },
+    {
+      "name": "created_at",
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the lead record was created. ISO 8601 format.",
+      "required": false,
+      "read_only": true
+    },
+    {
+      "name": "updated_at",
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the lead record was last modified. ISO 8601 format.",
+      "required": false,
+      "read_only": true
+    }
+  ]
+}

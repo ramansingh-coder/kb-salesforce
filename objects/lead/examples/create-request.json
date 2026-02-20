@@ -1,0 +1,57 @@
+{
+  "_documentation": {
+    "description": "Example Salesforce REST API request to create a new Lead record.",
+    "endpoint": "POST /services/data/v59.0/sobjects/Lead",
+    "content_type": "application/json",
+    "required_fields": ["LastName", "Company"],
+    "notes": [
+      "LastName and Company are the only two required fields for Lead creation.",
+      "Status defaults to 'Open - Not Contacted' if omitted.",
+      "OwnerId defaults to the authenticated API user if omitted.",
+      "All picklist values must match the target org's configured values.",
+      "The response will include the new record's Id on success."
+    ]
+  },
+  "_example_request": {
+    "LastName": "Chen",
+    "FirstName": "David",
+    "Salutation": "Mr.",
+    "Title": "Chief Technology Officer",
+    "Company": "Meridian Analytics Corp",
+    "Street": "500 Market Street\nFloor 12",
+    "City": "San Francisco",
+    "State": "CA",
+    "PostalCode": "94105",
+    "Country": "United States",
+    "Phone": "(415) 555-0237",
+    "MobilePhone": "(415) 555-0291",
+    "Email": "david.chen@meridiananalytics.com",
+    "Website": "https://www.meridiananalytics.com",
+    "Description": "Inbound inquiry via website form. Interested in data analytics platform for a team of 50 analysts. Current contract with competitor expires in 6 months. Requested a product demo.",
+    "LeadSource": "Web",
+    "Status": "Open - Not Contacted",
+    "Industry": "Technology",
+    "Rating": "Warm",
+    "AnnualRevenue": 28000000,
+    "NumberOfEmployees": 320
+  },
+  "_minimal_request": {
+    "LastName": "Chen",
+    "Company": "Meridian Analytics Corp"
+  },
+  "_example_response_success": {
+    "id": "00Q5g00000CxKz1EAF",
+    "success": true,
+    "errors": []
+  },
+  "_example_response_error_missing_required": {
+    "message": "Required fields are missing: [Company]",
+    "errorCode": "REQUIRED_FIELD_MISSING",
+    "fields": ["Company"]
+  },
+  "_example_response_error_invalid_picklist": {
+    "message": "Lead Status: bad value for restricted picklist field: Invalid Status",
+    "errorCode": "INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST",
+    "fields": ["Status"]
+  }
+}
