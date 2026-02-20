@@ -1,0 +1,173 @@
+{
+  "object": "Opportunity",
+  "version": "1.0",
+  "description": "Required field definitions, conditionally required fields, and validation rules for the Salesforce Opportunity object.",
+  "required_fields": [
+    {
+      "field": "Name",
+      "label": "Opportunity Name",
+      "type": "string",
+      "max_length": 120,
+      "required_on_create": true,
+      "required_on_update": false,
+      "error_code": "REQUIRED_FIELD_MISSING",
+      "error_message": "Required fields are missing: [Name]",
+      "notes": "Must be non-empty and no longer than 120 characters."
+    },
+    {
+      "field": "StageName",
+      "label": "Stage",
+      "type": "picklist",
+      "required_on_create": true,
+      "required_on_update": false,
+      "error_code": "REQUIRED_FIELD_MISSING",
+      "error_message": "Required fields are missing: [StageName]",
+      "notes": "Must match an active picklist value defined in the Opportunity Stage metadata. Setting this field automatically updates IsClosed, IsWon, Probability, and ForecastCategory."
+    },
+    {
+      "field": "CloseDate",
+      "label": "Close Date",
+      "type": "date",
+      "format": "YYYY-MM-DD",
+      "required_on_create": true,
+      "required_on_update": false,
+      "error_code": "REQUIRED_FIELD_MISSING",
+      "error_message": "Required fields are missing: [CloseDate]",
+      "notes": "Date-only field (no time component). Typically set to a future date for open opportunities."
+    }
+  ],
+  "conditionally_required_fields": [
+    {
+      "field": "Loss_Reason__c",
+      "label": "Loss Reason",
+      "type": "picklist",
+      "condition": "StageName equals 'Closed Lost'",
+      "condition_expression": "StageName == 'Closed Lost'",
+      "required_when_condition_met": true,
+      "error_code": "FIELD_CUSTOM_VALIDATION_EXCEPTION",
+      "error_message": "Loss Reason is required when the Opportunity is Closed Lost.",
+      "notes": "Enforced via validation rule. Captures the reason a deal was lost for reporting and analysis."
+    },
+    {
+      "field": "Pricebook2Id",
+      "label": "Price Book ID",
+      "type": "reference",
+      "condition": "Adding OpportunityLineItem records",
+      "condition_expression": "OpportunityLineItem is being created",
+      "required_when_condition_met": true,
+      "error_code": "FIELD_INTEGRITY_EXCEPTION",
+      "error_message": "A Price Book must be associated with the Opportunity before adding products.",
+      "notes": "Must be set on the Opportunity before any line items can be created. Cannot be changed once line items exist."
+    },
+    {
+      "field": "AccountId",
+      "label": "Account ID",
+      "type": "reference",
+      "condition": "Organization requires Account on Opportunity (custom validation rule)",
+      "condition_expression": "AccountId == null",
+      "required_when_condition_met": true,
+      "error_code": "FIELD_CUSTOM_VALIDATION_EXCEPTION",
+      "error_message": "Account is required on all Opportunities.",
+      "notes": "Not required by default in Salesforce. Many organizations enforce this via a validation rule as a best practice. Without an Account, the Opportunity is treated as private."
+    },
+    {
+      "field": "Amount",
+      "label": "Amount",
+      "type": "currency",
+      "condition": "StageName equals 'Closed Won' (custom validation rule)",
+      "condition_expression": "StageName == 'Closed Won' && Amount == null",
+      "required_when_condition_met": true,
+      "error_code": "FIELD_CUSTOM_VALIDATION_EXCEPTION",
+      "error_message": "Amount is required when closing an Opportunity as Won.",
+      "notes": "Not required by default. Common validation rule to ensure revenue data is captured on closed-won deals."
+    },
+    {
+      "field": "Budget_Confirmed__c",
+      "label": "Budget Confirmed",
+      "type": "boolean",
+      "condition": "StageName equals 'Proposal/Price Quote' or later (custom validation rule)",
+      "condition_expression": "StageName in ('Proposal/Price Quote', 'Negotiation/Review', 'Closed Won') && Budget_Confirmed__c == false",
+      "required_when_condition_met": true,
+      "error_code": "FIELD_CUSTOM_VALIDATION_EXCEPTION",
+      "error_message": "Budget must be confirmed before advancing to Proposal/Price Quote stage.",
+      "notes": "Custom validation rule enforcing sales methodology. Ensures budget is confirmed before formal proposals."
+    },
+    {
+      "field": "Discovery_Completed__c",
+      "label": "Discovery Completed",
+      "type": "boolean",
+      "condition": "StageName equals 'Value Proposition' or later (custom validation rule)",
+      "condition_expression": "StageName in ('Value Proposition', 'Id. Decision Makers', 'Perception Analysis', 'Proposal/Price Quote', 'Negotiation/Review', 'Closed Won') && Discovery_Completed__c == false",
+      "required_when_condition_met": true,
+      "error_code": "FIELD_CUSTOM_VALIDATION_EXCEPTION",
+      "error_message": "Discovery must be completed before advancing to Value Proposition stage.",
+      "notes": "Custom validation rule enforcing sales methodology. Ensures proper discovery before value presentation."
+    }
+  ],
+  "validation_rules": [
+    {
+      "name": "Require_Loss_Reason_On_Closed_Lost",
+      "active": true,
+      "description": "Requires Loss_Reason__c to be populated when StageName is set to 'Closed Lost'.",
+      "error_condition_formula": "ISPICKVAL(StageName, 'Closed Lost') && ISPICKVAL(Loss_Reason__c, '')",
+      "error_message": "Please provide a Loss Reason when closing an Opportunity as Lost.",
+      "error_display_field": "Loss_Reason__c"
+    },
+    {
+      "name": "Amount_Must_Be_Non_Negative",
+      "active": true,
+      "description": "Ensures the Amount field is not negative.",
+      "error_condition_formula": "Amount < 0",
+      "error_message": "Amount cannot be negative.",
+      "error_display_field": "Amount"
+    },
+    {
+      "name": "Close_Date_Not_In_Past_For_Open_Opps",
+      "active": true,
+      "description": "Warns or prevents open Opportunities from having a CloseDate in the past.",
+      "error_condition_formula": "NOT(IsClosed) && CloseDate < TODAY() && ISCHANGED(CloseDate)",
+      "error_message": "Close Date should not be set to a past date for open Opportunities. Please update the Close Date or close the Opportunity.",
+      "error_display_field": "CloseDate"
+    },
+    {
+      "name": "Probability_Range_Check",
+      "active": true,
+      "description": "Ensures Probability is between 0 and 100.",
+      "error_condition_formula": "Probability < 0 || Probability > 100",
+      "error_message": "Probability must be between 0 and 100.",
+      "error_display_field": "Probability"
+    },
+    {
+      "name": "Require_Account_On_Opportunity",
+      "active": true,
+      "description": "Requires an Account to be associated with every Opportunity.",
+      "error_condition_formula": "ISBLANK(AccountId)",
+      "error_message": "An Account is required on all Opportunities.",
+      "error_display_field": "AccountId"
+    },
+    {
+      "name": "Require_Amount_On_Closed_Won",
+      "active": true,
+      "description": "Requires Amount to be populated when closing an Opportunity as Won.",
+      "error_condition_formula": "ISPICKVAL(StageName, 'Closed Won') && ISBLANK(Amount)",
+      "error_message": "Amount is required when closing an Opportunity as Won.",
+      "error_display_field": "Amount"
+    },
+    {
+      "name": "Budget_Confirmed_Before_Proposal",
+      "active": true,
+      "description": "Requires Budget_Confirmed__c to be true before advancing to Proposal/Price Quote stage or later.",
+      "error_condition_formula": "NOT(Budget_Confirmed__c) && (ISPICKVAL(StageName, 'Proposal/Price Quote') || ISPICKVAL(StageName, 'Negotiation/Review') || ISPICKVAL(StageName, 'Closed Won'))",
+      "error_message": "Budget must be confirmed before advancing to the Proposal stage.",
+      "error_display_field": "Budget_Confirmed__c"
+    },
+    {
+      "name": "Discovery_Before_Value_Proposition",
+      "active": true,
+      "description": "Requires Discovery_Completed__c to be true before advancing to Value Proposition stage or later.",
+      "error_condition_formula": "NOT(Discovery_Completed__c) && (ISPICKVAL(StageName, 'Value Proposition') || ISPICKVAL(StageName, 'Id. Decision Makers') || ISPICKVAL(StageName, 'Perception Analysis') || ISPICKVAL(StageName, 'Proposal/Price Quote') || ISPICKVAL(StageName, 'Negotiation/Review') || ISPICKVAL(StageName, 'Closed Won'))",
+      "error_message": "Discovery must be completed before advancing to the Value Proposition stage.",
+      "error_display_field": "Discovery_Completed__c"
+    }
+  ]
+}

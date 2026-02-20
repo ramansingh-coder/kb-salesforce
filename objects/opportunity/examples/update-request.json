@@ -1,0 +1,25 @@
+{
+  "_comment": "PATCH /services/data/v59.0/sobjects/Opportunity/006Hn00001NwOpQR - Update an existing Opportunity. Only include fields that are being changed.",
+  "_endpoint": "PATCH /services/data/v59.0/sobjects/Opportunity/{Id}",
+  "_content_type": "application/json",
+  "_example_id": "006Hn00001NwOpQR",
+  "request": {
+    "StageName": "Proposal/Price Quote",
+    "Amount": 345000.00,
+    "Probability": 80,
+    "NextStep": "Send revised SOW to legal for review",
+    "CloseDate": "2026-08-31",
+    "Budget_Confirmed__c": true,
+    "Discovery_Completed__c": true,
+    "ROI_Analysis_Completed__c": true
+  },
+  "response_status": 204,
+  "response_body": null,
+  "_notes": [
+    "HTTP 204 No Content is returned on a successful update.",
+    "Only include fields you want to change. Omitted fields are not modified.",
+    "StageName change will reset Probability to the stage default unless Probability is explicitly included in the same request.",
+    "If the Opportunity has line items, the Amount field will be ignored.",
+    "Changing StageName to 'Closed Lost' typically requires Loss_Reason__c to be set (if validation rule exists)."
+  ]
+}

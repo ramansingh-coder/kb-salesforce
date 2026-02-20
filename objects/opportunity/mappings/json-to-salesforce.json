@@ -1,0 +1,188 @@
+{
+  "source": "common-data-model",
+  "target": "salesforce",
+  "object": "Opportunity",
+  "version": "1.0",
+  "description": "Mapping from Common Data Model (CDM) snake_case fields to Salesforce Opportunity API field names.",
+  "mappings": [
+    {
+      "source_field": "id",
+      "target_field": "Id",
+      "direction": "bidirectional",
+      "required": true,
+      "notes": "18-character Salesforce ID. Omit on create (auto-generated)."
+    },
+    {
+      "source_field": "account_id",
+      "target_field": "AccountId",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Lookup to Account. Must be a valid Account ID if provided."
+    },
+    {
+      "source_field": "deal_name",
+      "target_field": "Name",
+      "direction": "bidirectional",
+      "required": true,
+      "notes": "Max 120 characters. Required on create."
+    },
+    {
+      "source_field": "description",
+      "target_field": "Description",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Max 32,000 characters."
+    },
+    {
+      "source_field": "stage",
+      "target_field": "StageName",
+      "direction": "bidirectional",
+      "required": true,
+      "notes": "Must match an active picklist value. Required on create. Drives IsClosed, IsWon, Probability, and ForecastCategory."
+    },
+    {
+      "source_field": "amount",
+      "target_field": "Amount",
+      "direction": "bidirectional",
+      "required": false,
+      "transformation": "numeric_to_currency",
+      "notes": "Currency value with up to 2 decimal places. Read-only when line items exist."
+    },
+    {
+      "source_field": "probability_percent",
+      "target_field": "Probability",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Integer 0-100. Auto-set by StageName but can be overridden."
+    },
+    {
+      "source_field": "expected_revenue",
+      "target_field": "ExpectedRevenue",
+      "direction": "target_to_source_only",
+      "required": false,
+      "notes": "Read-only in Salesforce. Calculated as Amount * Probability / 100. Do not send on create or update."
+    },
+    {
+      "source_field": "quantity",
+      "target_field": "TotalOpportunityQuantity",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Aggregate quantity. Auto-calculated when line items exist."
+    },
+    {
+      "source_field": "close_date",
+      "target_field": "CloseDate",
+      "direction": "bidirectional",
+      "required": true,
+      "transformation": "date_format_YYYY-MM-DD",
+      "notes": "Date only (no time component). Format: YYYY-MM-DD. Required on create."
+    },
+    {
+      "source_field": "deal_type",
+      "target_field": "Type",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Must match an active picklist value if provided."
+    },
+    {
+      "source_field": "next_step",
+      "target_field": "NextStep",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Max 255 characters."
+    },
+    {
+      "source_field": "lead_source",
+      "target_field": "LeadSource",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Must match an active picklist value if provided."
+    },
+    {
+      "source_field": "is_closed",
+      "target_field": "IsClosed",
+      "direction": "target_to_source_only",
+      "required": false,
+      "notes": "Read-only in Salesforce. Derived from StageName. Do not send on create or update."
+    },
+    {
+      "source_field": "is_won",
+      "target_field": "IsWon",
+      "direction": "target_to_source_only",
+      "required": false,
+      "notes": "Read-only in Salesforce. Derived from StageName. Do not send on create or update."
+    },
+    {
+      "source_field": "forecast_category",
+      "target_field": "ForecastCategoryName",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Maps to ForecastCategoryName (user-facing), not ForecastCategory (internal). Defaults based on StageName."
+    },
+    {
+      "source_field": "campaign_id",
+      "target_field": "CampaignId",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Lookup to Campaign. Must be a valid Campaign ID if provided."
+    },
+    {
+      "source_field": "has_line_items",
+      "target_field": "HasOpportunityLineItem",
+      "direction": "target_to_source_only",
+      "required": false,
+      "notes": "Read-only in Salesforce. Do not send on create or update."
+    },
+    {
+      "source_field": "price_book_id",
+      "target_field": "Pricebook2Id",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Lookup to Pricebook2. Must be set before adding line items."
+    },
+    {
+      "source_field": "owner_id",
+      "target_field": "OwnerId",
+      "direction": "bidirectional",
+      "required": true,
+      "notes": "Lookup to User. Defaults to the creating user if omitted on create."
+    },
+    {
+      "source_field": "contact_id",
+      "target_field": "ContactId",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Lookup to Contact. Primary contact for the Opportunity."
+    },
+    {
+      "source_field": "fiscal_quarter",
+      "target_field": "FiscalQuarter",
+      "direction": "target_to_source_only",
+      "required": false,
+      "notes": "Read-only in Salesforce. Derived from CloseDate. Do not send on create or update."
+    },
+    {
+      "source_field": "fiscal_year",
+      "target_field": "FiscalYear",
+      "direction": "target_to_source_only",
+      "required": false,
+      "notes": "Read-only in Salesforce. Derived from CloseDate. Do not send on create or update."
+    },
+    {
+      "source_field": "created_at",
+      "target_field": "CreatedDate",
+      "direction": "target_to_source_only",
+      "required": false,
+      "transformation": "datetime_iso8601",
+      "notes": "Read-only in Salesforce. ISO 8601 datetime format. Do not send on create or update."
+    },
+    {
+      "source_field": "updated_at",
+      "target_field": "LastModifiedDate",
+      "direction": "target_to_source_only",
+      "required": false,
+      "transformation": "datetime_iso8601",
+      "notes": "Read-only in Salesforce. ISO 8601 datetime format. Do not send on create or update."
+    }
+  ]
+}

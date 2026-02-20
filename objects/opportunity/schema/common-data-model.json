@@ -1,0 +1,198 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Opportunity",
+  "description": "Common Data Model schema for the Salesforce Opportunity object. Uses snake_case field naming conventions for cross-platform compatibility.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the Opportunity record.",
+      "maxLength": 18,
+      "examples": ["006Hn00001ABcDEF"]
+    },
+    "account_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the associated Account.",
+      "maxLength": 18,
+      "examples": ["001Hn00001XyZAbC"]
+    },
+    "deal_name": {
+      "type": "string",
+      "description": "Name of the Opportunity or deal.",
+      "maxLength": 120,
+      "examples": ["Acme Corp - Enterprise License"]
+    },
+    "description": {
+      "type": ["string", "null"],
+      "description": "Free-text description providing additional context about the deal.",
+      "maxLength": 32000,
+      "examples": ["Enterprise license renewal with additional seats for the engineering team."]
+    },
+    "stage": {
+      "type": "string",
+      "description": "Current stage of the Opportunity in the sales pipeline.",
+      "enum": [
+        "Prospecting",
+        "Qualification",
+        "Needs Analysis",
+        "Value Proposition",
+        "Id. Decision Makers",
+        "Perception Analysis",
+        "Proposal/Price Quote",
+        "Negotiation/Review",
+        "Closed Won",
+        "Closed Lost"
+      ],
+      "examples": ["Proposal/Price Quote"]
+    },
+    "amount": {
+      "type": ["number", "null"],
+      "description": "Estimated total sale amount in the organization's default currency.",
+      "minimum": 0,
+      "examples": [150000.00]
+    },
+    "probability_percent": {
+      "type": ["number", "null"],
+      "description": "Likelihood of closing the deal as a percentage from 0 to 100.",
+      "minimum": 0,
+      "maximum": 100,
+      "examples": [75]
+    },
+    "expected_revenue": {
+      "type": ["number", "null"],
+      "description": "Calculated value equal to amount multiplied by probability_percent divided by 100.",
+      "minimum": 0,
+      "examples": [112500.00]
+    },
+    "quantity": {
+      "type": ["number", "null"],
+      "description": "Total quantity of all products associated with the Opportunity.",
+      "examples": [50]
+    },
+    "close_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Expected close date for the Opportunity in YYYY-MM-DD format.",
+      "examples": ["2026-06-30"]
+    },
+    "deal_type": {
+      "type": ["string", "null"],
+      "description": "Type of deal indicating whether it involves an existing or new customer.",
+      "enum": [
+        "Existing Customer - Upgrade",
+        "Existing Customer - Replacement",
+        "Existing Customer - Downgrade",
+        "New Customer",
+        null
+      ],
+      "examples": ["New Customer"]
+    },
+    "next_step": {
+      "type": ["string", "null"],
+      "description": "Description of the next action to advance the deal.",
+      "maxLength": 255,
+      "examples": ["Schedule executive sponsor meeting"]
+    },
+    "lead_source": {
+      "type": ["string", "null"],
+      "description": "Source channel that generated the lead for this Opportunity.",
+      "enum": [
+        "Web",
+        "Phone Inquiry",
+        "Partner Referral",
+        "Purchased List",
+        "Other",
+        null
+      ],
+      "examples": ["Partner Referral"]
+    },
+    "is_closed": {
+      "type": "boolean",
+      "description": "Whether the Opportunity is in a closed stage (won or lost).",
+      "examples": [false]
+    },
+    "is_won": {
+      "type": "boolean",
+      "description": "Whether the Opportunity was closed as won.",
+      "examples": [false]
+    },
+    "forecast_category": {
+      "type": ["string", "null"],
+      "description": "Forecast category determining how the Opportunity is included in pipeline forecasting.",
+      "enum": [
+        "Omitted",
+        "Pipeline",
+        "Best Case",
+        "Commit",
+        "Closed",
+        null
+      ],
+      "examples": ["Best Case"]
+    },
+    "campaign_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the primary Campaign associated with this Opportunity.",
+      "maxLength": 18,
+      "examples": ["701Hn00000AbCdEF"]
+    },
+    "has_line_items": {
+      "type": "boolean",
+      "description": "Whether the Opportunity has associated product line items.",
+      "examples": [true]
+    },
+    "price_book_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the Price Book associated with this Opportunity.",
+      "maxLength": 18,
+      "examples": ["01s5e000001AbCdEF"]
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "Identifier of the User who owns this Opportunity.",
+      "maxLength": 18,
+      "examples": ["005Hn00000AbCdEF"]
+    },
+    "contact_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the primary Contact for this Opportunity.",
+      "maxLength": 18,
+      "examples": ["003Hn00000AbCdEF"]
+    },
+    "fiscal_quarter": {
+      "type": ["integer", "null"],
+      "description": "Fiscal quarter in which the close date falls (1-4).",
+      "minimum": 1,
+      "maximum": 4,
+      "examples": [2]
+    },
+    "fiscal_year": {
+      "type": ["integer", "null"],
+      "description": "Fiscal year in which the close date falls.",
+      "examples": [2026]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created in ISO 8601 format.",
+      "examples": ["2026-01-15T09:30:00.000Z"]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified in ISO 8601 format.",
+      "examples": ["2026-02-10T14:22:00.000Z"]
+    }
+  },
+  "required": [
+    "id",
+    "deal_name",
+    "stage",
+    "close_date",
+    "owner_id",
+    "is_closed",
+    "is_won",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

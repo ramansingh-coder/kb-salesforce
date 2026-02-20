@@ -1,0 +1,71 @@
+{
+  "_comment": "Salesforce Bulk API 2.0 - Upsert Opportunities using an external ID or the standard Salesforce Id.",
+  "_endpoint": "POST /services/data/v59.0/jobs/ingest",
+  "_content_type": "application/json",
+  "_documentation": "https://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch/create_job.htm",
+  "job_create_request": {
+    "object": "Opportunity",
+    "externalIdFieldName": "Id",
+    "contentType": "CSV",
+    "operation": "upsert",
+    "lineEnding": "LF"
+  },
+  "job_create_response": {
+    "id": "750Hn00000AbCdEF",
+    "operation": "upsert",
+    "object": "Opportunity",
+    "createdById": "005Hn00000AbCdEF",
+    "createdDate": "2026-02-20T08:00:00.000+0000",
+    "systemModstamp": "2026-02-20T08:00:00.000+0000",
+    "state": "Open",
+    "externalIdFieldName": "Id",
+    "concurrencyMode": "Parallel",
+    "contentType": "CSV",
+    "apiVersion": 59.0,
+    "lineEnding": "LF",
+    "columnDelimiter": "COMMA"
+  },
+  "_upload_endpoint": "PUT /services/data/v59.0/jobs/ingest/750Hn00000AbCdEF/batches",
+  "_upload_content_type": "text/csv",
+  "csv_data": "Id,Name,StageName,CloseDate,Amount,AccountId,Type,LeadSource,NextStep,Probability\n006Hn00001ABcDEF,\"Acme Corp - Enterprise License Renewal\",Negotiation/Review,2026-06-30,187500.00,001Hn00001XyZAbC,\"Existing Customer - Upgrade\",\"Partner Referral\",\"Contract review with legal\",90\n006Hn00001CdEfGH,\"Beta Industries - Platform Subscription\",\"Proposal/Price Quote\",2026-07-15,95000.00,001Hn00001AbCdEF,\"New Customer\",Web,\"Send pricing proposal\",75\n,\"Gamma Solutions - Data Analytics Suite\",Qualification,2026-09-30,210000.00,001Hn00001EfGhIJ,\"New Customer\",\"Phone Inquiry\",\"Schedule product demo\",10\n006Hn00001IjKlMN,\"Delta Corp - Annual Renewal\",\"Closed Won\",2026-03-01,145000.00,001Hn00001KlMnOP,\"Existing Customer - Replacement\",,\"Completed\",100\n,\"Epsilon Ltd - Security Module\",\"Needs Analysis\",2026-10-15,78000.00,001Hn00001QrStUV,\"Existing Customer - Upgrade\",\"Partner Referral\",\"Discovery call scheduled\",20",
+  "_csv_notes": [
+    "Rows with an Id value will be updated (upsert match). Rows without an Id will be inserted as new records.",
+    "Row 1: Update existing Opportunity - advance stage to Negotiation/Review.",
+    "Row 2: Update existing Opportunity - set to Proposal/Price Quote.",
+    "Row 3: Insert new Opportunity - Gamma Solutions deal.",
+    "Row 4: Update existing Opportunity - mark as Closed Won.",
+    "Row 5: Insert new Opportunity - Epsilon Ltd deal.",
+    "All required fields (Name, StageName, CloseDate) must be present for new records.",
+    "CSV headers must exactly match Salesforce API field names.",
+    "String values containing commas must be enclosed in double quotes.",
+    "Date fields use YYYY-MM-DD format.",
+    "Null values are represented by empty fields (no value between delimiters)."
+  ],
+  "_close_job_endpoint": "PATCH /services/data/v59.0/jobs/ingest/750Hn00000AbCdEF",
+  "close_job_request": {
+    "state": "UploadComplete"
+  },
+  "_status_endpoint": "GET /services/data/v59.0/jobs/ingest/750Hn00000AbCdEF",
+  "job_status_response": {
+    "id": "750Hn00000AbCdEF",
+    "operation": "upsert",
+    "object": "Opportunity",
+    "createdById": "005Hn00000AbCdEF",
+    "createdDate": "2026-02-20T08:00:00.000+0000",
+    "systemModstamp": "2026-02-20T08:01:30.000+0000",
+    "state": "JobComplete",
+    "externalIdFieldName": "Id",
+    "concurrencyMode": "Parallel",
+    "contentType": "CSV",
+    "apiVersion": 59.0,
+    "jobType": "V2Ingest",
+    "lineEnding": "LF",
+    "columnDelimiter": "COMMA",
+    "numberRecordsProcessed": 5,
+    "numberRecordsFailed": 0,
+    "retries": 0,
+    "totalProcessingTime": 1250,
+    "apiActiveProcessingTime": 890,
+    "apexProcessingTime": 360
+  }
+}

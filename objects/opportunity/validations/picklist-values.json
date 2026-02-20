@@ -1,0 +1,325 @@
+{
+  "object": "Opportunity",
+  "version": "1.0",
+  "description": "All standard and common custom picklist field values for the Salesforce Opportunity object.",
+  "picklists": [
+    {
+      "field": "StageName",
+      "label": "Stage",
+      "required": true,
+      "restricted": true,
+      "description": "Current stage of the Opportunity in the sales pipeline. Controls IsClosed, IsWon, Probability, and ForecastCategory.",
+      "values": [
+        {
+          "value": "Prospecting",
+          "label": "Prospecting",
+          "active": true,
+          "default": false,
+          "closed": false,
+          "won": false,
+          "default_probability": 10,
+          "forecast_category": "Pipeline",
+          "sort_order": 1,
+          "description": "Initial identification of a potential deal. Lead has been qualified at a high level."
+        },
+        {
+          "value": "Qualification",
+          "label": "Qualification",
+          "active": true,
+          "default": false,
+          "closed": false,
+          "won": false,
+          "default_probability": 10,
+          "forecast_category": "Pipeline",
+          "sort_order": 2,
+          "description": "Evaluating whether the prospect meets BANT criteria (Budget, Authority, Need, Timeline)."
+        },
+        {
+          "value": "Needs Analysis",
+          "label": "Needs Analysis",
+          "active": true,
+          "default": false,
+          "closed": false,
+          "won": false,
+          "default_probability": 20,
+          "forecast_category": "Pipeline",
+          "sort_order": 3,
+          "description": "Deep dive into the prospect's business requirements, pain points, and desired outcomes."
+        },
+        {
+          "value": "Value Proposition",
+          "label": "Value Proposition",
+          "active": true,
+          "default": false,
+          "closed": false,
+          "won": false,
+          "default_probability": 50,
+          "forecast_category": "Pipeline",
+          "sort_order": 4,
+          "description": "Presenting the value and ROI of the proposed solution to the prospect."
+        },
+        {
+          "value": "Id. Decision Makers",
+          "label": "Id. Decision Makers",
+          "active": true,
+          "default": false,
+          "closed": false,
+          "won": false,
+          "default_probability": 60,
+          "forecast_category": "Best Case",
+          "sort_order": 5,
+          "description": "Identifying and engaging all key decision makers and influencers in the buying process."
+        },
+        {
+          "value": "Perception Analysis",
+          "label": "Perception Analysis",
+          "active": true,
+          "default": false,
+          "closed": false,
+          "won": false,
+          "default_probability": 70,
+          "forecast_category": "Best Case",
+          "sort_order": 6,
+          "description": "Evaluating the prospect's perception of the solution relative to competitors and alternatives."
+        },
+        {
+          "value": "Proposal/Price Quote",
+          "label": "Proposal/Price Quote",
+          "active": true,
+          "default": false,
+          "closed": false,
+          "won": false,
+          "default_probability": 75,
+          "forecast_category": "Commit",
+          "sort_order": 7,
+          "description": "Formal proposal or price quote has been delivered to the prospect."
+        },
+        {
+          "value": "Negotiation/Review",
+          "label": "Negotiation/Review",
+          "active": true,
+          "default": false,
+          "closed": false,
+          "won": false,
+          "default_probability": 90,
+          "forecast_category": "Commit",
+          "sort_order": 8,
+          "description": "Active negotiation on terms, pricing, contract details, or legal review."
+        },
+        {
+          "value": "Closed Won",
+          "label": "Closed Won",
+          "active": true,
+          "default": false,
+          "closed": true,
+          "won": true,
+          "default_probability": 100,
+          "forecast_category": "Closed",
+          "sort_order": 9,
+          "description": "Deal has been won. Contract is signed and the customer has committed."
+        },
+        {
+          "value": "Closed Lost",
+          "label": "Closed Lost",
+          "active": true,
+          "default": false,
+          "closed": true,
+          "won": false,
+          "default_probability": 0,
+          "forecast_category": "Omitted",
+          "sort_order": 10,
+          "description": "Deal has been lost. Customer chose a competitor, decided not to proceed, or became unresponsive."
+        }
+      ]
+    },
+    {
+      "field": "Type",
+      "label": "Opportunity Type",
+      "required": false,
+      "restricted": false,
+      "description": "Categorizes the Opportunity by the customer relationship type.",
+      "values": [
+        {
+          "value": "Existing Customer - Upgrade",
+          "label": "Existing Customer - Upgrade",
+          "active": true,
+          "default": false,
+          "sort_order": 1,
+          "description": "Current customer upgrading their subscription, product tier, or adding new modules."
+        },
+        {
+          "value": "Existing Customer - Replacement",
+          "label": "Existing Customer - Replacement",
+          "active": true,
+          "default": false,
+          "sort_order": 2,
+          "description": "Current customer replacing an existing product or solution with a new one."
+        },
+        {
+          "value": "Existing Customer - Downgrade",
+          "label": "Existing Customer - Downgrade",
+          "active": true,
+          "default": false,
+          "sort_order": 3,
+          "description": "Current customer reducing their subscription tier, seat count, or feature set."
+        },
+        {
+          "value": "New Customer",
+          "label": "New Customer",
+          "active": true,
+          "default": false,
+          "sort_order": 4,
+          "description": "Prospect who is not yet a customer. New business acquisition."
+        }
+      ]
+    },
+    {
+      "field": "LeadSource",
+      "label": "Lead Source",
+      "required": false,
+      "restricted": false,
+      "description": "The marketing channel or method through which the lead was originally acquired.",
+      "values": [
+        {
+          "value": "Web",
+          "label": "Web",
+          "active": true,
+          "default": false,
+          "sort_order": 1,
+          "description": "Lead originated from a website form submission, landing page, or other online interaction."
+        },
+        {
+          "value": "Phone Inquiry",
+          "label": "Phone Inquiry",
+          "active": true,
+          "default": false,
+          "sort_order": 2,
+          "description": "Lead originated from an inbound phone call to sales or support."
+        },
+        {
+          "value": "Partner Referral",
+          "label": "Partner Referral",
+          "active": true,
+          "default": false,
+          "sort_order": 3,
+          "description": "Lead was referred by a channel partner, reseller, or strategic alliance."
+        },
+        {
+          "value": "Purchased List",
+          "label": "Purchased List",
+          "active": true,
+          "default": false,
+          "sort_order": 4,
+          "description": "Lead was acquired from a purchased contact list or data provider."
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "active": true,
+          "default": false,
+          "sort_order": 5,
+          "description": "Lead source does not match any predefined category."
+        }
+      ]
+    },
+    {
+      "field": "ForecastCategoryName",
+      "label": "Forecast Category",
+      "required": false,
+      "restricted": true,
+      "description": "User-facing forecast category that determines how the Opportunity is included in pipeline forecasting reports.",
+      "values": [
+        {
+          "value": "Omitted",
+          "label": "Omitted",
+          "active": true,
+          "default": false,
+          "sort_order": 1,
+          "description": "Opportunity is excluded from all forecast calculations and reports."
+        },
+        {
+          "value": "Pipeline",
+          "label": "Pipeline",
+          "active": true,
+          "default": false,
+          "sort_order": 2,
+          "description": "Opportunity is in the early pipeline. Included in pipeline totals but not in commit or best-case forecasts."
+        },
+        {
+          "value": "Best Case",
+          "label": "Best Case",
+          "active": true,
+          "default": false,
+          "sort_order": 3,
+          "description": "Opportunity is included in best-case forecast projections. Represents upside potential."
+        },
+        {
+          "value": "Commit",
+          "label": "Commit",
+          "active": true,
+          "default": false,
+          "sort_order": 4,
+          "description": "Sales rep is confident the Opportunity will close. Included in commit forecast totals."
+        },
+        {
+          "value": "Closed",
+          "label": "Closed",
+          "active": true,
+          "default": false,
+          "sort_order": 5,
+          "description": "Opportunity has been closed (won or lost). Included in closed/actual forecast totals."
+        }
+      ]
+    },
+    {
+      "field": "Loss_Reason__c",
+      "label": "Loss Reason",
+      "required": false,
+      "restricted": false,
+      "custom": true,
+      "description": "Custom picklist capturing the reason a deal was lost. Conditionally required when StageName is 'Closed Lost'.",
+      "values": [
+        {
+          "value": "Lost to Competitor",
+          "label": "Lost to Competitor",
+          "active": true,
+          "default": false,
+          "sort_order": 1,
+          "description": "A competing vendor or solution was selected by the prospect."
+        },
+        {
+          "value": "No Budget",
+          "label": "No Budget",
+          "active": true,
+          "default": false,
+          "sort_order": 2,
+          "description": "The prospect did not have sufficient budget allocated for the purchase."
+        },
+        {
+          "value": "No Decision/Non-Responsive",
+          "label": "No Decision/Non-Responsive",
+          "active": true,
+          "default": false,
+          "sort_order": 3,
+          "description": "The prospect stopped responding, could not reach a decision, or the project was shelved indefinitely."
+        },
+        {
+          "value": "Price",
+          "label": "Price",
+          "active": true,
+          "default": false,
+          "sort_order": 4,
+          "description": "The prospect found the pricing to be too high or not competitive."
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "active": true,
+          "default": false,
+          "sort_order": 5,
+          "description": "The loss reason does not fit any of the predefined categories."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "_comment": "POST /services/data/v59.0/sobjects/Opportunity - Create a new Opportunity. Name, StageName, and CloseDate are required.",
+  "_endpoint": "POST /services/data/v59.0/sobjects/Opportunity",
+  "_content_type": "application/json",
+  "request": {
+    "Name": "Global Tech Industries - Cloud Migration",
+    "AccountId": "001Hn00001QrStUV",
+    "StageName": "Qualification",
+    "Amount": 320000.00,
+    "CloseDate": "2026-09-15",
+    "Type": "New Customer",
+    "LeadSource": "Web",
+    "NextStep": "Schedule discovery call with IT Director",
+    "Description": "Cloud infrastructure migration project for Global Tech Industries. Prospect is currently evaluating 3 vendors. Budget approved for Q3 2026. Technical requirements include hybrid cloud support and 99.99% uptime SLA.",
+    "ContactId": "003Hn00000WxYzAB",
+    "CampaignId": "701Hn00000CdEfGH",
+    "Pricebook2Id": "01s5e000001AbCdEF",
+    "Budget_Confirmed__c": false,
+    "Discovery_Completed__c": false,
+    "ROI_Analysis_Completed__c": false
+  },
+  "response": {
+    "id": "006Hn00001NwOpQR",
+    "success": true,
+    "errors": []
+  }
+}

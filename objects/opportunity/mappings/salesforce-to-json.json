@@ -1,0 +1,189 @@
+{
+  "source": "salesforce",
+  "target": "common-data-model",
+  "object": "Opportunity",
+  "version": "1.0",
+  "description": "Mapping from Salesforce Opportunity API field names to Common Data Model (CDM) snake_case fields.",
+  "mappings": [
+    {
+      "source_field": "Id",
+      "target_field": "id",
+      "direction": "bidirectional",
+      "required": true,
+      "notes": "18-character Salesforce ID."
+    },
+    {
+      "source_field": "AccountId",
+      "target_field": "account_id",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Lookup to Account. Null if no account is associated."
+    },
+    {
+      "source_field": "Name",
+      "target_field": "deal_name",
+      "direction": "bidirectional",
+      "required": true,
+      "notes": "Maps to deal_name in CDM. Max 120 characters."
+    },
+    {
+      "source_field": "Description",
+      "target_field": "description",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Free-text description. Max 32,000 characters."
+    },
+    {
+      "source_field": "StageName",
+      "target_field": "stage",
+      "direction": "bidirectional",
+      "required": true,
+      "notes": "Picklist value mapping is direct (no transformation needed). Values pass through as-is."
+    },
+    {
+      "source_field": "Amount",
+      "target_field": "amount",
+      "direction": "bidirectional",
+      "required": false,
+      "transformation": "currency_to_numeric",
+      "notes": "Salesforce currency value maps to a plain numeric value in CDM. Null if not set."
+    },
+    {
+      "source_field": "Probability",
+      "target_field": "probability_percent",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Percentage value (0-100). Maps directly without transformation."
+    },
+    {
+      "source_field": "ExpectedRevenue",
+      "target_field": "expected_revenue",
+      "direction": "source_to_target_only",
+      "required": false,
+      "transformation": "currency_to_numeric",
+      "notes": "Read-only calculated field in Salesforce. Always map from Salesforce to CDM, never the reverse."
+    },
+    {
+      "source_field": "TotalOpportunityQuantity",
+      "target_field": "quantity",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Numeric quantity value. Null if not set."
+    },
+    {
+      "source_field": "CloseDate",
+      "target_field": "close_date",
+      "direction": "bidirectional",
+      "required": true,
+      "transformation": "date_format_YYYY-MM-DD",
+      "notes": "Date-only field. Both systems use YYYY-MM-DD format. No time component."
+    },
+    {
+      "source_field": "Type",
+      "target_field": "deal_type",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Picklist value mapping is direct. Null if not set."
+    },
+    {
+      "source_field": "NextStep",
+      "target_field": "next_step",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Free-text string. Max 255 characters."
+    },
+    {
+      "source_field": "LeadSource",
+      "target_field": "lead_source",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Picklist value mapping is direct. Null if not set."
+    },
+    {
+      "source_field": "IsClosed",
+      "target_field": "is_closed",
+      "direction": "source_to_target_only",
+      "required": false,
+      "notes": "Read-only boolean derived from StageName. Always read from Salesforce, never write back."
+    },
+    {
+      "source_field": "IsWon",
+      "target_field": "is_won",
+      "direction": "source_to_target_only",
+      "required": false,
+      "notes": "Read-only boolean derived from StageName. Always read from Salesforce, never write back."
+    },
+    {
+      "source_field": "ForecastCategoryName",
+      "target_field": "forecast_category",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Maps ForecastCategoryName (user-facing field), not ForecastCategory (internal). Values: Omitted, Pipeline, Best Case, Commit, Closed."
+    },
+    {
+      "source_field": "CampaignId",
+      "target_field": "campaign_id",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Lookup to Campaign. Null if no campaign is associated."
+    },
+    {
+      "source_field": "HasOpportunityLineItem",
+      "target_field": "has_line_items",
+      "direction": "source_to_target_only",
+      "required": false,
+      "notes": "Read-only boolean. Always read from Salesforce, never write back."
+    },
+    {
+      "source_field": "Pricebook2Id",
+      "target_field": "price_book_id",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Lookup to Pricebook2. Null if no price book is associated."
+    },
+    {
+      "source_field": "OwnerId",
+      "target_field": "owner_id",
+      "direction": "bidirectional",
+      "required": true,
+      "notes": "Lookup to User. Always populated in Salesforce."
+    },
+    {
+      "source_field": "ContactId",
+      "target_field": "contact_id",
+      "direction": "bidirectional",
+      "required": false,
+      "notes": "Primary Contact lookup. Null if not set."
+    },
+    {
+      "source_field": "FiscalQuarter",
+      "target_field": "fiscal_quarter",
+      "direction": "source_to_target_only",
+      "required": false,
+      "notes": "Read-only integer (1-4) derived from CloseDate."
+    },
+    {
+      "source_field": "FiscalYear",
+      "target_field": "fiscal_year",
+      "direction": "source_to_target_only",
+      "required": false,
+      "notes": "Read-only integer derived from CloseDate."
+    },
+    {
+      "source_field": "CreatedDate",
+      "target_field": "created_at",
+      "direction": "source_to_target_only",
+      "required": false,
+      "transformation": "datetime_iso8601",
+      "notes": "Read-only Salesforce datetime maps to CDM created_at. ISO 8601 format."
+    },
+    {
+      "source_field": "LastModifiedDate",
+      "target_field": "updated_at",
+      "direction": "source_to_target_only",
+      "required": false,
+      "transformation": "datetime_iso8601",
+      "notes": "Read-only Salesforce datetime maps to CDM updated_at. ISO 8601 format."
+    }
+  ]
+}
