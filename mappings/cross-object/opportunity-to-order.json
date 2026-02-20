@@ -1,0 +1,29 @@
+{
+  "conversion": "Opportunity to Order",
+  "description": "Field mapping when creating an Order from a won Opportunity",
+  "source": "Opportunity",
+  "target": "Order",
+  "mappings": [
+    { "source_field": "AccountId", "target_field": "AccountId" },
+    { "source_field": "Id", "target_field": "OpportunityId" },
+    { "source_field": "Pricebook2Id", "target_field": "Pricebook2Id" },
+    { "source_field": "CloseDate", "target_field": "EffectiveDate" },
+    { "source_field": "Description", "target_field": "Description" }
+  ],
+  "line_item_mapping": {
+    "source": "OpportunityLineItem",
+    "target": "OrderItem",
+    "mappings": [
+      { "source_field": "PricebookEntryId", "target_field": "PricebookEntryId" },
+      { "source_field": "Quantity", "target_field": "Quantity" },
+      { "source_field": "UnitPrice", "target_field": "UnitPrice" },
+      { "source_field": "Description", "target_field": "Description" }
+    ]
+  },
+  "notes": [
+    "Opportunity should be Closed Won before creating Order",
+    "Both must use the same Pricebook2Id",
+    "Order Status defaults to Draft",
+    "Line items should be copied from OpportunityLineItem to OrderItem"
+  ]
+}

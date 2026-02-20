@@ -1,0 +1,48 @@
+{
+  "conversion": "Quote to Contract",
+  "description": "Field mapping when creating a Contract from an accepted Quote",
+  "source": "Quote",
+  "target": "Contract",
+  "mappings": [
+    { "source_field": "AccountId", "target_field": "AccountId", "notes": "Required. The Account associated with the Quote becomes the Contract Account. Cannot be changed after Contract creation." },
+    { "source_field": "OpportunityId", "target_field": null, "notes": "No direct mapping. The Opportunity is referenced indirectly through the Account. Store as a custom field if tracking is needed." },
+    { "source_field": "ContactId", "target_field": "CustomerSignedId", "notes": "The Quote contact maps to the customer signer on the Contract (Contact reference)." },
+    { "source_field": "BillingStreet", "target_field": "BillingStreet" },
+    { "source_field": "BillingCity", "target_field": "BillingCity" },
+    { "source_field": "BillingState", "target_field": "BillingState" },
+    { "source_field": "BillingPostalCode", "target_field": "BillingPostalCode" },
+    { "source_field": "BillingCountry", "target_field": "BillingCountry" },
+    { "source_field": "ShippingStreet", "target_field": "ShippingStreet" },
+    { "source_field": "ShippingCity", "target_field": "ShippingCity" },
+    { "source_field": "ShippingState", "target_field": "ShippingState" },
+    { "source_field": "ShippingPostalCode", "target_field": "ShippingPostalCode" },
+    { "source_field": "ShippingCountry", "target_field": "ShippingCountry" },
+    { "source_field": "Description", "target_field": "Description" },
+    { "source_field": "ExpirationDate", "target_field": "StartDate", "notes": "Quote expiration often serves as the contract start date. Adjust based on business logic." },
+    { "source_field": "Pricebook2Id", "target_field": "Pricebook2Id", "notes": "Price Book carries over to the Contract for consistent pricing." },
+    { "source_field": "GrandTotal", "target_field": null, "notes": "No standard Contract amount field. Use a custom field or SpecialTerms to capture the contract value." },
+    { "source_field": "Tax", "target_field": null, "notes": "No direct mapping. Include in SpecialTerms or a custom field if needed." },
+    { "source_field": "Discount", "target_field": null, "notes": "No direct mapping. Include in SpecialTerms or a custom field if needed." }
+  ],
+  "derived_fields": {
+    "ContractTerm": "Calculated from business rules (e.g., subscription length). Not directly available on Quote. Typically set manually or via custom logic.",
+    "Status": "Defaults to Draft on Contract creation.",
+    "OwnerExpirationNotice": "Set based on business policy (e.g., 30, 60, or 90 days).",
+    "SpecialTerms": "May be populated from Quote.Description, custom Quote fields, or QuoteLineItem details."
+  },
+  "line_item_mapping": {
+    "source": "QuoteLineItem",
+    "target": null,
+    "notes": "Contracts do not have standard line items. Quote line item details should be summarized in Contract.Description or Contract.SpecialTerms, or stored in a custom Contract Line Item object if implemented."
+  },
+  "notes": [
+    "Quote should be in Accepted status before creating a Contract",
+    "There is no native Salesforce automation for Quote-to-Contract conversion; this must be implemented via custom code, Flow, or middleware",
+    "The Quote's Account is required and becomes the Contract's Account (immutable after creation)",
+    "ContractTerm (in months) must be calculated or provided; it is not available on the standard Quote object",
+    "Address fields may be inherited from the Account if not explicitly provided during Contract creation",
+    "Consider copying QuoteLineItem details into Contract.SpecialTerms or a custom related object for traceability",
+    "Custom fields on Quote may need corresponding custom fields on Contract for complete data transfer",
+    "Validation rules on Contract may require additional fields beyond what the Quote provides"
+  ]
+}

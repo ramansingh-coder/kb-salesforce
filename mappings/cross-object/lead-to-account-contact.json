@@ -1,0 +1,62 @@
+{
+  "conversion": "Lead to Account + Contact + Opportunity",
+  "description": "Field mapping when converting a Lead to Account, Contact, and optionally Opportunity",
+  "source": "Lead",
+  "targets": ["Account", "Contact", "Opportunity"],
+  "mappings": {
+    "lead_to_account": [
+      { "source_field": "Company", "target_field": "Name", "target_object": "Account", "notes": "Required on Lead, becomes Account Name" },
+      { "source_field": "Street", "target_field": "BillingStreet", "target_object": "Account" },
+      { "source_field": "City", "target_field": "BillingCity", "target_object": "Account" },
+      { "source_field": "State", "target_field": "BillingState", "target_object": "Account" },
+      { "source_field": "PostalCode", "target_field": "BillingPostalCode", "target_object": "Account" },
+      { "source_field": "Country", "target_field": "BillingCountry", "target_object": "Account" },
+      { "source_field": "Phone", "target_field": "Phone", "target_object": "Account" },
+      { "source_field": "Website", "target_field": "Website", "target_object": "Account" },
+      { "source_field": "Industry", "target_field": "Industry", "target_object": "Account" },
+      { "source_field": "AnnualRevenue", "target_field": "AnnualRevenue", "target_object": "Account" },
+      { "source_field": "NumberOfEmployees", "target_field": "NumberOfEmployees", "target_object": "Account" },
+      { "source_field": "Description", "target_field": "Description", "target_object": "Account" }
+    ],
+    "lead_to_contact": [
+      { "source_field": "FirstName", "target_field": "FirstName", "target_object": "Contact" },
+      { "source_field": "LastName", "target_field": "LastName", "target_object": "Contact" },
+      { "source_field": "Salutation", "target_field": "Salutation", "target_object": "Contact" },
+      { "source_field": "Title", "target_field": "Title", "target_object": "Contact" },
+      { "source_field": "Email", "target_field": "Email", "target_object": "Contact" },
+      { "source_field": "Phone", "target_field": "Phone", "target_object": "Contact" },
+      { "source_field": "MobilePhone", "target_field": "MobilePhone", "target_object": "Contact" },
+      { "source_field": "Fax", "target_field": "Fax", "target_object": "Contact" },
+      { "source_field": "Street", "target_field": "MailingStreet", "target_object": "Contact" },
+      { "source_field": "City", "target_field": "MailingCity", "target_object": "Contact" },
+      { "source_field": "State", "target_field": "MailingState", "target_object": "Contact" },
+      { "source_field": "PostalCode", "target_field": "MailingPostalCode", "target_object": "Contact" },
+      { "source_field": "Country", "target_field": "MailingCountry", "target_object": "Contact" },
+      { "source_field": "LeadSource", "target_field": "LeadSource", "target_object": "Contact" },
+      { "source_field": "Description", "target_field": "Description", "target_object": "Contact" },
+      { "source_field": "DoNotCall", "target_field": "DoNotCall", "target_object": "Contact" },
+      { "source_field": "HasOptedOutOfEmail", "target_field": "HasOptedOutOfEmail", "target_object": "Contact" },
+      { "source_field": "HasOptedOutOfFax", "target_field": "HasOptedOutOfFax", "target_object": "Contact" }
+    ],
+    "lead_to_opportunity": [
+      { "source_field": "Name", "target_field": "Name", "target_object": "Opportunity", "notes": "Auto-generated from Lead name or can be specified" },
+      { "source_field": "LeadSource", "target_field": "LeadSource", "target_object": "Opportunity" }
+    ]
+  },
+  "conversion_fields_on_lead": {
+    "IsConverted": "Set to true",
+    "ConvertedDate": "Set to conversion date",
+    "ConvertedAccountId": "Set to new/existing Account Id",
+    "ConvertedContactId": "Set to new Contact Id",
+    "ConvertedOpportunityId": "Set to new Opportunity Id (if created)",
+    "Status": "Set to a converted status (e.g., Closed - Converted)"
+  },
+  "api_endpoint": "/services/data/vXX.0/sobjects/Lead/{id}/convert",
+  "notes": [
+    "Lead conversion can create new Account/Contact or merge into existing",
+    "Opportunity creation is optional",
+    "Custom field mappings can be configured in Setup",
+    "Conversion triggers update Lead, create/update Account, create Contact, optionally create Opportunity",
+    "Validation rules and triggers fire during conversion"
+  ]
+}
