@@ -1,0 +1,369 @@
+{
+  "source": "common-data-model",
+  "target": "salesforce",
+  "object": "Contact",
+  "version": "1.0",
+  "description": "Maps Common Data Model (CDM) Contact fields to Salesforce Contact API fields for create and update operations.",
+  "mappings": [
+    {
+      "source_field": "id",
+      "target_field": "Id",
+      "source_type": "string",
+      "target_type": "id",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Only used for update operations. Do not include for create requests."
+    },
+    {
+      "source_field": "account_id",
+      "target_field": "AccountId",
+      "source_type": "string",
+      "target_type": "reference",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Must be a valid 18-character Salesforce Account ID. Null value creates a private Contact."
+    },
+    {
+      "source_field": "first_name",
+      "target_field": "FirstName",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 40 characters. Truncate if source exceeds limit."
+    },
+    {
+      "source_field": "last_name",
+      "target_field": "LastName",
+      "source_type": "string",
+      "target_type": "string",
+      "required": true,
+      "transformation": "direct",
+      "notes": "Required field. Maximum 80 characters."
+    },
+    {
+      "source_field": "full_name",
+      "target_field": null,
+      "source_type": "string",
+      "target_type": null,
+      "required": false,
+      "transformation": "skip",
+      "notes": "The Name field is read-only in Salesforce and auto-composed from Salutation, FirstName, and LastName. Do not map."
+    },
+    {
+      "source_field": "salutation",
+      "target_field": "Salutation",
+      "source_type": "string",
+      "target_type": "picklist",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Must match an active picklist value: Mr., Ms., Mrs., Dr., Prof."
+    },
+    {
+      "source_field": "title",
+      "target_field": "Title",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 128 characters."
+    },
+    {
+      "source_field": "department",
+      "target_field": "Department",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 80 characters."
+    },
+    {
+      "source_field": "email",
+      "target_field": "Email",
+      "source_type": "string",
+      "target_type": "email",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Must be a valid email format. Maximum 80 characters. Salesforce validates format on save."
+    },
+    {
+      "source_field": "phone",
+      "target_field": "Phone",
+      "source_type": "string",
+      "target_type": "phone",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 40 characters. No format enforcement by Salesforce, but E.164 format recommended."
+    },
+    {
+      "source_field": "mobile_phone",
+      "target_field": "MobilePhone",
+      "source_type": "string",
+      "target_type": "phone",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 40 characters."
+    },
+    {
+      "source_field": "home_phone",
+      "target_field": "HomePhone",
+      "source_type": "string",
+      "target_type": "phone",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 40 characters."
+    },
+    {
+      "source_field": "other_phone",
+      "target_field": "OtherPhone",
+      "source_type": "string",
+      "target_type": "phone",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 40 characters."
+    },
+    {
+      "source_field": "fax",
+      "target_field": "Fax",
+      "source_type": "string",
+      "target_type": "phone",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 40 characters."
+    },
+    {
+      "source_field": "assistant_name",
+      "target_field": "AssistantName",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 40 characters."
+    },
+    {
+      "source_field": "assistant_phone",
+      "target_field": "AssistantPhone",
+      "source_type": "string",
+      "target_type": "phone",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 40 characters."
+    },
+    {
+      "source_field": "reports_to_id",
+      "target_field": "ReportsToId",
+      "source_type": "string",
+      "target_type": "reference",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Must be a valid 18-character Salesforce Contact ID. Cannot be the same as the Contact's own Id (no self-reference)."
+    },
+    {
+      "source_field": "mailing_address.street",
+      "target_field": "MailingStreet",
+      "source_type": "string",
+      "target_type": "textarea",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested mailing_address object. Maximum 255 characters."
+    },
+    {
+      "source_field": "mailing_address.city",
+      "target_field": "MailingCity",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested mailing_address object. Maximum 40 characters."
+    },
+    {
+      "source_field": "mailing_address.state",
+      "target_field": "MailingState",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested mailing_address object. Maximum 80 characters. If State/Country picklists are enabled, must match a valid value."
+    },
+    {
+      "source_field": "mailing_address.postal_code",
+      "target_field": "MailingPostalCode",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested mailing_address object. Maximum 20 characters."
+    },
+    {
+      "source_field": "mailing_address.country",
+      "target_field": "MailingCountry",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested mailing_address object. Maximum 80 characters. If State/Country picklists are enabled, must match a valid value."
+    },
+    {
+      "source_field": "mailing_address.latitude",
+      "target_field": "MailingLatitude",
+      "source_type": "number",
+      "target_type": "double",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested mailing_address object. Valid range: -90.0 to 90.0."
+    },
+    {
+      "source_field": "mailing_address.longitude",
+      "target_field": "MailingLongitude",
+      "source_type": "number",
+      "target_type": "double",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested mailing_address object. Valid range: -180.0 to 180.0."
+    },
+    {
+      "source_field": "other_address.street",
+      "target_field": "OtherStreet",
+      "source_type": "string",
+      "target_type": "textarea",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested other_address object. Maximum 255 characters."
+    },
+    {
+      "source_field": "other_address.city",
+      "target_field": "OtherCity",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested other_address object. Maximum 40 characters."
+    },
+    {
+      "source_field": "other_address.state",
+      "target_field": "OtherState",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested other_address object. Maximum 80 characters."
+    },
+    {
+      "source_field": "other_address.postal_code",
+      "target_field": "OtherPostalCode",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested other_address object. Maximum 20 characters."
+    },
+    {
+      "source_field": "other_address.country",
+      "target_field": "OtherCountry",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested other_address object. Maximum 80 characters."
+    },
+    {
+      "source_field": "other_address.latitude",
+      "target_field": "OtherLatitude",
+      "source_type": "number",
+      "target_type": "double",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested other_address object. Valid range: -90.0 to 90.0."
+    },
+    {
+      "source_field": "other_address.longitude",
+      "target_field": "OtherLongitude",
+      "source_type": "number",
+      "target_type": "double",
+      "required": false,
+      "transformation": "flatten",
+      "notes": "Extract from nested other_address object. Valid range: -180.0 to 180.0."
+    },
+    {
+      "source_field": "lead_source",
+      "target_field": "LeadSource",
+      "source_type": "string",
+      "target_type": "picklist",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Must match an active picklist value."
+    },
+    {
+      "source_field": "birthdate",
+      "target_field": "Birthdate",
+      "source_type": "string",
+      "target_type": "date",
+      "required": false,
+      "transformation": "format_date",
+      "notes": "Input format: YYYY-MM-DD. Output format: YYYY-MM-DD. No conversion needed if already in ISO 8601 date format."
+    },
+    {
+      "source_field": "description",
+      "target_field": "Description",
+      "source_type": "string",
+      "target_type": "textarea",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Maximum 32,000 characters. Truncate if source exceeds limit."
+    },
+    {
+      "source_field": "owner_id",
+      "target_field": "OwnerId",
+      "source_type": "string",
+      "target_type": "reference",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Must be a valid User or Queue ID. If omitted on create, defaults to the API user."
+    },
+    {
+      "source_field": "email_opt_out",
+      "target_field": "HasOptedOutOfEmail",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Direct boolean mapping. Defaults to false."
+    },
+    {
+      "source_field": "fax_opt_out",
+      "target_field": "HasOptedOutOfFax",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Direct boolean mapping. Defaults to false."
+    },
+    {
+      "source_field": "do_not_call",
+      "target_field": "DoNotCall",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Direct boolean mapping. Defaults to false."
+    },
+    {
+      "source_field": "created_at",
+      "target_field": null,
+      "source_type": "string",
+      "target_type": null,
+      "required": false,
+      "transformation": "skip",
+      "notes": "CreatedDate is read-only in Salesforce. Cannot be set via API. Ignored on create/update."
+    },
+    {
+      "source_field": "updated_at",
+      "target_field": null,
+      "source_type": "string",
+      "target_type": null,
+      "required": false,
+      "transformation": "skip",
+      "notes": "LastModifiedDate is read-only in Salesforce. Cannot be set via API. Ignored on create/update."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "_description": "Bulk API 2.0 upsert request for Contact records. Step 1: Create a job. Step 2: Upload CSV data. Step 3: Close the job to begin processing. Uses Email as the external ID field for matching.",
+  "_api_version": "v59.0",
+  "_bulk_api_version": "2.0",
+  "job_creation_request": {
+    "_method": "POST",
+    "_endpoint": "/services/data/v59.0/jobs/ingest",
+    "_content_type": "application/json",
+    "body": {
+      "object": "Contact",
+      "externalIdFieldName": "Email",
+      "contentType": "CSV",
+      "operation": "upsert",
+      "lineEnding": "LF"
+    }
+  },
+  "csv_upload": {
+    "_method": "PUT",
+    "_endpoint": "/services/data/v59.0/jobs/ingest/{jobId}/batches",
+    "_content_type": "text/csv",
+    "_note": "Upload the CSV data to the job. Each row represents one Contact record.",
+    "csv_content": "Email,Salutation,FirstName,LastName,Title,Department,AccountId,Phone,MobilePhone,MailingStreet,MailingCity,MailingState,MailingPostalCode,MailingCountry,LeadSource,HasOptedOutOfEmail,DoNotCall\nemily.johnson@acmecorp.com,Ms.,Emily,Johnson,Vice President of Engineering,Engineering,001Hn00001X9yZaIAJ,(415) 555-0198,(415) 555-0142,\"789 Market Street\nFloor 12\",San Francisco,CA,94103,United States,Partner Referral,false,false\ndavid.chen@globaltechsolutions.com,Mr.,David,Chen,Chief Technology Officer,Technology,001Hn00001Y8xWbJBK,(650) 555-0234,(650) 555-0278,\"2100 Innovation Drive\nBuilding C\",Palo Alto,CA,94304,United States,Web,false,false\npriya.patel@innovatesys.io,Dr.,Priya,Patel,Director of Product,Product Management,001Hn00001Z7wVcKCL,(408) 555-0312,(408) 555-0345,500 Stevens Creek Blvd,San Jose,CA,95128,United States,Phone Inquiry,false,false\njames.wilson@northstarfin.com,Mr.,James,Wilson,CFO,Finance,001Hn00001W6vUdLDM,(212) 555-0456,(917) 555-0789,350 Fifth Avenue,New York,NY,10118,United States,Other,true,true\nsofia.martinez@verde.co,,Sofia,Martinez,Head of Operations,Operations,001Hn00001V5uTeNEN,(305) 555-0567,(786) 555-0890,1200 Brickell Avenue,Miami,FL,33131,United States,Purchased List,false,false"
+  },
+  "close_job_request": {
+    "_method": "PATCH",
+    "_endpoint": "/services/data/v59.0/jobs/ingest/{jobId}",
+    "_content_type": "application/json",
+    "body": {
+      "state": "UploadComplete"
+    }
+  },
+  "check_job_status": {
+    "_method": "GET",
+    "_endpoint": "/services/data/v59.0/jobs/ingest/{jobId}",
+    "_note": "Poll this endpoint to check job status. Status transitions: Open -> UploadComplete -> InProgress -> JobComplete/Failed."
+  },
+  "get_successful_results": {
+    "_method": "GET",
+    "_endpoint": "/services/data/v59.0/jobs/ingest/{jobId}/successfulResults",
+    "_note": "Returns CSV of successfully processed records with sf__Id and sf__Created columns."
+  },
+  "get_failed_results": {
+    "_method": "GET",
+    "_endpoint": "/services/data/v59.0/jobs/ingest/{jobId}/failedResults",
+    "_note": "Returns CSV of failed records with sf__Error column describing the failure reason."
+  }
+}

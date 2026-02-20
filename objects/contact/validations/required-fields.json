@@ -1,0 +1,159 @@
+{
+  "object": "Contact",
+  "api_name": "Contact",
+  "key_prefix": "003",
+  "description": "Validation rules and field requirements for the Salesforce Contact object. Includes required fields, conditionally required fields, unique constraints, and common validation rules.",
+  "required_fields": [
+    {
+      "field": "LastName",
+      "label": "Last Name",
+      "type": "string",
+      "max_length": 80,
+      "description": "The Contact's last name. This is the only universally required field on the Contact object.",
+      "error_code": "REQUIRED_FIELD_MISSING",
+      "error_message": "Required fields are missing: [LastName]"
+    }
+  ],
+  "system_required_fields": [
+    {
+      "field": "OwnerId",
+      "label": "Owner ID",
+      "type": "reference",
+      "description": "The record owner. Required but auto-populated with the creating user's ID if not explicitly specified.",
+      "auto_populated": true,
+      "default_behavior": "Set to the API user or running user if not provided."
+    }
+  ],
+  "conditionally_required_fields": [
+    {
+      "field": "AccountId",
+      "label": "Account ID",
+      "type": "reference",
+      "condition": "Organization has 'Require Account for Contact' setting enabled or custom validation rule enforces it.",
+      "description": "Not required by default, but many organizations enforce this via validation rules or org settings to prevent orphaned Contacts.",
+      "recommendation": "Strongly recommended. Contacts without an Account are 'private' and have limited visibility."
+    },
+    {
+      "field": "Email",
+      "label": "Email",
+      "type": "email",
+      "condition": "Required when using Email as an external ID for upsert operations, or when custom validation rules enforce it.",
+      "description": "Not required by default, but critical for email communications, duplicate matching, and many integration scenarios."
+    },
+    {
+      "field": "RecordTypeId",
+      "label": "Record Type ID",
+      "type": "reference",
+      "condition": "Required when the org has multiple active Record Types on the Contact object and no default is set for the user's profile.",
+      "description": "If Record Types are configured, specifying the correct RecordTypeId ensures proper picklist values and page layout assignment."
+    }
+  ],
+  "unique_fields": [
+    {
+      "field": "Id",
+      "label": "Contact ID",
+      "type": "id",
+      "scope": "global",
+      "description": "System-generated unique identifier. Globally unique across all Salesforce orgs."
+    },
+    {
+      "field": "Email",
+      "label": "Email",
+      "type": "email",
+      "scope": "not_unique_by_default",
+      "description": "Email is NOT unique by default in Salesforce. Multiple Contacts can share the same email address. Uniqueness can be enforced via custom validation rules or duplicate rules. If used as an external ID for upsert, ensure uniqueness in your data."
+    }
+  ],
+  "validation_rules": [
+    {
+      "name": "LastName_Not_Empty",
+      "type": "system",
+      "field": "LastName",
+      "rule": "NOT(ISBLANK(LastName))",
+      "error_message": "Last Name cannot be blank.",
+      "description": "System-enforced. LastName is a non-nillable required field."
+    },
+    {
+      "name": "Email_Format",
+      "type": "system",
+      "field": "Email",
+      "rule": "Valid email format (contains @ and domain with dot)",
+      "error_message": "Invalid email address format.",
+      "description": "Salesforce validates email format on save. Rejects addresses without @ or without a valid domain."
+    },
+    {
+      "name": "ReportsToId_No_Self_Reference",
+      "type": "system",
+      "field": "ReportsToId",
+      "rule": "ReportsToId != Id",
+      "error_message": "A Contact cannot report to itself.",
+      "description": "Salesforce prevents direct self-referencing. Note: indirect circular references (A->B->C->A) are NOT prevented by the system."
+    },
+    {
+      "name": "Latitude_Range",
+      "type": "system",
+      "field": "MailingLatitude, OtherLatitude",
+      "rule": "Value >= -90.0 AND Value <= 90.0",
+      "error_message": "Latitude must be between -90 and 90.",
+      "description": "System-enforced range validation on latitude fields."
+    },
+    {
+      "name": "Longitude_Range",
+      "type": "system",
+      "field": "MailingLongitude, OtherLongitude",
+      "rule": "Value >= -180.0 AND Value <= 180.0",
+      "error_message": "Longitude must be between -180 and 180.",
+      "description": "System-enforced range validation on longitude fields."
+    },
+    {
+      "name": "AccountId_Valid_Reference",
+      "type": "system",
+      "field": "AccountId",
+      "rule": "If provided, must reference an existing Account record",
+      "error_message": "INVALID_CROSS_REFERENCE_KEY: Account ID does not reference a valid Account.",
+      "description": "Salesforce validates that the AccountId references an accessible Account record."
+    },
+    {
+      "name": "ReportsToId_Valid_Reference",
+      "type": "system",
+      "field": "ReportsToId",
+      "rule": "If provided, must reference an existing Contact record",
+      "error_message": "INVALID_CROSS_REFERENCE_KEY: Reports To ID does not reference a valid Contact.",
+      "description": "Salesforce validates that the ReportsToId references an accessible Contact record."
+    },
+    {
+      "name": "OwnerId_Valid_Reference",
+      "type": "system",
+      "field": "OwnerId",
+      "rule": "Must reference an active User or Queue",
+      "error_message": "INVALID_CROSS_REFERENCE_KEY: Owner ID does not reference a valid User or Queue.",
+      "description": "Salesforce validates that the OwnerId references an active User or Queue with appropriate access."
+    }
+  ],
+  "common_custom_validation_rules": [
+    {
+      "name": "Require_Email_Or_Phone",
+      "description": "Many organizations add a custom validation rule requiring at least one contact method (email or phone).",
+      "example_formula": "AND(ISBLANK(Email), ISBLANK(Phone), ISBLANK(MobilePhone))",
+      "error_message": "At least one contact method (Email, Phone, or Mobile Phone) is required."
+    },
+    {
+      "name": "Require_Account",
+      "description": "Prevents creation of private (unassociated) Contacts.",
+      "example_formula": "ISBLANK(AccountId)",
+      "error_message": "A Contact must be associated with an Account."
+    },
+    {
+      "name": "Birthdate_Reasonable_Range",
+      "description": "Ensures Birthdate is within a reasonable range (not in the future, not more than 150 years ago).",
+      "example_formula": "OR(Birthdate > TODAY(), Birthdate < DATE(YEAR(TODAY()) - 150, 1, 1))",
+      "error_message": "Birthdate must be a valid past date within a reasonable range."
+    },
+    {
+      "name": "Email_Domain_Restriction",
+      "description": "Some organizations restrict Contact email addresses to non-personal domains.",
+      "example_formula": "OR(CONTAINS(Email, '@gmail.com'), CONTAINS(Email, '@yahoo.com'), CONTAINS(Email, '@hotmail.com'))",
+      "error_message": "Please use a business email address, not a personal email."
+    }
+  ]
+}

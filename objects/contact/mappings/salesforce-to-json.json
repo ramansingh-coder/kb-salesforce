@@ -1,0 +1,369 @@
+{
+  "source": "salesforce",
+  "target": "common-data-model",
+  "object": "Contact",
+  "version": "1.0",
+  "description": "Maps Salesforce Contact API fields to Common Data Model (CDM) Contact fields for read/query operations.",
+  "mappings": [
+    {
+      "source_field": "Id",
+      "target_field": "id",
+      "source_type": "id",
+      "target_type": "string",
+      "required": true,
+      "transformation": "direct",
+      "notes": "18-character Salesforce ID mapped directly to string."
+    },
+    {
+      "source_field": "AccountId",
+      "target_field": "account_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Null if the Contact is not associated with an Account (private Contact)."
+    },
+    {
+      "source_field": "FirstName",
+      "target_field": "first_name",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "May be null."
+    },
+    {
+      "source_field": "LastName",
+      "target_field": "last_name",
+      "source_type": "string",
+      "target_type": "string",
+      "required": true,
+      "transformation": "direct",
+      "notes": "Always present. Required field in Salesforce."
+    },
+    {
+      "source_field": "Name",
+      "target_field": "full_name",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Compound read-only field composed from Salutation, FirstName, and LastName."
+    },
+    {
+      "source_field": "Salutation",
+      "target_field": "salutation",
+      "source_type": "picklist",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Picklist value mapped as plain string."
+    },
+    {
+      "source_field": "Title",
+      "target_field": "title",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Job title."
+    },
+    {
+      "source_field": "Department",
+      "target_field": "department",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Department within the organization."
+    },
+    {
+      "source_field": "Email",
+      "target_field": "email",
+      "source_type": "email",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Email field mapped to string."
+    },
+    {
+      "source_field": "Phone",
+      "target_field": "phone",
+      "source_type": "phone",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Business phone number."
+    },
+    {
+      "source_field": "MobilePhone",
+      "target_field": "mobile_phone",
+      "source_type": "phone",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Mobile phone number."
+    },
+    {
+      "source_field": "HomePhone",
+      "target_field": "home_phone",
+      "source_type": "phone",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Home phone number."
+    },
+    {
+      "source_field": "OtherPhone",
+      "target_field": "other_phone",
+      "source_type": "phone",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Other phone number."
+    },
+    {
+      "source_field": "Fax",
+      "target_field": "fax",
+      "source_type": "phone",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Business fax number."
+    },
+    {
+      "source_field": "AssistantName",
+      "target_field": "assistant_name",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Name of the Contact's assistant."
+    },
+    {
+      "source_field": "AssistantPhone",
+      "target_field": "assistant_phone",
+      "source_type": "phone",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Phone number of the Contact's assistant."
+    },
+    {
+      "source_field": "ReportsToId",
+      "target_field": "reports_to_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Self-referencing Contact ID."
+    },
+    {
+      "source_field": "MailingStreet",
+      "target_field": "mailing_address.street",
+      "source_type": "textarea",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested mailing_address object."
+    },
+    {
+      "source_field": "MailingCity",
+      "target_field": "mailing_address.city",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested mailing_address object."
+    },
+    {
+      "source_field": "MailingState",
+      "target_field": "mailing_address.state",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested mailing_address object."
+    },
+    {
+      "source_field": "MailingPostalCode",
+      "target_field": "mailing_address.postal_code",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested mailing_address object."
+    },
+    {
+      "source_field": "MailingCountry",
+      "target_field": "mailing_address.country",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested mailing_address object."
+    },
+    {
+      "source_field": "MailingLatitude",
+      "target_field": "mailing_address.latitude",
+      "source_type": "double",
+      "target_type": "number",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested mailing_address object."
+    },
+    {
+      "source_field": "MailingLongitude",
+      "target_field": "mailing_address.longitude",
+      "source_type": "double",
+      "target_type": "number",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested mailing_address object."
+    },
+    {
+      "source_field": "OtherStreet",
+      "target_field": "other_address.street",
+      "source_type": "textarea",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested other_address object."
+    },
+    {
+      "source_field": "OtherCity",
+      "target_field": "other_address.city",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested other_address object."
+    },
+    {
+      "source_field": "OtherState",
+      "target_field": "other_address.state",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested other_address object."
+    },
+    {
+      "source_field": "OtherPostalCode",
+      "target_field": "other_address.postal_code",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested other_address object."
+    },
+    {
+      "source_field": "OtherCountry",
+      "target_field": "other_address.country",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested other_address object."
+    },
+    {
+      "source_field": "OtherLatitude",
+      "target_field": "other_address.latitude",
+      "source_type": "double",
+      "target_type": "number",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested other_address object."
+    },
+    {
+      "source_field": "OtherLongitude",
+      "target_field": "other_address.longitude",
+      "source_type": "double",
+      "target_type": "number",
+      "required": false,
+      "transformation": "nest",
+      "notes": "Compose into nested other_address object."
+    },
+    {
+      "source_field": "LeadSource",
+      "target_field": "lead_source",
+      "source_type": "picklist",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Picklist value mapped as plain string."
+    },
+    {
+      "source_field": "Birthdate",
+      "target_field": "birthdate",
+      "source_type": "date",
+      "target_type": "string",
+      "required": false,
+      "transformation": "format_date",
+      "notes": "Salesforce date (YYYY-MM-DD) mapped to ISO 8601 date string."
+    },
+    {
+      "source_field": "Description",
+      "target_field": "description",
+      "source_type": "textarea",
+      "target_type": "string",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Long text area mapped directly."
+    },
+    {
+      "source_field": "OwnerId",
+      "target_field": "owner_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": true,
+      "transformation": "direct",
+      "notes": "User or Queue ID that owns the record."
+    },
+    {
+      "source_field": "HasOptedOutOfEmail",
+      "target_field": "email_opt_out",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Direct boolean mapping."
+    },
+    {
+      "source_field": "HasOptedOutOfFax",
+      "target_field": "fax_opt_out",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Direct boolean mapping."
+    },
+    {
+      "source_field": "DoNotCall",
+      "target_field": "do_not_call",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "required": false,
+      "transformation": "direct",
+      "notes": "Direct boolean mapping."
+    },
+    {
+      "source_field": "CreatedDate",
+      "target_field": "created_at",
+      "source_type": "datetime",
+      "target_type": "string",
+      "required": false,
+      "transformation": "format_datetime",
+      "notes": "Salesforce datetime (YYYY-MM-DDTHH:mm:ss.000+0000) converted to ISO 8601 (YYYY-MM-DDTHH:mm:ssZ)."
+    },
+    {
+      "source_field": "LastModifiedDate",
+      "target_field": "updated_at",
+      "source_type": "datetime",
+      "target_type": "string",
+      "required": false,
+      "transformation": "format_datetime",
+      "notes": "Salesforce datetime converted to ISO 8601."
+    }
+  ]
+}

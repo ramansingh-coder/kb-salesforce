@@ -1,0 +1,15 @@
+{
+  "_description": "PATCH /services/data/v59.0/sobjects/Contact/003Hn00001a2bCdEFG - Partial update of an existing Contact record. Only include fields that need to change. The record ID is specified in the URL, not the body.",
+  "_method": "PATCH",
+  "_endpoint": "/services/data/v59.0/sobjects/Contact/003Hn00001a2bCdEFG",
+  "_content_type": "application/json",
+  "Title": "Senior Vice President of Engineering",
+  "Department": "Engineering & Platform",
+  "Phone": "(415) 555-0200",
+  "MobilePhone": "(415) 555-0143",
+  "MailingStreet": "100 Salesforce Tower\nFloor 35",
+  "MailingCity": "San Francisco",
+  "MailingState": "CA",
+  "MailingPostalCode": "94105",
+  "Description": "Promoted to SVP in Q4 2025. Now overseeing both Engineering and Platform teams (85 engineers total). Budget authority increased to $12M annually. Key executive sponsor for our enterprise deal."
+}

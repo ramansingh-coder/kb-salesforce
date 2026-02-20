@@ -1,0 +1,229 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Contact",
+  "description": "Common Data Model (CDM) schema for Contact records. Provides a platform-agnostic, snake_case representation of contact data that can be mapped to and from Salesforce Contact objects.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the Contact record. When sourced from Salesforce, this is the 18-character Salesforce ID.",
+      "maxLength": 18
+    },
+    "account_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the associated Account. When sourced from Salesforce, this is the 18-character Account ID.",
+      "maxLength": 18
+    },
+    "first_name": {
+      "type": ["string", "null"],
+      "description": "The Contact's first (given) name.",
+      "maxLength": 40
+    },
+    "last_name": {
+      "type": "string",
+      "description": "The Contact's last (family) name. This is the only required name field.",
+      "maxLength": 80
+    },
+    "full_name": {
+      "type": ["string", "null"],
+      "description": "The Contact's computed full name. Typically a concatenation of salutation, first_name, and last_name. Read-only when sourced from Salesforce.",
+      "maxLength": 121
+    },
+    "salutation": {
+      "type": ["string", "null"],
+      "description": "Honorific or title prefix for the Contact (e.g., Mr., Ms., Mrs., Dr., Prof.).",
+      "enum": [null, "Mr.", "Ms.", "Mrs.", "Dr.", "Prof."]
+    },
+    "title": {
+      "type": ["string", "null"],
+      "description": "The Contact's job title or professional designation.",
+      "maxLength": 128
+    },
+    "department": {
+      "type": ["string", "null"],
+      "description": "The Contact's department within their organization.",
+      "maxLength": 80
+    },
+    "email": {
+      "type": ["string", "null"],
+      "description": "Primary email address for the Contact.",
+      "format": "email",
+      "maxLength": 80
+    },
+    "phone": {
+      "type": ["string", "null"],
+      "description": "Primary business phone number.",
+      "maxLength": 40
+    },
+    "mobile_phone": {
+      "type": ["string", "null"],
+      "description": "Mobile or cellular phone number.",
+      "maxLength": 40
+    },
+    "home_phone": {
+      "type": ["string", "null"],
+      "description": "Home phone number.",
+      "maxLength": 40
+    },
+    "other_phone": {
+      "type": ["string", "null"],
+      "description": "Other or alternate phone number.",
+      "maxLength": 40
+    },
+    "fax": {
+      "type": ["string", "null"],
+      "description": "Business fax number.",
+      "maxLength": 40
+    },
+    "assistant_name": {
+      "type": ["string", "null"],
+      "description": "Name of the Contact's assistant.",
+      "maxLength": 40
+    },
+    "assistant_phone": {
+      "type": ["string", "null"],
+      "description": "Phone number of the Contact's assistant.",
+      "maxLength": 40
+    },
+    "reports_to_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the Contact this person reports to. Self-referencing relationship.",
+      "maxLength": 18
+    },
+    "mailing_address": {
+      "type": ["object", "null"],
+      "description": "The Contact's primary mailing address.",
+      "properties": {
+        "street": {
+          "type": ["string", "null"],
+          "description": "Street address line(s). May contain multiple lines.",
+          "maxLength": 255
+        },
+        "city": {
+          "type": ["string", "null"],
+          "description": "City name.",
+          "maxLength": 40
+        },
+        "state": {
+          "type": ["string", "null"],
+          "description": "State or province name or code.",
+          "maxLength": 80
+        },
+        "postal_code": {
+          "type": ["string", "null"],
+          "description": "Postal or ZIP code.",
+          "maxLength": 20
+        },
+        "country": {
+          "type": ["string", "null"],
+          "description": "Country name or code.",
+          "maxLength": 80
+        },
+        "latitude": {
+          "type": ["number", "null"],
+          "description": "Geographic latitude coordinate.",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": ["number", "null"],
+          "description": "Geographic longitude coordinate.",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "additionalProperties": false
+    },
+    "other_address": {
+      "type": ["object", "null"],
+      "description": "The Contact's alternate or secondary address.",
+      "properties": {
+        "street": {
+          "type": ["string", "null"],
+          "description": "Street address line(s). May contain multiple lines.",
+          "maxLength": 255
+        },
+        "city": {
+          "type": ["string", "null"],
+          "description": "City name.",
+          "maxLength": 40
+        },
+        "state": {
+          "type": ["string", "null"],
+          "description": "State or province name or code.",
+          "maxLength": 80
+        },
+        "postal_code": {
+          "type": ["string", "null"],
+          "description": "Postal or ZIP code.",
+          "maxLength": 20
+        },
+        "country": {
+          "type": ["string", "null"],
+          "description": "Country name or code.",
+          "maxLength": 80
+        },
+        "latitude": {
+          "type": ["number", "null"],
+          "description": "Geographic latitude coordinate.",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": ["number", "null"],
+          "description": "Geographic longitude coordinate.",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "additionalProperties": false
+    },
+    "lead_source": {
+      "type": ["string", "null"],
+      "description": "The source from which the Contact originated.",
+      "enum": [null, "Web", "Phone Inquiry", "Partner Referral", "Purchased List", "Other"]
+    },
+    "birthdate": {
+      "type": ["string", "null"],
+      "description": "The Contact's date of birth in ISO 8601 format (YYYY-MM-DD).",
+      "format": "date"
+    },
+    "description": {
+      "type": ["string", "null"],
+      "description": "Free-text description or notes about the Contact.",
+      "maxLength": 32000
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "Identifier of the User or Group that owns this Contact record.",
+      "maxLength": 18
+    },
+    "email_opt_out": {
+      "type": "boolean",
+      "description": "Whether the Contact has opted out of receiving email communications.",
+      "default": false
+    },
+    "fax_opt_out": {
+      "type": "boolean",
+      "description": "Whether the Contact has opted out of receiving fax communications.",
+      "default": false
+    },
+    "do_not_call": {
+      "type": "boolean",
+      "description": "Whether the Contact has requested not to be contacted by phone.",
+      "default": false
+    },
+    "created_at": {
+      "type": ["string", "null"],
+      "description": "Timestamp when the Contact record was created. ISO 8601 format.",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": ["string", "null"],
+      "description": "Timestamp when the Contact record was last modified. ISO 8601 format.",
+      "format": "date-time"
+    }
+  },
+  "required": ["last_name"],
+  "additionalProperties": false
+}

@@ -1,0 +1,199 @@
+{
+  "object": "Contact",
+  "api_name": "Contact",
+  "description": "Standard picklist field values for the Salesforce Contact object. These represent the default values in a standard Salesforce org. Actual values may vary based on organization customization and Record Type assignments.",
+  "picklists": {
+    "Salutation": {
+      "field_api_name": "Salutation",
+      "label": "Salutation",
+      "type": "picklist",
+      "restricted": false,
+      "dependent_on": null,
+      "description": "Honorific prefix for the Contact. Used in the auto-composed Name field. Non-restricted picklist allows custom values via API unless restricted by org settings.",
+      "default_value": null,
+      "values": [
+        {
+          "value": "Mr.",
+          "label": "Mr.",
+          "active": true,
+          "default_value": false,
+          "description": "Standard male honorific."
+        },
+        {
+          "value": "Ms.",
+          "label": "Ms.",
+          "active": true,
+          "default_value": false,
+          "description": "Standard female honorific (marital status neutral)."
+        },
+        {
+          "value": "Mrs.",
+          "label": "Mrs.",
+          "active": true,
+          "default_value": false,
+          "description": "Female honorific indicating married status."
+        },
+        {
+          "value": "Dr.",
+          "label": "Dr.",
+          "active": true,
+          "default_value": false,
+          "description": "Honorific for individuals with a doctoral degree or medical practitioners."
+        },
+        {
+          "value": "Prof.",
+          "label": "Prof.",
+          "active": true,
+          "default_value": false,
+          "description": "Honorific for professors and academic professionals."
+        }
+      ]
+    },
+    "LeadSource": {
+      "field_api_name": "LeadSource",
+      "label": "Lead Source",
+      "type": "picklist",
+      "restricted": false,
+      "dependent_on": null,
+      "description": "Indicates how the Contact (or the original Lead) was sourced. This picklist is shared between the Lead and Contact objects. Values carry over during Lead conversion.",
+      "default_value": null,
+      "values": [
+        {
+          "value": "Web",
+          "label": "Web",
+          "active": true,
+          "default_value": false,
+          "description": "Contact originated from a web form, website inquiry, or online registration."
+        },
+        {
+          "value": "Phone Inquiry",
+          "label": "Phone Inquiry",
+          "active": true,
+          "default_value": false,
+          "description": "Contact originated from an inbound phone call or telephone inquiry."
+        },
+        {
+          "value": "Partner Referral",
+          "label": "Partner Referral",
+          "active": true,
+          "default_value": false,
+          "description": "Contact was referred by a business partner, channel partner, or alliance partner."
+        },
+        {
+          "value": "Purchased List",
+          "label": "Purchased List",
+          "active": true,
+          "default_value": false,
+          "description": "Contact was obtained from a purchased or rented contact/mailing list."
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "active": true,
+          "default_value": false,
+          "description": "Contact originated from a source not covered by other picklist values."
+        }
+      ]
+    },
+    "CleanStatus": {
+      "field_api_name": "CleanStatus",
+      "label": "Clean Status",
+      "type": "picklist",
+      "restricted": true,
+      "dependent_on": null,
+      "description": "Indicates the Data.com Clean status of the Contact record. This is a restricted (system-managed) picklist. Values are set by the Data.com Clean feature and should generally not be overridden manually.",
+      "default_value": null,
+      "values": [
+        {
+          "value": "Matched",
+          "label": "Matched",
+          "active": true,
+          "default_value": false,
+          "description": "The record was matched to a Data.com record and all field values agree."
+        },
+        {
+          "value": "Different",
+          "label": "Different",
+          "active": true,
+          "default_value": false,
+          "description": "The record was matched to a Data.com record but one or more field values differ."
+        },
+        {
+          "value": "Acknowledged",
+          "label": "Acknowledged",
+          "active": true,
+          "default_value": false,
+          "description": "A user has reviewed and acknowledged the differences between the record and the Data.com match."
+        },
+        {
+          "value": "NotFound",
+          "label": "Not Found",
+          "active": true,
+          "default_value": false,
+          "description": "No matching record was found in Data.com."
+        },
+        {
+          "value": "Inactive",
+          "label": "Inactive",
+          "active": true,
+          "default_value": false,
+          "description": "The matched Data.com record has been marked as inactive (e.g., the person left the company)."
+        },
+        {
+          "value": "Pending",
+          "label": "Pending",
+          "active": true,
+          "default_value": false,
+          "description": "The record is queued for Data.com Clean processing but has not yet been compared."
+        },
+        {
+          "value": "SelectMatch",
+          "label": "Select Match",
+          "active": true,
+          "default_value": false,
+          "description": "Multiple potential matches were found in Data.com. A user must manually select the correct match."
+        },
+        {
+          "value": "Skipped",
+          "label": "Skipped",
+          "active": true,
+          "default_value": false,
+          "description": "The record was excluded from the Data.com Clean process, either by user action or by clean rule configuration."
+        }
+      ]
+    },
+    "Level__c": {
+      "field_api_name": "Level__c",
+      "label": "Level",
+      "type": "picklist",
+      "restricted": false,
+      "dependent_on": null,
+      "is_custom": true,
+      "description": "Custom picklist indicating the Contact's engagement or priority level. This field is commonly found in default Salesforce Developer Edition orgs and Trailhead Playgrounds. Values may vary by organization.",
+      "default_value": null,
+      "values": [
+        {
+          "value": "Primary",
+          "label": "Primary",
+          "active": true,
+          "default_value": false,
+          "description": "Primary or highest-priority Contact for the Account."
+        },
+        {
+          "value": "Secondary",
+          "label": "Secondary",
+          "active": true,
+          "default_value": false,
+          "description": "Secondary Contact. Important but not the primary point of contact."
+        },
+        {
+          "value": "Tertiary",
+          "label": "Tertiary",
+          "active": true,
+          "default_value": false,
+          "description": "Tertiary or lower-priority Contact."
+        }
+      ]
+    }
+  }
+}
