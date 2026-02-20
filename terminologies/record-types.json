@@ -1,0 +1,131 @@
+{
+  "description": "Standard record type definitions per Salesforce object",
+  "objects": {
+    "Account": {
+      "default_record_type": "Standard",
+      "record_types": [
+        {
+          "name": "Standard",
+          "api_name": "Standard",
+          "description": "Default Account record type",
+          "active": true
+        },
+        {
+          "name": "Person Account",
+          "api_name": "PersonAccount",
+          "description": "Individual person as Account (requires PersonAccount enabled)",
+          "active": true,
+          "notes": "Merges Account and Contact fields into a single record. When enabled, a corresponding Contact record is automatically created and linked."
+        }
+      ]
+    },
+    "Contact": {
+      "default_record_type": "Standard",
+      "record_types": [
+        {
+          "name": "Standard",
+          "api_name": "Standard",
+          "description": "Default Contact record type",
+          "active": true
+        }
+      ]
+    },
+    "Opportunity": {
+      "default_record_type": "Standard",
+      "record_types": [
+        {
+          "name": "Standard",
+          "api_name": "Standard",
+          "description": "Default Opportunity record type",
+          "active": true
+        },
+        {
+          "name": "New Business",
+          "api_name": "NewBusiness",
+          "description": "Opportunity for acquiring new customers or net-new deals",
+          "active": true,
+          "notes": "Commonly added custom record type for tracking new logo acquisition"
+        },
+        {
+          "name": "Renewal",
+          "api_name": "Renewal",
+          "description": "Opportunity for renewing existing contracts or subscriptions",
+          "active": true,
+          "notes": "Commonly added custom record type for subscription or contract renewals"
+        }
+      ]
+    },
+    "Contract": {
+      "default_record_type": "Standard",
+      "record_types": [
+        {
+          "name": "Standard",
+          "api_name": "Standard",
+          "description": "Default Contract record type",
+          "active": true
+        }
+      ]
+    },
+    "Lead": {
+      "default_record_type": "Standard",
+      "record_types": [
+        {
+          "name": "Standard",
+          "api_name": "Standard",
+          "description": "Default Lead record type",
+          "active": true
+        }
+      ]
+    },
+    "Case": {
+      "default_record_type": "Standard",
+      "record_types": [
+        {
+          "name": "Standard",
+          "api_name": "Standard",
+          "description": "Default Case record type",
+          "active": true
+        }
+      ]
+    },
+    "Product2": {
+      "default_record_type": "Standard",
+      "record_types": [
+        {
+          "name": "Standard",
+          "api_name": "Standard",
+          "description": "Default Product record type",
+          "active": true
+        }
+      ]
+    },
+    "PricebookEntry": {
+      "default_record_type": null,
+      "record_types": [],
+      "note": "PricebookEntry does not support record types. Entries are distinguished by their parent Pricebook2 and Product2 references."
+    },
+    "Order": {
+      "default_record_type": "Standard",
+      "record_types": [
+        {
+          "name": "Standard",
+          "api_name": "Standard",
+          "description": "Default Order record type",
+          "active": true
+        }
+      ]
+    },
+    "Campaign": {
+      "default_record_type": "Standard",
+      "record_types": [
+        {
+          "name": "Standard",
+          "api_name": "Standard",
+          "description": "Default Campaign record type",
+          "active": true
+        }
+      ]
+    }
+  },
+  "notes": "Record types are highly customizable. These represent standard/default configurations. Most orgs will have additional custom record types. Record types control picklist value availability, page layout assignments, and business process assignments per profile."
+}

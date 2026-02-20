@@ -1,0 +1,17 @@
+{
+  "object": "Account",
+  "field": "Type",
+  "api_name": "Type",
+  "label": "Account Type",
+  "values": [
+    { "value": "Prospect", "label": "Prospect", "default": false, "active": true },
+    { "value": "Customer - Direct", "label": "Customer - Direct", "default": false, "active": true },
+    { "value": "Customer - Channel", "label": "Customer - Channel", "default": false, "active": true },
+    { "value": "Channel Partner / Reseller", "label": "Channel Partner / Reseller", "default": false, "active": true },
+    { "value": "Installation Partner", "label": "Installation Partner", "default": false, "active": true },
+    { "value": "Technology Partner", "label": "Technology Partner", "default": false, "active": true },
+    { "value": "Other", "label": "Other", "default": false, "active": true }
+  ],
+  "restricted": false,
+  "dependent_on": null
+}

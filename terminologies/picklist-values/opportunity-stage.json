@@ -1,0 +1,105 @@
+{
+  "object": "Opportunity",
+  "field": "StageName",
+  "api_name": "StageName",
+  "label": "Stage",
+  "values": [
+    {
+      "value": "Prospecting",
+      "label": "Prospecting",
+      "default": false,
+      "active": true,
+      "probability": 10,
+      "forecast_category": "Pipeline",
+      "forecast_category_name": "Pipeline"
+    },
+    {
+      "value": "Qualification",
+      "label": "Qualification",
+      "default": false,
+      "active": true,
+      "probability": 10,
+      "forecast_category": "Pipeline",
+      "forecast_category_name": "Pipeline"
+    },
+    {
+      "value": "Needs Analysis",
+      "label": "Needs Analysis",
+      "default": false,
+      "active": true,
+      "probability": 20,
+      "forecast_category": "Pipeline",
+      "forecast_category_name": "Pipeline"
+    },
+    {
+      "value": "Value Proposition",
+      "label": "Value Proposition",
+      "default": false,
+      "active": true,
+      "probability": 50,
+      "forecast_category": "Pipeline",
+      "forecast_category_name": "Pipeline"
+    },
+    {
+      "value": "Id. Decision Makers",
+      "label": "Id. Decision Makers",
+      "default": false,
+      "active": true,
+      "probability": 60,
+      "forecast_category": "Pipeline",
+      "forecast_category_name": "Pipeline"
+    },
+    {
+      "value": "Perception Analysis",
+      "label": "Perception Analysis",
+      "default": false,
+      "active": true,
+      "probability": 70,
+      "forecast_category": "BestCase",
+      "forecast_category_name": "Best Case"
+    },
+    {
+      "value": "Proposal/Price Quote",
+      "label": "Proposal/Price Quote",
+      "default": false,
+      "active": true,
+      "probability": 75,
+      "forecast_category": "BestCase",
+      "forecast_category_name": "Best Case"
+    },
+    {
+      "value": "Negotiation/Review",
+      "label": "Negotiation/Review",
+      "default": false,
+      "active": true,
+      "probability": 90,
+      "forecast_category": "Commit",
+      "forecast_category_name": "Commit"
+    },
+    {
+      "value": "Closed Won",
+      "label": "Closed Won",
+      "default": false,
+      "active": true,
+      "probability": 100,
+      "forecast_category": "Closed",
+      "forecast_category_name": "Closed",
+      "is_won": true,
+      "is_closed": true
+    },
+    {
+      "value": "Closed Lost",
+      "label": "Closed Lost",
+      "default": false,
+      "active": true,
+      "probability": 0,
+      "forecast_category": "Omitted",
+      "forecast_category_name": "Omitted",
+      "is_won": false,
+      "is_closed": true
+    }
+  ],
+  "restricted": false,
+  "dependent_on": null,
+  "notes": "Stage values drive the Probability, ForecastCategory, and ForecastCategoryName fields. Closed Won and Closed Lost are standard closed stages; IsClosed and IsWon are derived from these. Custom stages can be added and mapped to forecast categories."
+}

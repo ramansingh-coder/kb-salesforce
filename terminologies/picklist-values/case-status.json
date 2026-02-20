@@ -1,0 +1,39 @@
+{
+  "object": "Case",
+  "field": "Status",
+  "api_name": "Status",
+  "label": "Case Status",
+  "values": [
+    {
+      "value": "New",
+      "label": "New",
+      "default": true,
+      "active": true,
+      "is_closed": false
+    },
+    {
+      "value": "Working",
+      "label": "Working",
+      "default": false,
+      "active": true,
+      "is_closed": false
+    },
+    {
+      "value": "Escalated",
+      "label": "Escalated",
+      "default": false,
+      "active": true,
+      "is_closed": false
+    },
+    {
+      "value": "Closed",
+      "label": "Closed",
+      "default": false,
+      "active": true,
+      "is_closed": true
+    }
+  ],
+  "restricted": false,
+  "dependent_on": null,
+  "notes": "The is_closed mapping controls the IsClosed system field on Case. When Status is set to a value where is_closed is true, the IsClosed field becomes true and the ClosedDate is automatically populated. Custom statuses can be added and mapped as open or closed."
+}

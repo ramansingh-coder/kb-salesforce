@@ -1,0 +1,35 @@
+{
+  "object": "Contract",
+  "field": "Status",
+  "api_name": "Status",
+  "label": "Contract Status",
+  "values": [
+    {
+      "value": "Draft",
+      "label": "Draft",
+      "default": true,
+      "active": true,
+      "status_code": "Draft",
+      "description": "Contract is being drafted and can be edited freely"
+    },
+    {
+      "value": "InApproval",
+      "label": "In Approval Process",
+      "default": false,
+      "active": true,
+      "status_code": "InApproval",
+      "description": "Contract is currently in an approval process"
+    },
+    {
+      "value": "Activated",
+      "label": "Activated",
+      "default": false,
+      "active": true,
+      "status_code": "Activated",
+      "description": "Contract has been activated and most fields become read-only"
+    }
+  ],
+  "restricted": false,
+  "dependent_on": null,
+  "notes": "The status_code maps to the StatusCode system field. Once a Contract is Activated, most fields become read-only and cannot be reverted to Draft. The ActivatedDate and ActivatedById fields are automatically populated when status changes to Activated. Custom statuses can be added but must map to one of the three standard status codes: Draft, InApproval, or Activated."
+}

@@ -1,0 +1,39 @@
+{
+  "object": "Lead",
+  "field": "Status",
+  "api_name": "Status",
+  "label": "Lead Status",
+  "values": [
+    {
+      "value": "Open - Not Contacted",
+      "label": "Open - Not Contacted",
+      "default": true,
+      "active": true,
+      "is_converted": false
+    },
+    {
+      "value": "Working - Contacted",
+      "label": "Working - Contacted",
+      "default": false,
+      "active": true,
+      "is_converted": false
+    },
+    {
+      "value": "Closed - Converted",
+      "label": "Closed - Converted",
+      "default": false,
+      "active": true,
+      "is_converted": true
+    },
+    {
+      "value": "Closed - Not Converted",
+      "label": "Closed - Not Converted",
+      "default": false,
+      "active": true,
+      "is_converted": false
+    }
+  ],
+  "restricted": false,
+  "dependent_on": null,
+  "notes": "The is_converted mapping indicates whether the Lead has been converted to an Account, Contact, and optionally an Opportunity. The IsConverted system field is set to true when a Lead is converted via the standard conversion process, which maps to the 'Closed - Converted' status by default."
+}
