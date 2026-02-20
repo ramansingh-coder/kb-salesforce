@@ -1,0 +1,110 @@
+{
+  "object": "Case",
+  "version": "1.0",
+  "description": "Required field definitions for the Salesforce Case object. Unlike many Salesforce objects, the Case object has no strictly required fields for API creation, though several fields have default values and OwnerId is functionally required (auto-populated if not specified).",
+  "strictlyRequired": [],
+  "defaultedFields": [
+    {
+      "field": "Status",
+      "salesforceField": "Status",
+      "type": "picklist",
+      "defaultValue": "New",
+      "behavior": "Defaults to 'New' if not provided on create. The default value is determined by the picklist configuration in Setup.",
+      "notes": "While not strictly required by the API, Status is functionally essential. A case always has a status."
+    },
+    {
+      "field": "Priority",
+      "salesforceField": "Priority",
+      "type": "picklist",
+      "defaultValue": "Medium",
+      "behavior": "Defaults to 'Medium' if not provided on create. The default value is determined by the picklist configuration in Setup.",
+      "notes": "While not strictly required, Priority drives escalation rules and SLA calculations."
+    },
+    {
+      "field": "OwnerId",
+      "salesforceField": "OwnerId",
+      "type": "reference",
+      "defaultValue": "Current API user's ID",
+      "behavior": "Defaults to the user making the API request if not specified. Assignment rules may override this value if the Sforce-Auto-Assign header is set.",
+      "notes": "Functionally required -- every case has an owner. The API auto-populates this if omitted. Can reference a User or Queue."
+    },
+    {
+      "field": "IsClosed",
+      "salesforceField": "IsClosed",
+      "type": "boolean",
+      "defaultValue": false,
+      "behavior": "Automatically derived from the Status picklist category. Defaults to false for new cases with Status = 'New'.",
+      "notes": "Read-only. Cannot be set directly."
+    },
+    {
+      "field": "IsEscalated",
+      "salesforceField": "IsEscalated",
+      "type": "boolean",
+      "defaultValue": false,
+      "behavior": "Defaults to false if not specified on create.",
+      "notes": "Can be explicitly set to true on create for pre-escalated cases."
+    },
+    {
+      "field": "IsDeleted",
+      "salesforceField": "IsDeleted",
+      "type": "boolean",
+      "defaultValue": false,
+      "behavior": "Always false on create. Set by the system when the record is moved to the Recycle Bin.",
+      "notes": "Read-only. Cannot be set via API."
+    },
+    {
+      "field": "IsStopped",
+      "salesforceField": "IsStopped",
+      "type": "boolean",
+      "defaultValue": false,
+      "behavior": "Defaults to false if not specified on create.",
+      "notes": "Can be set to true to pause entitlement milestone timers."
+    }
+  ],
+  "conditionallyRequired": [
+    {
+      "field": "ContactId",
+      "salesforceField": "ContactId",
+      "condition": "Required when the organization's Case settings mandate a Contact on every case (configured in Setup > Support Settings).",
+      "notes": "Not required by default in standard Salesforce configurations. Some organizations enforce this via validation rules or page layout requirements."
+    },
+    {
+      "field": "AccountId",
+      "salesforceField": "AccountId",
+      "condition": "Required when the organization's validation rules or business processes mandate an Account on every case.",
+      "notes": "Not required by default. Often auto-populated from the Contact's AccountId when ContactId is set."
+    },
+    {
+      "field": "Origin",
+      "salesforceField": "Origin",
+      "condition": "May be required by page layout or validation rules in some organizations.",
+      "notes": "Not required by the API schema, but commonly enforced by business rules. Recommended for all case creation scenarios."
+    },
+    {
+      "field": "Subject",
+      "salesforceField": "Subject",
+      "condition": "May be required by page layout or validation rules in some organizations.",
+      "notes": "Not required by the API schema, but strongly recommended. Used as the primary display field in most views."
+    },
+    {
+      "field": "RecordTypeId",
+      "salesforceField": "RecordTypeId",
+      "condition": "Required when multiple Record Types exist and the user's profile does not have a default Record Type assigned.",
+      "notes": "Determines which picklist values, page layouts, and business processes apply to the case."
+    },
+    {
+      "field": "EntitlementId",
+      "salesforceField": "EntitlementId",
+      "condition": "Required for SLA tracking when Entitlement Management is enabled and entitlement verification is enforced.",
+      "notes": "The entitlement must be active and associated with the case's Account or Contact."
+    }
+  ],
+  "validationNotes": [
+    "The Salesforce Case object has no universally required fields at the API schema level (except Id for updates).",
+    "A case can technically be created with an empty payload -- Status, Priority, and OwnerId will be auto-populated with defaults.",
+    "Organizations commonly enforce additional required fields via custom validation rules, page layout requirements, or Apex triggers.",
+    "When building integrations, always check the target organization's specific field requirements using the Describe call: GET /services/data/v59.0/sobjects/Case/describe",
+    "Page layout required fields are not enforced by the API unless the organization has enabled 'Require field validation on API' in Setup.",
+    "Picklist fields (Status, Priority, Type, Reason, Origin) accept only values active in the target org's picklist configuration."
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "mappingName": "Salesforce_Case_to_CDM",
+  "version": "1.0",
+  "description": "Field mapping from Salesforce Case object to Common Data Model (CDM) JSON format. Used for reading and exporting Case records from Salesforce.",
+  "sourceFormat": "Salesforce Case",
+  "targetFormat": "CDM JSON",
+  "mappings": [
+    {
+      "source": "Id",
+      "target": "id",
+      "type": "id",
+      "notes": "18-character Salesforce ID. Always present on retrieved records."
+    },
+    {
+      "source": "CaseNumber",
+      "target": "case_number",
+      "type": "string",
+      "notes": "Auto-generated case number. Always present on retrieved records."
+    },
+    {
+      "source": "ContactId",
+      "target": "contact_id",
+      "type": "reference",
+      "nullable": true,
+      "notes": "May be null if no contact is associated."
+    },
+    {
+      "source": "AccountId",
+      "target": "account_id",
+      "type": "reference",
+      "nullable": true,
+      "notes": "May be null if no account is associated."
+    },
+    {
+      "source": "AssetId",
+      "target": "asset_id",
+      "type": "reference",
+      "nullable": true,
+      "notes": "May be null if no asset is associated."
+    },
+    {
+      "source": "ParentId",
+      "target": "parent_case_id",
+      "type": "reference",
+      "nullable": true,
+      "notes": "May be null if this is a top-level case with no parent."
+    },
+    {
+      "source": "SuppliedName",
+      "target": "supplied_name",
+      "type": "string",
+      "nullable": true,
+      "notes": "Typically populated only for Web-to-Case and Email-to-Case submissions."
+    },
+    {
+      "source": "SuppliedEmail",
+      "target": "supplied_email",
+      "type": "email",
+      "nullable": true,
+      "notes": "Typically populated only for Web-to-Case and Email-to-Case submissions."
+    },
+    {
+      "source": "SuppliedPhone",
+      "target": "supplied_phone",
+      "type": "string",
+      "nullable": true,
+      "notes": "Typically populated only for Web-to-Case submissions."
+    },
+    {
+      "source": "SuppliedCompany",
+      "target": "supplied_company",
+      "type": "string",
+      "nullable": true,
+      "notes": "Typically populated only for Web-to-Case submissions."
+    },
+    {
+      "source": "Type",
+      "target": "case_type",
+      "type": "picklist",
+      "nullable": true,
+      "notes": "Maps Salesforce 'Type' to CDM 'case_type' to avoid conflict with reserved keywords in some systems."
+    },
+    {
+      "source": "Status",
+      "target": "status",
+      "type": "picklist",
+      "nullable": true,
+      "notes": "Standard values: New, Working, Escalated, Closed. Custom values may exist."
+    },
+    {
+      "source": "Reason",
+      "target": "reason",
+      "type": "picklist",
+      "nullable": true,
+      "notes": "Standard values: Installation, Equipment Complexity, Performance, Breakdown, Equipment Design, Feedback, Other."
+    },
+    {
+      "source": "Origin",
+      "target": "origin",
+      "type": "picklist",
+      "nullable": true,
+      "notes": "Standard values: Email, Phone, Web."
+    },
+    {
+      "source": "Subject",
+      "target": "subject",
+      "type": "string",
+      "nullable": true,
+      "notes": "May be null if no subject was provided."
+    },
+    {
+      "source": "Priority",
+      "target": "priority",
+      "type": "picklist",
+      "nullable": true,
+      "notes": "Standard values: High, Medium, Low. Defaults to Medium."
+    },
+    {
+      "source": "Description",
+      "target": "description",
+      "type": "textarea",
+      "nullable": true,
+      "notes": "Long text field, up to 32,000 characters."
+    },
+    {
+      "source": "IsClosed",
+      "target": "is_closed",
+      "type": "boolean",
+      "notes": "Derived from the Status field's category mapping. Always present."
+    },
+    {
+      "source": "ClosedDate",
+      "target": "closed_date",
+      "type": "datetime",
+      "nullable": true,
+      "notes": "Null if the case is not closed. ISO 8601 format."
+    },
+    {
+      "source": "IsEscalated",
+      "target": "is_escalated",
+      "type": "boolean",
+      "notes": "Always present. Defaults to false."
+    },
+    {
+      "source": "OwnerId",
+      "target": "owner_id",
+      "type": "reference",
+      "notes": "References a User or Queue (Group) ID. Always present."
+    },
+    {
+      "source": "Comments",
+      "target": "comments",
+      "type": "textarea",
+      "nullable": true,
+      "notes": "Internal comments. May be null."
+    },
+    {
+      "source": "EntitlementId",
+      "target": "entitlement_id",
+      "type": "reference",
+      "nullable": true,
+      "notes": "Null if no entitlement is associated. Requires Entitlement Management."
+    },
+    {
+      "source": "ServiceContractId",
+      "target": "service_contract_id",
+      "type": "reference",
+      "nullable": true,
+      "notes": "Null if no service contract is associated. Requires Entitlement Management."
+    },
+    {
+      "source": "SlaStartDate",
+      "target": "sla_start_date",
+      "type": "datetime",
+      "nullable": true,
+      "notes": "Null if no entitlement process is active. ISO 8601 format."
+    },
+    {
+      "source": "SlaExitDate",
+      "target": "sla_exit_date",
+      "type": "datetime",
+      "nullable": true,
+      "notes": "Null if the case has not exited the entitlement process. ISO 8601 format."
+    },
+    {
+      "source": "MilestoneStatus",
+      "target": "milestone_status",
+      "type": "picklist",
+      "nullable": true,
+      "notes": "Null if no entitlement milestones are configured. Values: Compliant, Open Violation, Closed Violation."
+    },
+    {
+      "source": "CreatedDate",
+      "target": "created_at",
+      "type": "datetime",
+      "notes": "Always present. ISO 8601 format."
+    },
+    {
+      "source": "LastModifiedDate",
+      "target": "updated_at",
+      "type": "datetime",
+      "notes": "Always present. ISO 8601 format."
+    }
+  ],
+  "excludedSourceFields": [
+    {
+      "field": "BusinessHoursId",
+      "reason": "Operational field not typically needed in CDM exports."
+    },
+    {
+      "field": "IsDeleted",
+      "reason": "System field for Recycle Bin tracking. Not relevant in standard queries."
+    },
+    {
+      "field": "MasterRecordId",
+      "reason": "Only populated for merged records. Available via queryAll()."
+    },
+    {
+      "field": "SystemModstamp",
+      "reason": "Internal system timestamp. LastModifiedDate is mapped to updated_at instead."
+    },
+    {
+      "field": "ContactPhone",
+      "reason": "Derived from ContactId. Available on the Contact record directly."
+    },
+    {
+      "field": "ContactMobile",
+      "reason": "Derived from ContactId. Available on the Contact record directly."
+    },
+    {
+      "field": "ContactEmail",
+      "reason": "Derived from ContactId. Available on the Contact record directly."
+    },
+    {
+      "field": "ContactFax",
+      "reason": "Derived from ContactId. Available on the Contact record directly."
+    },
+    {
+      "field": "LastViewedDate",
+      "reason": "User-specific tracking field. Not relevant to data integration."
+    },
+    {
+      "field": "LastReferencedDate",
+      "reason": "User-specific tracking field. Not relevant to data integration."
+    },
+    {
+      "field": "IsStopped",
+      "reason": "Operational entitlement field. Managed separately if needed."
+    },
+    {
+      "field": "StopStartDate",
+      "reason": "Operational entitlement field. Managed separately if needed."
+    },
+    {
+      "field": "CreatedById",
+      "reason": "Audit field. Can be included via a separate audit mapping if needed."
+    },
+    {
+      "field": "LastModifiedById",
+      "reason": "Audit field. Can be included via a separate audit mapping if needed."
+    }
+  ],
+  "notes": [
+    "The Salesforce 'Type' field is mapped to 'case_type' in CDM to avoid naming conflicts with reserved keywords.",
+    "All datetime fields are returned in ISO 8601 format (e.g., 2024-03-15T14:30:00.000+0000).",
+    "Null values in Salesforce are preserved as null in the CDM output.",
+    "Contact-derived fields are excluded as the contact data should be retrieved via the Contact object mapping.",
+    "Custom fields added to the Case object in Salesforce will need to be added to this mapping manually."
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "description": "Example payloads for updating Case records via the Salesforce REST API. Shows various update scenarios including status changes, escalation, closure, and ownership reassignment.",
+  "endpoint": "PATCH /services/data/v59.0/sobjects/Case/{Id}",
+  "contentType": "application/json",
+  "examples": [
+    {
+      "name": "Update Case Status to Working",
+      "description": "Transition a case from 'New' to 'Working' status, indicating an agent has begun working on it.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Case/500B0000003lG1XIAU",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "Status": "Working",
+        "Comments": "Reviewing customer's firmware version and error logs. Will follow up within 24 hours."
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "HTTP 204 No Content indicates success. IsClosed remains false. LastModifiedDate is automatically updated."
+    },
+    {
+      "name": "Escalate a Case",
+      "description": "Escalate a case by changing status and setting the escalation flag.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Case/500B0000003lG1XIAU",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "Status": "Escalated",
+        "Priority": "High",
+        "IsEscalated": true,
+        "OwnerId": "005B0000003TOI6IAO",
+        "Comments": "Escalating to senior engineering team due to production impact. SLA target at risk."
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Setting IsEscalated to true and changing OwnerId reassigns the case to the escalation team. The previous owner loses access unless sharing rules allow it."
+    },
+    {
+      "name": "Close a Case",
+      "description": "Close a case by setting Status to 'Closed'. IsClosed and ClosedDate are automatically set by the system.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Case/500B0000003lG2BIAU",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "Status": "Closed",
+        "Comments": "Replacement brackets shipped and installed. Alignment verified within spec. Customer confirmed resolution."
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "When Status changes to 'Closed', IsClosed is automatically set to true and ClosedDate is populated with the current timestamp. SlaExitDate is set if an entitlement process is active. Do NOT include IsClosed or ClosedDate in the payload."
+    },
+    {
+      "name": "Reopen a Closed Case",
+      "description": "Reopen a previously closed case by changing the status back to an open value.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Case/500B0000003lG2BIAU",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "Status": "Working",
+        "Comments": "Customer reports issue has reoccurred. Reopening case for further investigation."
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "When Status transitions from a Closed category to an Open category, IsClosed is reset to false and ClosedDate is cleared. SLA timers may restart depending on the entitlement process configuration."
+    },
+    {
+      "name": "Reassign Case to Queue",
+      "description": "Reassign a case from an individual user to a support queue.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Case/500B0000003lG3FIAU",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "OwnerId": "00GB0000002nFLTIA2",
+        "Comments": "Reassigning to Tier 2 Support queue for specialized handling."
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "OwnerId can reference a Queue (Group) ID (prefix 00G). Queue members will see the case in their queue list view."
+    },
+    {
+      "name": "Pause SLA Timer",
+      "description": "Pause the entitlement milestone timer when waiting on customer response.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Case/500B0000003lG1XIAU",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "IsStopped": true,
+        "Comments": "Waiting on customer to provide diagnostic logs. Pausing SLA timer."
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Setting IsStopped to true pauses the entitlement milestone timer. StopStartDate is automatically set to the current timestamp. When IsStopped is later set back to false, the timer resumes and StopStartDate is cleared."
+    },
+    {
+      "name": "Update Contact and Account Association",
+      "description": "Associate a previously unassociated case (e.g., from Web-to-Case) with a Contact and Account after matching.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Case/500B0000003lG3FIAU",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "ContactId": "003B0000001oVx8IAE",
+        "AccountId": "001B0000003oHN4IAM"
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Setting ContactId will auto-populate ContactPhone, ContactMobile, ContactEmail, and ContactFax from the Contact record. The SuppliedName, SuppliedEmail, SuppliedPhone, and SuppliedCompany fields are NOT overwritten."
+    },
+    {
+      "name": "Update Multiple Classification Fields",
+      "description": "Update type, reason, and priority to refine case classification.",
+      "endpoint": "PATCH /services/data/v59.0/sobjects/Case/500B0000003lG1XIAU",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "Type": "Electrical",
+        "Reason": "Breakdown",
+        "Priority": "High",
+        "Subject": "Power supply unit failure on Unit #4572 - Root cause identified",
+        "Description": "Updated diagnosis: The root cause of the intermittent power failure is a faulty capacitor on the power supply unit (PSU-C47). This is an electrical issue, not a firmware problem as initially suspected."
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Multiple fields can be updated in a single PATCH request. Only include fields that need to change."
+    }
+  ]
+}

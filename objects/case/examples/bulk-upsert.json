@@ -1,0 +1,241 @@
+{
+  "description": "Example payloads for bulk upserting Case records via the Salesforce Bulk API 2.0 and Composite API. Shows patterns for inserting, updating, and upserting multiple cases in a single operation.",
+  "bulkApi2": {
+    "description": "Salesforce Bulk API 2.0 example for upserting Case records using an external ID field.",
+    "prerequisite": "A custom external ID field (e.g., External_Case_Id__c) must be created on the Case object for upsert operations.",
+    "steps": [
+      {
+        "step": 1,
+        "name": "Create Bulk Job",
+        "endpoint": "POST /services/data/v59.0/jobs/ingest",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer <access_token>"
+        },
+        "payload": {
+          "object": "Case",
+          "operation": "upsert",
+          "externalIdFieldName": "External_Case_Id__c",
+          "contentType": "CSV",
+          "lineEnding": "LF"
+        },
+        "expectedResponse": {
+          "id": "750B0000000TlVQIA0",
+          "operation": "upsert",
+          "object": "Case",
+          "state": "Open",
+          "externalIdFieldName": "External_Case_Id__c",
+          "contentType": "CSV",
+          "lineEnding": "LF"
+        }
+      },
+      {
+        "step": 2,
+        "name": "Upload CSV Data",
+        "endpoint": "PUT /services/data/v59.0/jobs/ingest/750B0000000TlVQIA0/batches",
+        "headers": {
+          "Content-Type": "text/csv",
+          "Authorization": "Bearer <access_token>"
+        },
+        "payload": "External_Case_Id__c,ContactId,AccountId,Type,Status,Reason,Origin,Subject,Priority,Description\nEXT-CASE-001,003B0000001oVx5IAE,001B0000003oHN2IAM,Electronic,New,Performance,Email,Power failure on Unit #4572,High,Customer reports intermittent power failures during peak load.\nEXT-CASE-002,003B0000001oVx6IAE,001B0000003oHN3IAM,Mechanical,New,Installation,Phone,Mounting bracket alignment issue,Medium,Mounting brackets misaligned by 2mm during installation.\nEXT-CASE-003,,,,Working,,,,Medium,Updated status for existing case.\nEXT-CASE-004,003B0000001oVx7IAE,001B0000003oHN2IAM,Structural,New,Equipment Design,Email,Stress fracture on support beam B-7,High,Routine inspection revealed stress fracture on support beam.\nEXT-CASE-005,,,Other,New,Feedback,Web,Feature request: Batch processing API,Low,Request for batch processing capability in the API.",
+        "expectedResponse": {
+          "statusCode": 201
+        }
+      },
+      {
+        "step": 3,
+        "name": "Close Bulk Job",
+        "endpoint": "PATCH /services/data/v59.0/jobs/ingest/750B0000000TlVQIA0",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer <access_token>"
+        },
+        "payload": {
+          "state": "UploadComplete"
+        },
+        "expectedResponse": {
+          "id": "750B0000000TlVQIA0",
+          "operation": "upsert",
+          "object": "Case",
+          "state": "UploadComplete"
+        }
+      },
+      {
+        "step": 4,
+        "name": "Check Job Status",
+        "endpoint": "GET /services/data/v59.0/jobs/ingest/750B0000000TlVQIA0",
+        "headers": {
+          "Authorization": "Bearer <access_token>"
+        },
+        "expectedResponse": {
+          "id": "750B0000000TlVQIA0",
+          "operation": "upsert",
+          "object": "Case",
+          "state": "JobComplete",
+          "numberRecordsProcessed": 5,
+          "numberRecordsFailed": 0,
+          "totalProcessingTime": 1234,
+          "apiActiveProcessingTime": 567,
+          "apexProcessingTime": 89
+        }
+      }
+    ],
+    "notes": [
+      "External ID field (External_Case_Id__c) must be created as a custom field with 'External ID' and 'Unique' attributes enabled.",
+      "CSV format requires proper escaping: fields containing commas, quotes, or newlines must be enclosed in double quotes.",
+      "Empty fields in CSV are treated as null values for insert, but are ignored for update (existing values preserved).",
+      "Maximum 150,000,000 records per bulk job (10,000 records per batch).",
+      "Bulk API processes records asynchronously. Poll the job status endpoint to track progress."
+    ]
+  },
+  "compositeApi": {
+    "description": "Salesforce Composite API example for creating/updating multiple Case records in a single synchronous request.",
+    "endpoint": "POST /services/data/v59.0/composite/sobjects",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer <access_token>"
+    },
+    "examples": [
+      {
+        "name": "Bulk Create (Insert)",
+        "description": "Create multiple cases in a single request using the SObject Collections endpoint.",
+        "payload": {
+          "allOrNone": false,
+          "records": [
+            {
+              "attributes": { "type": "Case" },
+              "ContactId": "003B0000001oVx5IAE",
+              "AccountId": "001B0000003oHN2IAM",
+              "Type": "Electronic",
+              "Status": "New",
+              "Reason": "Performance",
+              "Origin": "Email",
+              "Subject": "Intermittent power failure on Unit #4572",
+              "Priority": "High",
+              "Description": "Customer reports intermittent power failures during peak load operations."
+            },
+            {
+              "attributes": { "type": "Case" },
+              "ContactId": "003B0000001oVx6IAE",
+              "AccountId": "001B0000003oHN3IAM",
+              "Type": "Mechanical",
+              "Status": "New",
+              "Reason": "Installation",
+              "Origin": "Phone",
+              "Subject": "Mounting bracket alignment issue",
+              "Priority": "Medium",
+              "Description": "Mounting brackets misaligned by 2mm during installation."
+            },
+            {
+              "attributes": { "type": "Case" },
+              "SuppliedName": "Robert Chen",
+              "SuppliedEmail": "r.chen@techstartup.io",
+              "SuppliedCompany": "Tech Startup Inc.",
+              "Type": "Other",
+              "Status": "New",
+              "Reason": "Feedback",
+              "Origin": "Web",
+              "Subject": "Feature request: API rate limit dashboard",
+              "Priority": "Low",
+              "Description": "Request for real-time API rate limit consumption dashboard."
+            }
+          ]
+        },
+        "expectedResponse": [
+          { "id": "500B0000003lG1XIAU", "success": true, "errors": [] },
+          { "id": "500B0000003lG2BIAU", "success": true, "errors": [] },
+          { "id": "500B0000003lG3FIAU", "success": true, "errors": [] }
+        ],
+        "notes": "Maximum 200 records per request. allOrNone=false allows partial success."
+      },
+      {
+        "name": "Bulk Update",
+        "description": "Update multiple existing cases in a single request.",
+        "endpoint": "PATCH /services/data/v59.0/composite/sobjects",
+        "payload": {
+          "allOrNone": false,
+          "records": [
+            {
+              "attributes": { "type": "Case" },
+              "Id": "500B0000003lG1XIAU",
+              "Status": "Working",
+              "Comments": "Agent assigned. Investigating firmware issue."
+            },
+            {
+              "attributes": { "type": "Case" },
+              "Id": "500B0000003lG2BIAU",
+              "Status": "Closed",
+              "Comments": "Replacement brackets installed. Customer confirmed resolution."
+            },
+            {
+              "attributes": { "type": "Case" },
+              "Id": "500B0000003lG3FIAU",
+              "OwnerId": "005B0000003TOI4IAO",
+              "Status": "Working",
+              "Comments": "Assigned to product team for feature evaluation."
+            }
+          ]
+        },
+        "expectedResponse": [
+          { "id": "500B0000003lG1XIAU", "success": true, "errors": [] },
+          { "id": "500B0000003lG2BIAU", "success": true, "errors": [] },
+          { "id": "500B0000003lG3FIAU", "success": true, "errors": [] }
+        ],
+        "notes": "Id is required for update operations. Only include fields that need to change. Maximum 200 records per request."
+      }
+    ]
+  },
+  "errorHandling": {
+    "description": "Common error scenarios when bulk upserting Case records.",
+    "examples": [
+      {
+        "scenario": "Invalid picklist value",
+        "payload": {
+          "Type": "InvalidType",
+          "Status": "New"
+        },
+        "error": {
+          "statusCode": "INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST",
+          "message": "Case Type: bad value for restricted picklist field: InvalidType",
+          "fields": ["Type"]
+        }
+      },
+      {
+        "scenario": "Invalid reference ID",
+        "payload": {
+          "ContactId": "003INVALID0000000",
+          "Status": "New"
+        },
+        "error": {
+          "statusCode": "MALFORMED_ID",
+          "message": "Contact ID: id value of incorrect type: 003INVALID0000000",
+          "fields": ["ContactId"]
+        }
+      },
+      {
+        "scenario": "Self-referencing ParentId",
+        "payload": {
+          "Id": "500B0000003lG1XIAU",
+          "ParentId": "500B0000003lG1XIAU"
+        },
+        "error": {
+          "statusCode": "INVALID_FIELD_FOR_INSERT_UPDATE",
+          "message": "A case cannot be its own parent.",
+          "fields": ["ParentId"]
+        }
+      },
+      {
+        "scenario": "Setting read-only field",
+        "payload": {
+          "CaseNumber": "99999999",
+          "Status": "New"
+        },
+        "error": {
+          "statusCode": "INVALID_FIELD_FOR_INSERT_UPDATE",
+          "message": "Unable to create/update fields: CaseNumber. Please check the security settings of this field.",
+          "fields": ["CaseNumber"]
+        }
+      }
+    ]
+  }
+}

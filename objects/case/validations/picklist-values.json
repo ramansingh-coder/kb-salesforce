@@ -1,0 +1,297 @@
+{
+  "object": "Case",
+  "version": "1.0",
+  "description": "Standard picklist values for the Salesforce Case object. These are the default out-of-the-box values. Administrators can customize these values per organization. Always verify against the target org's configuration using the Describe API.",
+  "picklists": [
+    {
+      "fieldName": "Type",
+      "fieldLabel": "Case Type",
+      "restricted": false,
+      "dependentPicklist": false,
+      "description": "Categorizes the nature of the support issue.",
+      "values": [
+        {
+          "value": "Mechanical",
+          "label": "Mechanical",
+          "active": true,
+          "defaultValue": false,
+          "description": "Issues related to mechanical components, moving parts, or physical mechanisms."
+        },
+        {
+          "value": "Electrical",
+          "label": "Electrical",
+          "active": true,
+          "defaultValue": false,
+          "description": "Issues related to electrical systems, wiring, power supply, or circuitry."
+        },
+        {
+          "value": "Electronic",
+          "label": "Electronic",
+          "active": true,
+          "defaultValue": false,
+          "description": "Issues related to electronic components, firmware, sensors, or control boards."
+        },
+        {
+          "value": "Structural",
+          "label": "Structural",
+          "active": true,
+          "defaultValue": false,
+          "description": "Issues related to structural integrity, frames, supports, or housing."
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "active": true,
+          "defaultValue": false,
+          "description": "Issues that do not fall into the standard categories."
+        }
+      ]
+    },
+    {
+      "fieldName": "Status",
+      "fieldLabel": "Status",
+      "restricted": false,
+      "dependentPicklist": false,
+      "description": "Current lifecycle state of the case. Each value is mapped to a status category (New, Open, Closed) that determines the IsClosed flag.",
+      "values": [
+        {
+          "value": "New",
+          "label": "New",
+          "active": true,
+          "defaultValue": true,
+          "category": "New",
+          "isClosed": false,
+          "description": "Case has been created but not yet worked on by an agent. This is the default status for new cases."
+        },
+        {
+          "value": "Working",
+          "label": "Working",
+          "active": true,
+          "defaultValue": false,
+          "category": "Open",
+          "isClosed": false,
+          "description": "An agent is actively working on the case."
+        },
+        {
+          "value": "Escalated",
+          "label": "Escalated",
+          "active": true,
+          "defaultValue": false,
+          "category": "Open",
+          "isClosed": false,
+          "description": "Case has been escalated to a higher tier or specialist team."
+        },
+        {
+          "value": "Closed",
+          "label": "Closed",
+          "active": true,
+          "defaultValue": false,
+          "category": "Closed",
+          "isClosed": true,
+          "description": "Case has been resolved and closed. Setting this status automatically sets IsClosed=true and populates ClosedDate."
+        }
+      ],
+      "categoryMapping": {
+        "New": {
+          "description": "Initial state. IsClosed = false.",
+          "statuses": ["New"]
+        },
+        "Open": {
+          "description": "In-progress state. IsClosed = false.",
+          "statuses": ["Working", "Escalated"]
+        },
+        "Closed": {
+          "description": "Terminal state. IsClosed = true. ClosedDate is auto-populated.",
+          "statuses": ["Closed"]
+        }
+      }
+    },
+    {
+      "fieldName": "Reason",
+      "fieldLabel": "Case Reason",
+      "restricted": false,
+      "dependentPicklist": false,
+      "description": "Reason the case was opened, providing classification beyond the Type field.",
+      "values": [
+        {
+          "value": "Installation",
+          "label": "Installation",
+          "active": true,
+          "defaultValue": false,
+          "description": "Issues arising during product or equipment installation."
+        },
+        {
+          "value": "Equipment Complexity",
+          "label": "Equipment Complexity",
+          "active": true,
+          "defaultValue": false,
+          "description": "Issues caused by the complexity of the equipment or system configuration."
+        },
+        {
+          "value": "Performance",
+          "label": "Performance",
+          "active": true,
+          "defaultValue": false,
+          "description": "Equipment or system is not performing to expected specifications."
+        },
+        {
+          "value": "Breakdown",
+          "label": "Breakdown",
+          "active": true,
+          "defaultValue": false,
+          "description": "Equipment or system has stopped functioning entirely."
+        },
+        {
+          "value": "Equipment Design",
+          "label": "Equipment Design",
+          "active": true,
+          "defaultValue": false,
+          "description": "Issues related to the fundamental design of the equipment."
+        },
+        {
+          "value": "Feedback",
+          "label": "Feedback",
+          "active": true,
+          "defaultValue": false,
+          "description": "General customer feedback, suggestions, or feature requests."
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "active": true,
+          "defaultValue": false,
+          "description": "Reasons that do not fall into the standard categories."
+        }
+      ]
+    },
+    {
+      "fieldName": "Priority",
+      "fieldLabel": "Priority",
+      "restricted": false,
+      "dependentPicklist": false,
+      "description": "Urgency level of the case. Drives escalation rules, SLA response targets, and resolution targets.",
+      "values": [
+        {
+          "value": "High",
+          "label": "High",
+          "active": true,
+          "defaultValue": false,
+          "description": "Critical issue requiring immediate attention. Typically involves production downtime, complete system failure, or significant business impact.",
+          "typicalSla": {
+            "firstResponse": "1 hour",
+            "resolution": "4 hours"
+          }
+        },
+        {
+          "value": "Medium",
+          "label": "Medium",
+          "active": true,
+          "defaultValue": true,
+          "description": "Standard issue requiring attention within normal business hours. Default priority for new cases.",
+          "typicalSla": {
+            "firstResponse": "4 hours",
+            "resolution": "24 hours"
+          }
+        },
+        {
+          "value": "Low",
+          "label": "Low",
+          "active": true,
+          "defaultValue": false,
+          "description": "Non-urgent issue such as feature requests, minor inconveniences, or informational inquiries.",
+          "typicalSla": {
+            "firstResponse": "8 hours",
+            "resolution": "72 hours"
+          }
+        }
+      ]
+    },
+    {
+      "fieldName": "Origin",
+      "fieldLabel": "Case Origin",
+      "restricted": false,
+      "dependentPicklist": false,
+      "description": "The source channel through which the case was created.",
+      "values": [
+        {
+          "value": "Email",
+          "label": "Email",
+          "active": true,
+          "defaultValue": false,
+          "description": "Case was created from an inbound email via Email-to-Case or manually by an agent from an email."
+        },
+        {
+          "value": "Phone",
+          "label": "Phone",
+          "active": true,
+          "defaultValue": false,
+          "description": "Case was created during or after a phone call with the customer."
+        },
+        {
+          "value": "Web",
+          "label": "Web",
+          "active": true,
+          "defaultValue": false,
+          "description": "Case was created from a web form via Web-to-Case or a customer portal."
+        }
+      ]
+    },
+    {
+      "fieldName": "MilestoneStatus",
+      "fieldLabel": "Milestone Status",
+      "restricted": true,
+      "dependentPicklist": false,
+      "readOnly": true,
+      "description": "System-calculated status of the most urgent milestone on the case. Requires Entitlement Management to be enabled. Read-only.",
+      "values": [
+        {
+          "value": "Compliant",
+          "label": "Compliant",
+          "active": true,
+          "defaultValue": false,
+          "description": "All milestones are within their target timeframes. No violations."
+        },
+        {
+          "value": "Open Violation",
+          "label": "Open Violation",
+          "active": true,
+          "defaultValue": false,
+          "description": "One or more active milestones have exceeded their target time and are currently overdue."
+        },
+        {
+          "value": "Closed Violation",
+          "label": "Closed Violation",
+          "active": true,
+          "defaultValue": false,
+          "description": "A milestone was violated (exceeded its target time) but has since been completed."
+        }
+      ]
+    }
+  ],
+  "validationRules": [
+    {
+      "rule": "Picklist values are case-sensitive. 'new' is not the same as 'New'.",
+      "applies_to": "All picklist fields"
+    },
+    {
+      "rule": "Invalid picklist values result in error INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST for restricted picklists, or the value may be accepted but flagged for unrestricted picklists.",
+      "applies_to": "All picklist fields"
+    },
+    {
+      "rule": "Picklist values may vary by Record Type. Use the Describe call with recordTypeId to get Record Type-specific values.",
+      "applies_to": "All picklist fields"
+    },
+    {
+      "rule": "MilestoneStatus cannot be set via the API. It is calculated by the system based on active milestones.",
+      "applies_to": "MilestoneStatus"
+    },
+    {
+      "rule": "Custom picklist values added by administrators are org-specific. Always validate against the target org.",
+      "applies_to": "All picklist fields"
+    }
+  ],
+  "apiEndpoint": {
+    "describe": "GET /services/data/v59.0/sobjects/Case/describe",
+    "notes": "Use the Describe API to retrieve the current picklist values for the target organization. The response includes active values, default values, and Record Type associations."
+  }
+}

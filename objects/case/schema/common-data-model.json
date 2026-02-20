@@ -1,0 +1,278 @@
+{
+  "model": "Case",
+  "version": "1.0",
+  "description": "Common Data Model representation of a Salesforce Case record. Provides a platform-agnostic schema for support case information with normalized field naming conventions.",
+  "primaryKey": "id",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "maxLength": 18,
+      "required": true,
+      "description": "Unique identifier for the case record. Maps to Salesforce Case.Id.",
+      "example": "500B0000003lG1XIAU"
+    },
+    {
+      "name": "case_number",
+      "type": "string",
+      "maxLength": 30,
+      "required": false,
+      "readOnly": true,
+      "description": "Auto-generated unique case number. Read-only; assigned by Salesforce upon creation.",
+      "example": "00001026"
+    },
+    {
+      "name": "contact_id",
+      "type": "string",
+      "maxLength": 18,
+      "required": false,
+      "nullable": true,
+      "description": "Reference to the associated contact. Maps to Salesforce Contact.Id.",
+      "example": "003B0000001oVx5IAE"
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "maxLength": 18,
+      "required": false,
+      "nullable": true,
+      "description": "Reference to the associated account. Maps to Salesforce Account.Id.",
+      "example": "001B0000003oHN2IAM"
+    },
+    {
+      "name": "asset_id",
+      "type": "string",
+      "maxLength": 18,
+      "required": false,
+      "nullable": true,
+      "description": "Reference to the associated asset. Maps to Salesforce Asset.Id.",
+      "example": "02iB00000008OPYIA2"
+    },
+    {
+      "name": "parent_case_id",
+      "type": "string",
+      "maxLength": 18,
+      "required": false,
+      "nullable": true,
+      "description": "Reference to the parent case for establishing case hierarchy. Maps to Salesforce Case.ParentId.",
+      "example": "500B0000003lG1WIAU"
+    },
+    {
+      "name": "supplied_name",
+      "type": "string",
+      "maxLength": 80,
+      "required": false,
+      "nullable": true,
+      "description": "Name provided by the case submitter via Web-to-Case or Email-to-Case.",
+      "example": "Jane Doe"
+    },
+    {
+      "name": "supplied_email",
+      "type": "string",
+      "format": "email",
+      "maxLength": 80,
+      "required": false,
+      "nullable": true,
+      "description": "Email address provided by the case submitter via Web-to-Case or Email-to-Case.",
+      "example": "jane.doe@example.com"
+    },
+    {
+      "name": "supplied_phone",
+      "type": "string",
+      "maxLength": 40,
+      "required": false,
+      "nullable": true,
+      "description": "Phone number provided by the case submitter via Web-to-Case.",
+      "example": "+1-555-987-6543"
+    },
+    {
+      "name": "supplied_company",
+      "type": "string",
+      "maxLength": 80,
+      "required": false,
+      "nullable": true,
+      "description": "Company name provided by the case submitter via Web-to-Case.",
+      "example": "Acme Corporation"
+    },
+    {
+      "name": "case_type",
+      "type": "string",
+      "maxLength": 255,
+      "required": false,
+      "nullable": true,
+      "enum": ["Mechanical", "Electrical", "Electronic", "Structural", "Other"],
+      "description": "The type/category of the case. Maps to Salesforce Case.Type.",
+      "example": "Electronic"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "maxLength": 255,
+      "required": false,
+      "nullable": true,
+      "default": "New",
+      "enum": ["New", "Working", "Escalated", "Closed"],
+      "description": "Current status of the case. Defaults to 'New' on creation.",
+      "example": "Working"
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "maxLength": 255,
+      "required": false,
+      "nullable": true,
+      "enum": ["Installation", "Equipment Complexity", "Performance", "Breakdown", "Equipment Design", "Feedback", "Other"],
+      "description": "The reason the case was opened.",
+      "example": "Performance"
+    },
+    {
+      "name": "origin",
+      "type": "string",
+      "maxLength": 255,
+      "required": false,
+      "nullable": true,
+      "enum": ["Email", "Phone", "Web"],
+      "description": "The channel through which the case was created.",
+      "example": "Email"
+    },
+    {
+      "name": "subject",
+      "type": "string",
+      "maxLength": 255,
+      "required": false,
+      "nullable": true,
+      "description": "Brief title or summary of the case issue.",
+      "example": "Intermittent power failure on Unit #4572"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "maxLength": 255,
+      "required": false,
+      "nullable": true,
+      "default": "Medium",
+      "enum": ["High", "Medium", "Low"],
+      "description": "Urgency level of the case. Defaults to 'Medium'.",
+      "example": "High"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "maxLength": 32000,
+      "required": false,
+      "nullable": true,
+      "description": "Full detailed description of the case issue.",
+      "example": "Customer reports that Unit #4572 experiences intermittent power failures during peak load operations. Issue started after the latest firmware update."
+    },
+    {
+      "name": "is_closed",
+      "type": "boolean",
+      "required": false,
+      "readOnly": true,
+      "default": false,
+      "description": "Whether the case is in a closed state. Derived automatically from the status value. Read-only.",
+      "example": false
+    },
+    {
+      "name": "closed_date",
+      "type": "datetime",
+      "format": "ISO 8601",
+      "required": false,
+      "readOnly": true,
+      "nullable": true,
+      "description": "Timestamp when the case was closed. Set automatically by the system. Read-only.",
+      "example": "2024-03-15T14:30:00.000Z"
+    },
+    {
+      "name": "is_escalated",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Whether the case has been escalated. Can be set manually or via escalation rules.",
+      "example": false
+    },
+    {
+      "name": "owner_id",
+      "type": "string",
+      "maxLength": 18,
+      "required": true,
+      "description": "Reference to the user or queue that owns the case. Maps to Salesforce User.Id or Group.Id.",
+      "example": "005B0000003TOI4IAO"
+    },
+    {
+      "name": "comments",
+      "type": "string",
+      "maxLength": 4000,
+      "required": false,
+      "nullable": true,
+      "description": "Internal comments about the case. Not visible to customers by default.",
+      "example": "Customer confirmed the firmware version. Scheduling on-site inspection for next week."
+    },
+    {
+      "name": "entitlement_id",
+      "type": "string",
+      "maxLength": 18,
+      "required": false,
+      "nullable": true,
+      "description": "Reference to the associated entitlement that governs SLA milestones.",
+      "example": "550B00000008gSYIAY"
+    },
+    {
+      "name": "service_contract_id",
+      "type": "string",
+      "maxLength": 18,
+      "required": false,
+      "nullable": true,
+      "description": "Reference to the associated service contract.",
+      "example": "810B0000000CwGSIA0"
+    },
+    {
+      "name": "sla_start_date",
+      "type": "datetime",
+      "format": "ISO 8601",
+      "required": false,
+      "nullable": true,
+      "description": "Timestamp when the SLA for this case started. Used for entitlement milestone calculations.",
+      "example": "2024-03-10T08:00:00.000Z"
+    },
+    {
+      "name": "sla_exit_date",
+      "type": "datetime",
+      "format": "ISO 8601",
+      "required": false,
+      "readOnly": true,
+      "nullable": true,
+      "description": "Timestamp when the case exited the entitlement process. Read-only.",
+      "example": "2024-03-15T14:30:00.000Z"
+    },
+    {
+      "name": "milestone_status",
+      "type": "string",
+      "maxLength": 30,
+      "required": false,
+      "readOnly": true,
+      "nullable": true,
+      "enum": ["Compliant", "Open Violation", "Closed Violation"],
+      "description": "Status of the most urgent milestone on the case. Read-only.",
+      "example": "Compliant"
+    },
+    {
+      "name": "created_at",
+      "type": "datetime",
+      "format": "ISO 8601",
+      "required": false,
+      "readOnly": true,
+      "description": "Timestamp when the case record was created. Read-only.",
+      "example": "2024-03-10T08:00:00.000Z"
+    },
+    {
+      "name": "updated_at",
+      "type": "datetime",
+      "format": "ISO 8601",
+      "required": false,
+      "readOnly": true,
+      "description": "Timestamp when the case record was last modified. Read-only.",
+      "example": "2024-03-12T16:45:00.000Z"
+    }
+  ]
+}

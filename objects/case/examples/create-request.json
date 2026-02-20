@@ -1,0 +1,138 @@
+{
+  "description": "Example payloads for creating Case records via the Salesforce REST API. Shows various case creation scenarios including standard, Web-to-Case, and minimal creation.",
+  "endpoint": "POST /services/data/v59.0/sobjects/Case",
+  "contentType": "application/json",
+  "examples": [
+    {
+      "name": "Standard Case Creation",
+      "description": "Create a case with a known Contact and Account, including classification and SLA fields.",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "ContactId": "003B0000001oVx5IAE",
+        "AccountId": "001B0000003oHN2IAM",
+        "AssetId": "02iB00000008OPYIA2",
+        "Type": "Electronic",
+        "Status": "New",
+        "Reason": "Performance",
+        "Origin": "Email",
+        "Subject": "Intermittent power failure on Unit #4572",
+        "Priority": "High",
+        "Description": "Customer reports that Unit #4572 experiences intermittent power failures during peak load operations. The issue started after the latest firmware update (v3.2.1) was applied on March 8th.",
+        "OwnerId": "005B0000003TOI4IAO",
+        "EntitlementId": "550B00000008gSYIAY",
+        "ServiceContractId": "810B0000000CwGSIA0"
+      },
+      "expectedResponse": {
+        "id": "500B0000003lG1XIAU",
+        "success": true,
+        "errors": []
+      },
+      "notes": "ContactPhone, ContactMobile, ContactEmail, and ContactFax will be auto-populated from the Contact record. CaseNumber will be auto-generated. IsClosed defaults to false. Priority defaults to Medium if not specified."
+    },
+    {
+      "name": "Web-to-Case Creation",
+      "description": "Create a case from a web form submission where the submitter may not be a known Contact.",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>",
+        "Sforce-Auto-Assign": "true"
+      },
+      "payload": {
+        "SuppliedName": "Robert Chen",
+        "SuppliedEmail": "r.chen@techstartup.io",
+        "SuppliedPhone": "+1-555-876-5432",
+        "SuppliedCompany": "Tech Startup Inc.",
+        "Type": "Other",
+        "Reason": "Feedback",
+        "Origin": "Web",
+        "Subject": "Feature request: API rate limit dashboard",
+        "Priority": "Low",
+        "Description": "We would like to request a dashboard feature that shows real-time API rate limit consumption. Currently we have no visibility into how close we are to hitting our rate limits until we receive 429 errors."
+      },
+      "expectedResponse": {
+        "id": "500B0000003lG3FIAU",
+        "success": true,
+        "errors": []
+      },
+      "notes": "The Sforce-Auto-Assign header triggers assignment rules to automatically route the case. Status defaults to 'New'. OwnerId will be set by the assignment rule."
+    },
+    {
+      "name": "Minimal Case Creation",
+      "description": "Create a case with the minimum practical fields. No fields are strictly required, but Subject and Origin are recommended.",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "Subject": "General inquiry",
+        "Origin": "Phone"
+      },
+      "expectedResponse": {
+        "id": "500B0000003lG4KIAU",
+        "success": true,
+        "errors": []
+      },
+      "notes": "Status defaults to 'New', Priority defaults to 'Medium', OwnerId defaults to the API user. All other fields will be null."
+    },
+    {
+      "name": "Child Case Creation",
+      "description": "Create a child case linked to an existing parent case for case hierarchy tracking.",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "ParentId": "500B0000003lG1XIAU",
+        "ContactId": "003B0000001oVx7IAE",
+        "AccountId": "001B0000003oHN2IAM",
+        "AssetId": "02iB00000008OPYIA2",
+        "Type": "Electronic",
+        "Status": "New",
+        "Reason": "Breakdown",
+        "Origin": "Phone",
+        "Subject": "Complete power failure on Unit #4572 - URGENT",
+        "Priority": "High",
+        "Description": "Follow-up to case 00001026. Unit #4572 has now experienced a complete power failure and is non-operational. Production line is halted.",
+        "IsEscalated": true,
+        "EntitlementId": "550B00000008gSYIAY",
+        "ServiceContractId": "810B0000000CwGSIA0"
+      },
+      "expectedResponse": {
+        "id": "500B0000003lG4JIAU",
+        "success": true,
+        "errors": []
+      },
+      "notes": "ParentId must reference an existing Case. The parent case cannot be the same as the newly created case. IsEscalated is set to true on creation for urgent issues."
+    },
+    {
+      "name": "Case with Entitlement and Custom SLA Start",
+      "description": "Create a case with an entitlement and a manually set SLA start date (e.g., backdated to when the issue was first reported).",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <access_token>"
+      },
+      "payload": {
+        "ContactId": "003B0000001oVx5IAE",
+        "AccountId": "001B0000003oHN2IAM",
+        "Type": "Structural",
+        "Status": "New",
+        "Reason": "Equipment Design",
+        "Origin": "Email",
+        "Subject": "Structural stress fracture detected on support beam B-7",
+        "Priority": "High",
+        "Description": "Routine inspection revealed a stress fracture on support beam B-7 in the main assembly area. The fracture appears to be a design-related fatigue issue. Reported by customer on March 1st via email; creating case retroactively.",
+        "EntitlementId": "550B00000008gSYIAY",
+        "SlaStartDate": "2024-03-01T09:00:00.000+0000"
+      },
+      "expectedResponse": {
+        "id": "500B0000003lG5NIAU",
+        "success": true,
+        "errors": []
+      },
+      "notes": "SlaStartDate is manually set to March 1st to reflect when the issue was actually reported, rather than when the case was created in Salesforce. This affects milestone calculations."
+    }
+  ]
+}
