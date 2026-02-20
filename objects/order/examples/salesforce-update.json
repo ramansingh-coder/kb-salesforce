@@ -1,0 +1,107 @@
+{
+  "_description": "Example Salesforce API payloads for updating an Order record.",
+  "_endpoint": "PATCH /services/data/v62.0/sobjects/Order/{OrderId}",
+  "updateDraftOrder": {
+    "_description": "Update a Draft Order with additional details before activation. Most fields are editable in Draft status.",
+    "_orderId": "801Hn00000DraftOr",
+    "payload": {
+      "Name": "Beta Inc - Q2 Subscription (Updated)",
+      "Description": "Q2 subscription package including base license and add-on modules.",
+      "ContractId": "800Hn00000BetaCnt",
+      "OpportunityId": "006Hn00002BetaOpp",
+      "EndDate": "2026-09-30",
+      "Type": "New",
+      "PoNumber": "PO-BETA-2026-001",
+      "PoDate": "2026-03-12",
+      "OrderReferenceNumber": "BETA-REF-001",
+      "BillingStreet": "789 Elm Boulevard, Floor 3",
+      "BillingCity": "Austin",
+      "BillingState": "TX",
+      "BillingPostalCode": "73301",
+      "BillingCountry": "US",
+      "ShippingStreet": "789 Elm Boulevard, Floor 3",
+      "ShippingCity": "Austin",
+      "ShippingState": "TX",
+      "ShippingPostalCode": "73301",
+      "ShippingCountry": "US",
+      "BillToContactId": "003Hn00000BetaBil",
+      "ShipToContactId": "003Hn00000BetaShp",
+      "CustomerAuthorizedById": "003Hn00000BetaAut",
+      "CustomerAuthorizedDate": "2026-03-11",
+      "CompanyAuthorizedById": "005Hn00000AbCdEFG",
+      "CompanyAuthorizedDate": "2026-03-12"
+    }
+  },
+  "activateOrder": {
+    "_description": "Activate a Draft Order. The Order must have at least one OrderItem. ActivatedDate and ActivatedById are set automatically.",
+    "_orderId": "801Hn00000DraftOr",
+    "_prerequisite": "Order must have at least one OrderItem associated with it.",
+    "payload": {
+      "Status": "Activated"
+    }
+  },
+  "updateActivatedOrder": {
+    "_description": "Update an Activated Order. Only limited fields can be modified after activation.",
+    "_orderId": "801Hn00000AbCdEFG",
+    "_note": "Most fields are read-only after activation. Only Description, OwnerId, Name, and custom fields can typically be updated.",
+    "payload": {
+      "Description": "Annual enterprise license order for 500 seats. Updated: Premium support extended through end of term.",
+      "OwnerId": "005Hn00000NewOwnr"
+    }
+  },
+  "changeOwner": {
+    "_description": "Reassign the Order to a different owner.",
+    "_orderId": "801Hn00000AbCdEFG",
+    "payload": {
+      "OwnerId": "005Hn00000NewOwnr"
+    }
+  },
+  "clearOptionalFields": {
+    "_description": "Clear optional fields by setting them to null. Only possible on Draft orders for most fields.",
+    "_orderId": "801Hn00000DraftOr",
+    "payload": {
+      "ContractId": null,
+      "OpportunityId": null,
+      "EndDate": null,
+      "Description": null,
+      "PoNumber": null,
+      "PoDate": null,
+      "OrderReferenceNumber": null,
+      "CustomerAuthorizedById": null,
+      "CustomerAuthorizedDate": null,
+      "CompanyAuthorizedById": null,
+      "CompanyAuthorizedDate": null,
+      "BillToContactId": null,
+      "ShipToContactId": null
+    }
+  },
+  "expectedResponse": {
+    "_description": "Salesforce returns HTTP 204 No Content on successful PATCH updates.",
+    "httpStatus": 204,
+    "body": null
+  },
+  "errorResponses": {
+    "activationWithNoLineItems": {
+      "_description": "Error when attempting to activate an Order with no OrderItems.",
+      "httpStatus": 400,
+      "body": [
+        {
+          "message": "The order must have at least one order product.",
+          "errorCode": "VALIDATION_EXCEPTION",
+          "fields": []
+        }
+      ]
+    },
+    "editReadOnlyFieldOnActivated": {
+      "_description": "Error when attempting to modify a read-only field on an Activated Order.",
+      "httpStatus": 400,
+      "body": [
+        {
+          "message": "This record is not editable because it is activated.",
+          "errorCode": "ENTITY_IS_LOCKED",
+          "fields": ["EffectiveDate"]
+        }
+      ]
+    }
+  }
+}

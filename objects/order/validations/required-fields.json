@@ -1,0 +1,71 @@
+{
+  "object": "Order",
+  "description": "Required field definitions for the Salesforce Order object. These fields must be provided when creating a new Order record via the API.",
+  "requiredOnCreate": [
+    {
+      "field": "AccountId",
+      "label": "Account ID",
+      "type": "reference",
+      "referenceTo": "Account",
+      "description": "Must reference a valid, existing Account record. The Account provides default billing and shipping address values.",
+      "errorOnMissing": "REQUIRED_FIELD_MISSING: Required fields are missing: [AccountId]",
+      "notes": "Cannot be null. Updateable on Draft orders only."
+    },
+    {
+      "field": "EffectiveDate",
+      "label": "Order Start Date",
+      "type": "date",
+      "format": "YYYY-MM-DD",
+      "description": "The date when the Order becomes effective. Defines the start of the order period.",
+      "errorOnMissing": "REQUIRED_FIELD_MISSING: Required fields are missing: [EffectiveDate]",
+      "notes": "Cannot be null. Must be a valid date. Updateable on Draft orders only."
+    },
+    {
+      "field": "Status",
+      "label": "Status",
+      "type": "picklist",
+      "validValues": ["Draft", "Activated"],
+      "defaultValue": "Draft",
+      "description": "The current status of the Order. Typically set to 'Draft' on creation.",
+      "errorOnMissing": "REQUIRED_FIELD_MISSING: Required fields are missing: [Status]",
+      "notes": "Cannot be null. Defaults to 'Draft' if not explicitly provided. Custom status values may be configured."
+    },
+    {
+      "field": "Pricebook2Id",
+      "label": "Price Book ID",
+      "type": "reference",
+      "referenceTo": "Pricebook2",
+      "description": "Must reference a valid, active Price Book. Determines available products and pricing for OrderItems.",
+      "errorOnMissing": "REQUIRED_FIELD_MISSING: Required fields are missing: [Pricebook2Id]",
+      "notes": "Cannot be null. The Price Book must be active. All OrderItems must use PricebookEntries from this Price Book. Updateable on Draft orders only (and only if no OrderItems exist)."
+    }
+  ],
+  "requiredOnActivation": [
+    {
+      "requirement": "At least one OrderItem",
+      "description": "The Order must have at least one associated OrderItem (line item) before it can be activated.",
+      "errorOnViolation": "VALIDATION_EXCEPTION: The order must have at least one order product.",
+      "notes": "Each OrderItem must reference a PricebookEntry from the Order's Pricebook2Id."
+    }
+  ],
+  "conditionallyRequired": [
+    {
+      "field": "OriginalOrderId",
+      "label": "Original Order ID",
+      "condition": "IsReductionOrder = true",
+      "description": "When creating a reduction order, the OriginalOrderId must be provided and must reference an Order in Activated status.",
+      "errorOnMissing": "FIELD_INTEGRITY_EXCEPTION: Reduction orders require an original order reference.",
+      "notes": "The original Order must be in Activated status. The reduction order should share the same AccountId and Pricebook2Id."
+    }
+  ],
+  "systemRequiredFields": [
+    {
+      "field": "OwnerId",
+      "label": "Owner ID",
+      "type": "reference",
+      "referenceTo": "User",
+      "description": "Required but defaults to the creating user if not specified in the payload.",
+      "notes": "If not provided, Salesforce automatically sets it to the current user. Must reference a valid, active User if explicitly set."
+    }
+  ]
+}

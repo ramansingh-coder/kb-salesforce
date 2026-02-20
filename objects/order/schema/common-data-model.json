@@ -1,0 +1,287 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Order",
+  "description": "Common Data Model schema for the Order entity. Platform-agnostic representation using snake_case naming conventions. Designed to serve as a canonical interchange format between Salesforce, HubSpot, Dynamics 365, and other CRM/ERP systems.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the Order record in the source system.",
+      "maxLength": 18,
+      "examples": ["801Hn00000AbCdEFG"]
+    },
+    "order_number": {
+      "type": "string",
+      "description": "Auto-generated unique order number assigned by the source system.",
+      "maxLength": 30,
+      "examples": ["00000123"]
+    },
+    "order_name": {
+      "type": ["string", "null"],
+      "description": "Human-readable name or title for the Order.",
+      "maxLength": 255,
+      "examples": ["Acme Corp - Annual License Order"]
+    },
+    "account_id": {
+      "type": "string",
+      "description": "Identifier of the Account associated with this Order.",
+      "maxLength": 18,
+      "examples": ["001Hn00001XyZAbCD"]
+    },
+    "contract_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the Contract associated with this Order.",
+      "maxLength": 18,
+      "examples": ["800Hn00000AbCdEFG"]
+    },
+    "opportunity_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the Opportunity that generated this Order.",
+      "maxLength": 18,
+      "examples": ["006Hn00001ABcDEFG"]
+    },
+    "price_book_id": {
+      "type": "string",
+      "description": "Identifier of the Price Book used for this Order's line items.",
+      "maxLength": 18,
+      "examples": ["01s5e000001AbCdEF"]
+    },
+    "original_order_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the original Order for reduction orders. Null for standard orders.",
+      "maxLength": 18,
+      "examples": ["801Hn00000XyZAbCD"]
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when the Order becomes effective in YYYY-MM-DD format.",
+      "examples": ["2026-03-01"]
+    },
+    "end_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date when the Order ends in YYYY-MM-DD format. Null if open-ended.",
+      "examples": ["2027-02-28"]
+    },
+    "status": {
+      "type": "string",
+      "description": "Current status of the Order.",
+      "enum": ["Draft", "Activated"],
+      "examples": ["Draft"]
+    },
+    "status_code": {
+      "type": "string",
+      "description": "System status category for the Order. Maps custom statuses to standard categories.",
+      "enum": ["Draft", "Activated"],
+      "examples": ["Draft"]
+    },
+    "order_type": {
+      "type": ["string", "null"],
+      "description": "Classification of the Order type.",
+      "enum": ["New", "Renewal", "Amendment", null],
+      "examples": ["New"]
+    },
+    "description": {
+      "type": ["string", "null"],
+      "description": "Free-text description of the Order.",
+      "maxLength": 32000,
+      "examples": ["Annual enterprise license order for 500 seats."]
+    },
+    "is_reduction_order": {
+      "type": "boolean",
+      "description": "Whether this is a reduction order used to decrease quantity or amount on an activated order.",
+      "default": false,
+      "examples": [false]
+    },
+    "billing_address": {
+      "type": ["object", "null"],
+      "description": "Billing address for the Order. May be inherited from the associated Account.",
+      "properties": {
+        "street": {
+          "type": ["string", "null"],
+          "maxLength": 255,
+          "description": "Street address including suite/unit number."
+        },
+        "city": {
+          "type": ["string", "null"],
+          "maxLength": 40,
+          "description": "City name."
+        },
+        "state": {
+          "type": ["string", "null"],
+          "maxLength": 80,
+          "description": "State, province, or region. ISO 3166-2 subdivision code recommended."
+        },
+        "postal_code": {
+          "type": ["string", "null"],
+          "maxLength": 20,
+          "description": "Postal or ZIP code."
+        },
+        "country": {
+          "type": ["string", "null"],
+          "maxLength": 80,
+          "description": "Country name or ISO 3166-1 alpha-2 code."
+        },
+        "latitude": {
+          "type": ["number", "null"],
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Geographic latitude coordinate."
+        },
+        "longitude": {
+          "type": ["number", "null"],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Geographic longitude coordinate."
+        }
+      },
+      "additionalProperties": false
+    },
+    "shipping_address": {
+      "type": ["object", "null"],
+      "description": "Shipping address for the Order. May be inherited from the associated Account.",
+      "properties": {
+        "street": {
+          "type": ["string", "null"],
+          "maxLength": 255,
+          "description": "Street address including suite/unit number."
+        },
+        "city": {
+          "type": ["string", "null"],
+          "maxLength": 40,
+          "description": "City name."
+        },
+        "state": {
+          "type": ["string", "null"],
+          "maxLength": 80,
+          "description": "State, province, or region. ISO 3166-2 subdivision code recommended."
+        },
+        "postal_code": {
+          "type": ["string", "null"],
+          "maxLength": 20,
+          "description": "Postal or ZIP code."
+        },
+        "country": {
+          "type": ["string", "null"],
+          "maxLength": 80,
+          "description": "Country name or ISO 3166-1 alpha-2 code."
+        },
+        "latitude": {
+          "type": ["number", "null"],
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Geographic latitude coordinate."
+        },
+        "longitude": {
+          "type": ["number", "null"],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Geographic longitude coordinate."
+        }
+      },
+      "additionalProperties": false
+    },
+    "bill_to_contact_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the Contact designated as the billing contact.",
+      "maxLength": 18,
+      "examples": ["003Hn00000AbCdEFG"]
+    },
+    "ship_to_contact_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the Contact designated as the shipping contact.",
+      "maxLength": 18,
+      "examples": ["003Hn00000XyZAbCD"]
+    },
+    "po_number": {
+      "type": ["string", "null"],
+      "description": "Customer's purchase order number.",
+      "maxLength": 80,
+      "examples": ["PO-2026-00456"]
+    },
+    "po_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date of the customer's purchase order in YYYY-MM-DD format.",
+      "examples": ["2026-02-15"]
+    },
+    "order_reference_number": {
+      "type": ["string", "null"],
+      "description": "External reference number for the Order used in external systems.",
+      "maxLength": 80,
+      "examples": ["REF-2026-00789"]
+    },
+    "customer_authorized_by_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the Contact who authorized the Order on the customer's behalf.",
+      "maxLength": 18,
+      "examples": ["003Hn00000QrStUVW"]
+    },
+    "customer_authorized_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date when the customer authorized the Order in YYYY-MM-DD format.",
+      "examples": ["2026-02-18"]
+    },
+    "company_authorized_by_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the User who authorized the Order on the company's behalf.",
+      "maxLength": 18,
+      "examples": ["005Hn00000AbCdEFG"]
+    },
+    "company_authorized_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date when the company authorized the Order in YYYY-MM-DD format.",
+      "examples": ["2026-02-19"]
+    },
+    "activated_date": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Timestamp when the Order was activated in ISO 8601 format. Null if still in Draft.",
+      "examples": ["2026-03-01T10:00:00.000Z"]
+    },
+    "activated_by_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the User who activated the Order. Null if still in Draft.",
+      "maxLength": 18,
+      "examples": ["005Hn00000AbCdEFG"]
+    },
+    "total_amount": {
+      "type": ["number", "null"],
+      "description": "Total monetary amount of the Order, computed as the sum of all line item totals. Null if no line items exist.",
+      "minimum": 0,
+      "examples": [75000.00]
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "Identifier of the User who owns this Order record.",
+      "maxLength": 18,
+      "examples": ["005Hn00000AbCdEFG"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created in ISO 8601 format.",
+      "examples": ["2026-02-15T09:30:00.000Z"]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified in ISO 8601 format.",
+      "examples": ["2026-02-20T14:22:00.000Z"]
+    }
+  },
+  "required": [
+    "id",
+    "account_id",
+    "price_book_id",
+    "effective_date",
+    "status",
+    "owner_id",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

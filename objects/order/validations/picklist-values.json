@@ -1,0 +1,111 @@
+{
+  "object": "Order",
+  "description": "Picklist field definitions and valid values for the Salesforce Order object. These represent the standard out-of-the-box values. Administrators may customize these picklists by adding, removing, or renaming values.",
+  "picklists": [
+    {
+      "field": "Status",
+      "label": "Status",
+      "required": true,
+      "defaultValue": "Draft",
+      "restrictedPicklist": false,
+      "description": "Current status of the Order. Controls the order lifecycle and determines field editability.",
+      "values": [
+        {
+          "value": "Draft",
+          "label": "Draft",
+          "active": true,
+          "defaultValue": true,
+          "statusCode": "Draft",
+          "description": "Initial status. The Order is fully editable. All createable/updateable fields can be modified."
+        },
+        {
+          "value": "Activated",
+          "label": "Activated",
+          "active": true,
+          "defaultValue": false,
+          "statusCode": "Activated",
+          "description": "The Order has been activated and finalized. Most fields become read-only. Requires at least one OrderItem."
+        }
+      ],
+      "validTransitions": [
+        {
+          "from": "Draft",
+          "to": "Activated",
+          "description": "Activate the Order. Requires at least one OrderItem. Sets ActivatedDate and ActivatedById automatically.",
+          "reversible": false
+        }
+      ],
+      "invalidTransitions": [
+        {
+          "from": "Activated",
+          "to": "Draft",
+          "description": "Cannot revert an activated Order to Draft status.",
+          "errorCode": "INVALID_STATUS_TRANSITION"
+        }
+      ],
+      "notes": "Administrators can add custom status values that map to either the Draft or Activated StatusCode categories. Custom statuses follow the same transition rules as their parent category."
+    },
+    {
+      "field": "StatusCode",
+      "label": "Status Category",
+      "required": false,
+      "readOnly": true,
+      "description": "Read-only system field that maps the Status value to a standard category. System-managed and cannot be set directly.",
+      "values": [
+        {
+          "value": "Draft",
+          "label": "Draft",
+          "active": true,
+          "defaultValue": true,
+          "description": "Maps to all custom and standard statuses in the Draft category."
+        },
+        {
+          "value": "Activated",
+          "label": "Activated",
+          "active": true,
+          "defaultValue": false,
+          "description": "Maps to all custom and standard statuses in the Activated category."
+        }
+      ],
+      "notes": "StatusCode provides a normalized view of the Order status, useful when custom status values have been added. Query by StatusCode for reliable filtering regardless of custom status configurations."
+    },
+    {
+      "field": "Type",
+      "label": "Order Type",
+      "required": false,
+      "defaultValue": null,
+      "restrictedPicklist": false,
+      "description": "Classification of the Order indicating its purpose or nature.",
+      "values": [
+        {
+          "value": "New",
+          "label": "New",
+          "active": true,
+          "defaultValue": false,
+          "description": "A new order for products or services not previously ordered by this customer."
+        },
+        {
+          "value": "Renewal",
+          "label": "Renewal",
+          "active": true,
+          "defaultValue": false,
+          "description": "A renewal of an existing order or subscription that is expiring or has expired."
+        },
+        {
+          "value": "Amendment",
+          "label": "Amendment",
+          "active": true,
+          "defaultValue": false,
+          "description": "A modification to an existing active order, such as adding, removing, or changing products or quantities."
+        }
+      ],
+      "notes": "These are standard default values. This is not a restricted picklist, so administrators can add custom values (e.g., 'Upsell', 'Cross-Sell', 'Cancellation'). The field is nullable -- orders do not require a Type."
+    }
+  ],
+  "validationNotes": [
+    "When sending picklist values via the API, the value must match exactly (case-sensitive) with an active picklist value.",
+    "Sending an inactive or nonexistent picklist value will result in an INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST error (for restricted picklists) or a warning (for unrestricted picklists with validation disabled).",
+    "The Status field has special lifecycle behavior: transitioning from Draft to Activated triggers system actions (setting ActivatedDate, ActivatedById) and enforces the OrderItem requirement.",
+    "Custom picklist values added by administrators will appear in the Salesforce describe call but may not be listed in this reference file. Always check the org's metadata for the definitive list of active values."
+  ]
+}

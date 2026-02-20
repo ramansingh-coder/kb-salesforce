@@ -1,0 +1,64 @@
+{
+  "_description": "Example Salesforce API payload for creating a new Order. Includes all required fields and common optional fields.",
+  "_endpoint": "POST /services/data/v62.0/sobjects/Order",
+  "_notes": [
+    "AccountId, EffectiveDate, Status, and Pricebook2Id are required.",
+    "Address fields are optional and may be inherited from the Account if omitted.",
+    "After creating the Order, add OrderItems before activating."
+  ],
+  "payload": {
+    "AccountId": "001Hn00001XyZAbCD",
+    "ContractId": "800Hn00000AbCdEFG",
+    "OpportunityId": "006Hn00001ABcDEFG",
+    "Pricebook2Id": "01s5e000001AbCdEF",
+    "EffectiveDate": "2026-03-01",
+    "EndDate": "2027-02-28",
+    "Status": "Draft",
+    "Type": "New",
+    "Name": "Acme Corp - Annual Enterprise License",
+    "Description": "Annual enterprise license order for 500 seats, including premium support and training credits.",
+    "PoNumber": "PO-2026-00456",
+    "PoDate": "2026-02-15",
+    "OrderReferenceNumber": "REF-2026-00789",
+    "BillingStreet": "123 Main Street, Suite 400",
+    "BillingCity": "San Francisco",
+    "BillingState": "CA",
+    "BillingPostalCode": "94105",
+    "BillingCountry": "US",
+    "ShippingStreet": "456 Oak Avenue, Building B",
+    "ShippingCity": "San Francisco",
+    "ShippingState": "CA",
+    "ShippingPostalCode": "94107",
+    "ShippingCountry": "US",
+    "BillToContactId": "003Hn00000AbCdEFG",
+    "ShipToContactId": "003Hn00000XyZAbCD",
+    "CustomerAuthorizedById": "003Hn00000QrStUVW",
+    "CustomerAuthorizedDate": "2026-02-18",
+    "CompanyAuthorizedById": "005Hn00000AbCdEFG",
+    "CompanyAuthorizedDate": "2026-02-19",
+    "OwnerId": "005Hn00000AbCdEFG"
+  },
+  "minimumPayload": {
+    "_description": "Minimum required fields only. Address fields will be inherited from the Account.",
+    "AccountId": "001Hn00001XyZAbCD",
+    "Pricebook2Id": "01s5e000001AbCdEF",
+    "EffectiveDate": "2026-03-01",
+    "Status": "Draft"
+  },
+  "reductionOrderPayload": {
+    "_description": "Example payload for creating a reduction order against an activated Order.",
+    "AccountId": "001Hn00001XyZAbCD",
+    "Pricebook2Id": "01s5e000001AbCdEF",
+    "OriginalOrderId": "801Hn00000AbCdEFG",
+    "EffectiveDate": "2026-06-01",
+    "Status": "Draft",
+    "IsReductionOrder": true,
+    "Type": "Amendment",
+    "Description": "Reduction of 50 seats from the original annual license order."
+  },
+  "expectedResponse": {
+    "id": "801Hn00000NewOrdr",
+    "success": true,
+    "errors": []
+  }
+}

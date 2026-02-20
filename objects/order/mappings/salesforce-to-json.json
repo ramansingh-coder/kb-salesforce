@@ -1,0 +1,261 @@
+{
+  "mappingName": "Salesforce Order to CDM Order",
+  "description": "Field mapping from the Salesforce Order object to the Common Data Model (CDM) Order schema. Used when reading Order records from Salesforce and transforming them to a canonical JSON representation.",
+  "sourceFormat": "Salesforce Order (PascalCase)",
+  "targetFormat": "CDM JSON (snake_case)",
+  "mappings": [
+    {
+      "source": "Id",
+      "target": "id",
+      "notes": "Always present. 18-character Salesforce ID."
+    },
+    {
+      "source": "OrderNumber",
+      "target": "order_number",
+      "notes": "Auto-generated. Always present."
+    },
+    {
+      "source": "Name",
+      "target": "order_name",
+      "notes": "May be null if not set."
+    },
+    {
+      "source": "AccountId",
+      "target": "account_id",
+      "notes": "Always present. Required field."
+    },
+    {
+      "source": "ContractId",
+      "target": "contract_id",
+      "notes": "May be null."
+    },
+    {
+      "source": "OpportunityId",
+      "target": "opportunity_id",
+      "notes": "May be null."
+    },
+    {
+      "source": "Pricebook2Id",
+      "target": "price_book_id",
+      "notes": "Always present. Required field."
+    },
+    {
+      "source": "OriginalOrderId",
+      "target": "original_order_id",
+      "notes": "Null for standard orders. Set for reduction orders."
+    },
+    {
+      "source": "EffectiveDate",
+      "target": "effective_date",
+      "notes": "Always present. Format: YYYY-MM-DD."
+    },
+    {
+      "source": "EndDate",
+      "target": "end_date",
+      "notes": "May be null. Format: YYYY-MM-DD."
+    },
+    {
+      "source": "Status",
+      "target": "status",
+      "notes": "Always present. Values: Draft, Activated (or custom values)."
+    },
+    {
+      "source": "StatusCode",
+      "target": "status_code",
+      "notes": "Always present. Standard category for the Status value."
+    },
+    {
+      "source": "Type",
+      "target": "order_type",
+      "notes": "May be null. Standard values: New, Renewal, Amendment."
+    },
+    {
+      "source": "Description",
+      "target": "description",
+      "notes": "May be null."
+    },
+    {
+      "source": "IsReductionOrder",
+      "target": "is_reduction_order",
+      "notes": "Always present. Boolean."
+    },
+    {
+      "source": "BillingStreet",
+      "target": "billing_address.street",
+      "notes": "Flatten into billing_address object. Null if not set."
+    },
+    {
+      "source": "BillingCity",
+      "target": "billing_address.city",
+      "notes": "Flatten into billing_address object. Null if not set."
+    },
+    {
+      "source": "BillingState",
+      "target": "billing_address.state",
+      "notes": "Flatten into billing_address object. Null if not set."
+    },
+    {
+      "source": "BillingPostalCode",
+      "target": "billing_address.postal_code",
+      "notes": "Flatten into billing_address object. Null if not set."
+    },
+    {
+      "source": "BillingCountry",
+      "target": "billing_address.country",
+      "notes": "Flatten into billing_address object. Null if not set."
+    },
+    {
+      "source": "BillingLatitude",
+      "target": "billing_address.latitude",
+      "notes": "Flatten into billing_address object. Null if not set."
+    },
+    {
+      "source": "BillingLongitude",
+      "target": "billing_address.longitude",
+      "notes": "Flatten into billing_address object. Null if not set."
+    },
+    {
+      "source": "ShippingStreet",
+      "target": "shipping_address.street",
+      "notes": "Flatten into shipping_address object. Null if not set."
+    },
+    {
+      "source": "ShippingCity",
+      "target": "shipping_address.city",
+      "notes": "Flatten into shipping_address object. Null if not set."
+    },
+    {
+      "source": "ShippingState",
+      "target": "shipping_address.state",
+      "notes": "Flatten into shipping_address object. Null if not set."
+    },
+    {
+      "source": "ShippingPostalCode",
+      "target": "shipping_address.postal_code",
+      "notes": "Flatten into shipping_address object. Null if not set."
+    },
+    {
+      "source": "ShippingCountry",
+      "target": "shipping_address.country",
+      "notes": "Flatten into shipping_address object. Null if not set."
+    },
+    {
+      "source": "ShippingLatitude",
+      "target": "shipping_address.latitude",
+      "notes": "Flatten into shipping_address object. Null if not set."
+    },
+    {
+      "source": "ShippingLongitude",
+      "target": "shipping_address.longitude",
+      "notes": "Flatten into shipping_address object. Null if not set."
+    },
+    {
+      "source": "BillToContactId",
+      "target": "bill_to_contact_id",
+      "notes": "May be null."
+    },
+    {
+      "source": "ShipToContactId",
+      "target": "ship_to_contact_id",
+      "notes": "May be null."
+    },
+    {
+      "source": "PoNumber",
+      "target": "po_number",
+      "notes": "May be null."
+    },
+    {
+      "source": "PoDate",
+      "target": "po_date",
+      "notes": "May be null. Format: YYYY-MM-DD."
+    },
+    {
+      "source": "OrderReferenceNumber",
+      "target": "order_reference_number",
+      "notes": "May be null."
+    },
+    {
+      "source": "CustomerAuthorizedById",
+      "target": "customer_authorized_by_id",
+      "notes": "May be null."
+    },
+    {
+      "source": "CustomerAuthorizedDate",
+      "target": "customer_authorized_date",
+      "notes": "May be null. Format: YYYY-MM-DD."
+    },
+    {
+      "source": "CompanyAuthorizedById",
+      "target": "company_authorized_by_id",
+      "notes": "May be null."
+    },
+    {
+      "source": "CompanyAuthorizedDate",
+      "target": "company_authorized_date",
+      "notes": "May be null. Format: YYYY-MM-DD."
+    },
+    {
+      "source": "ActivatedDate",
+      "target": "activated_date",
+      "notes": "Null if Order is in Draft. ISO 8601 datetime format."
+    },
+    {
+      "source": "ActivatedById",
+      "target": "activated_by_id",
+      "notes": "Null if Order is in Draft."
+    },
+    {
+      "source": "TotalAmount",
+      "target": "total_amount",
+      "notes": "Null if no OrderItems exist. Computed value."
+    },
+    {
+      "source": "OwnerId",
+      "target": "owner_id",
+      "notes": "Always present."
+    },
+    {
+      "source": "CreatedDate",
+      "target": "created_at",
+      "notes": "Always present. ISO 8601 datetime format."
+    },
+    {
+      "source": "LastModifiedDate",
+      "target": "updated_at",
+      "notes": "Always present. ISO 8601 datetime format."
+    }
+  ],
+  "unmappedSourceFields": [
+    {
+      "field": "CreatedById",
+      "reason": "Audit field not included in CDM. Available via Salesforce API if needed."
+    },
+    {
+      "field": "LastModifiedById",
+      "reason": "Audit field not included in CDM. Available via Salesforce API if needed."
+    },
+    {
+      "field": "SystemModstamp",
+      "reason": "System field used for replication. Not needed in CDM."
+    },
+    {
+      "field": "IsDeleted",
+      "reason": "Recycle Bin flag. Filter at query level rather than mapping."
+    },
+    {
+      "field": "LastViewedDate",
+      "reason": "User-specific view tracking. Not relevant for data interchange."
+    },
+    {
+      "field": "LastReferencedDate",
+      "reason": "User-specific reference tracking. Not relevant for data interchange."
+    }
+  ],
+  "transformationNotes": [
+    "Billing address fields (BillingStreet, BillingCity, BillingState, BillingPostalCode, BillingCountry, BillingLatitude, BillingLongitude) must be composed into a single billing_address object. If all billing fields are null, set billing_address to null.",
+    "Shipping address fields (ShippingStreet, ShippingCity, ShippingState, ShippingPostalCode, ShippingCountry, ShippingLatitude, ShippingLongitude) must be composed into a single shipping_address object. If all shipping fields are null, set shipping_address to null.",
+    "Date fields (EffectiveDate, EndDate, PoDate, CustomerAuthorizedDate, CompanyAuthorizedDate) are date-only in Salesforce (YYYY-MM-DD) and should remain date-only in CDM.",
+    "Datetime fields (ActivatedDate, CreatedDate, LastModifiedDate) are in ISO 8601 format with timezone from Salesforce and should be preserved as-is.",
+    "TotalAmount may be null even on Activated orders if all OrderItems have been deleted (edge case)."
+  ]
+}
