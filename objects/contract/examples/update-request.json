@@ -1,0 +1,43 @@
+{
+  "_comment": "PATCH /services/data/v62.0/sobjects/Contract/8008B000001a2bCDEF - Update an existing Contract. Only include fields to be modified.",
+  "_endpoint": "PATCH /services/data/v62.0/sobjects/Contract/{Id}",
+  "_notes": [
+    "Only include fields that need to be updated.",
+    "AccountId cannot be changed after creation.",
+    "If the contract is Activated, most fields are locked. Only OwnerId, OwnerExpirationNotice, Description, SpecialTerms, and Pricebook2Id can be modified.",
+    "Read-only fields (Id, ContractNumber, EndDate, ActivatedById, ActivatedDate, StatusCode, CreatedDate, CreatedById, etc.) must not be included.",
+    "To activate a Draft contract, set Status to 'Activated'."
+  ],
+  "request_draft_contract_update": {
+    "_comment": "Updating a contract in Draft status - most fields are editable.",
+    "StartDate": "2025-08-01",
+    "ContractTerm": 24,
+    "OwnerExpirationNotice": "90",
+    "BillingStreet": "100 Updated Blvd, Suite 500",
+    "BillingCity": "Los Angeles",
+    "BillingState": "CA",
+    "BillingPostalCode": "90001",
+    "BillingCountry": "United States",
+    "CompanySignedId": "0058B000000tUvWXYZ",
+    "CompanySignedDate": "2025-07-15",
+    "CustomerSignedTitle": "Director of Procurement",
+    "CustomerSignedDate": "2025-07-18",
+    "SpecialTerms": "Updated terms: Net 45 payment. 60-day cancellation notice required.",
+    "Description": "Updated description with revised scope of services."
+  },
+  "request_activate_contract": {
+    "_comment": "Activating a Draft contract. ActivatedById and ActivatedDate will be auto-set.",
+    "Status": "Activated"
+  },
+  "request_activated_contract_update": {
+    "_comment": "Updating an Activated contract - only specific fields are editable.",
+    "OwnerId": "0058B000000nEwFGHI",
+    "OwnerExpirationNotice": "45",
+    "Description": "Amended description: Added integration module to contract scope effective Q3 2025.",
+    "SpecialTerms": "Original terms plus amendment: Integration module added at no additional cost for first 6 months.",
+    "Pricebook2Id": "01s8B000003pQrSTUV"
+  },
+  "response": {
+    "_comment": "Successful PATCH returns HTTP 204 No Content with an empty body."
+  }
+}

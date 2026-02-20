@@ -1,0 +1,42 @@
+{
+  "_comment": "POST /services/data/v62.0/sobjects/Contract - Create a new Contract. AccountId is required. Status defaults to Draft if omitted.",
+  "_endpoint": "POST /services/data/v62.0/sobjects/Contract",
+  "_notes": [
+    "AccountId is the only required field for contract creation.",
+    "Status defaults to 'Draft' if not specified.",
+    "ContractNumber is auto-generated and should not be included.",
+    "EndDate is calculated from StartDate + ContractTerm and should not be included.",
+    "ActivatedById and ActivatedDate are system-set and should not be included.",
+    "Billing and shipping addresses may be inherited from the Account if not provided."
+  ],
+  "request": {
+    "AccountId": "0018B000003xYzAABC",
+    "StartDate": "2025-07-01",
+    "ContractTerm": 36,
+    "OwnerId": "0058B000000gHiJKLM",
+    "OwnerExpirationNotice": "60",
+    "BillingStreet": "789 Enterprise Ave, Floor 12",
+    "BillingCity": "New York",
+    "BillingState": "NY",
+    "BillingPostalCode": "10001",
+    "BillingCountry": "United States",
+    "ShippingStreet": "321 Distribution Center Pkwy",
+    "ShippingCity": "Newark",
+    "ShippingState": "NJ",
+    "ShippingPostalCode": "07102",
+    "ShippingCountry": "United States",
+    "CompanySignedId": "0058B000000rStUVWX",
+    "CompanySignedDate": "2025-06-25",
+    "CustomerSignedId": "0038B000002kLmNOPQ",
+    "CustomerSignedTitle": "Chief Technology Officer",
+    "CustomerSignedDate": "2025-06-28",
+    "SpecialTerms": "Annual payment due within 45 days of invoice. Includes dedicated account manager. Service level agreement: 99.9% uptime guarantee.",
+    "Description": "Multi-year platform license agreement for GlobalTech Inc. Covers enterprise platform access, API integrations, and premium support tier.",
+    "Pricebook2Id": "01s8B000002nOpQRST"
+  },
+  "response": {
+    "id": "8008B000001b3cDEFG",
+    "success": true,
+    "errors": []
+  }
+}

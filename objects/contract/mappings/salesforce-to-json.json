@@ -1,0 +1,224 @@
+{
+  "description": "Field mapping from Salesforce Contract object fields to Common Data Model (CDM) JSON format.",
+  "object": "Contract",
+  "direction": "Salesforce -> CDM",
+  "mappings": [
+    {
+      "source": "Id",
+      "target": "id",
+      "type": "string",
+      "notes": "Direct mapping. 18-character Salesforce ID."
+    },
+    {
+      "source": "AccountId",
+      "target": "account_id",
+      "type": "string",
+      "notes": "Direct mapping. 18-character Salesforce Account ID."
+    },
+    {
+      "source": "ContractNumber",
+      "target": "contract_number",
+      "type": "string",
+      "notes": "Direct mapping. Auto-generated contract number."
+    },
+    {
+      "source": "StatusCode",
+      "target": "status",
+      "type": "string",
+      "notes": "Map from StatusCode (not Status) to capture all states including Terminated and Expired."
+    },
+    {
+      "source": "StartDate",
+      "target": "start_date",
+      "type": "date",
+      "format": "YYYY-MM-DD",
+      "notes": "Direct mapping. Null if not set."
+    },
+    {
+      "source": "EndDate",
+      "target": "end_date",
+      "type": "date",
+      "format": "YYYY-MM-DD",
+      "notes": "Direct mapping. Calculated field. Null if StartDate or ContractTerm not set."
+    },
+    {
+      "source": "ContractTerm",
+      "target": "contract_term_months",
+      "type": "integer",
+      "notes": "Direct mapping. Value represents months."
+    },
+    {
+      "source": "BillingStreet",
+      "target": "billing_address.street",
+      "type": "string",
+      "notes": "Nested into billing_address object."
+    },
+    {
+      "source": "BillingCity",
+      "target": "billing_address.city",
+      "type": "string",
+      "notes": "Nested into billing_address object."
+    },
+    {
+      "source": "BillingState",
+      "target": "billing_address.state",
+      "type": "string",
+      "notes": "Nested into billing_address object."
+    },
+    {
+      "source": "BillingPostalCode",
+      "target": "billing_address.postal_code",
+      "type": "string",
+      "notes": "Nested into billing_address object."
+    },
+    {
+      "source": "BillingCountry",
+      "target": "billing_address.country",
+      "type": "string",
+      "notes": "Nested into billing_address object."
+    },
+    {
+      "source": "BillingLatitude",
+      "target": "billing_address.latitude",
+      "type": "double",
+      "notes": "Nested into billing_address object."
+    },
+    {
+      "source": "BillingLongitude",
+      "target": "billing_address.longitude",
+      "type": "double",
+      "notes": "Nested into billing_address object."
+    },
+    {
+      "source": "ShippingStreet",
+      "target": "shipping_address.street",
+      "type": "string",
+      "notes": "Nested into shipping_address object."
+    },
+    {
+      "source": "ShippingCity",
+      "target": "shipping_address.city",
+      "type": "string",
+      "notes": "Nested into shipping_address object."
+    },
+    {
+      "source": "ShippingState",
+      "target": "shipping_address.state",
+      "type": "string",
+      "notes": "Nested into shipping_address object."
+    },
+    {
+      "source": "ShippingPostalCode",
+      "target": "shipping_address.postal_code",
+      "type": "string",
+      "notes": "Nested into shipping_address object."
+    },
+    {
+      "source": "ShippingCountry",
+      "target": "shipping_address.country",
+      "type": "string",
+      "notes": "Nested into shipping_address object."
+    },
+    {
+      "source": "ShippingLatitude",
+      "target": "shipping_address.latitude",
+      "type": "double",
+      "notes": "Nested into shipping_address object."
+    },
+    {
+      "source": "ShippingLongitude",
+      "target": "shipping_address.longitude",
+      "type": "double",
+      "notes": "Nested into shipping_address object."
+    },
+    {
+      "source": "CompanySignedId",
+      "target": "company_signer_id",
+      "type": "string",
+      "notes": "User ID reference. Null if not set."
+    },
+    {
+      "source": "CompanySignedDate",
+      "target": "company_signed_date",
+      "type": "date",
+      "format": "YYYY-MM-DD",
+      "notes": "Direct mapping. Null if not set."
+    },
+    {
+      "source": "CustomerSignedId",
+      "target": "customer_signer_id",
+      "type": "string",
+      "notes": "Contact ID reference. Null if not set."
+    },
+    {
+      "source": "CustomerSignedTitle",
+      "target": "customer_signer_title",
+      "type": "string",
+      "notes": "Direct mapping. Null if not set."
+    },
+    {
+      "source": "CustomerSignedDate",
+      "target": "customer_signed_date",
+      "type": "date",
+      "format": "YYYY-MM-DD",
+      "notes": "Direct mapping. Null if not set."
+    },
+    {
+      "source": "SpecialTerms",
+      "target": "special_terms",
+      "type": "string",
+      "notes": "Direct mapping. Null if not set."
+    },
+    {
+      "source": "Description",
+      "target": "description",
+      "type": "string",
+      "notes": "Direct mapping. Null if not set."
+    },
+    {
+      "source": "ActivatedById",
+      "target": "activated_by_id",
+      "type": "string",
+      "notes": "User ID reference. Null until contract is activated."
+    },
+    {
+      "source": "ActivatedDate",
+      "target": "activated_date",
+      "type": "datetime",
+      "format": "YYYY-MM-DDTHH:mm:ss.SSSZ",
+      "notes": "ISO 8601 datetime. Null until contract is activated."
+    },
+    {
+      "source": "OwnerExpirationNotice",
+      "target": "owner_expiration_notice_days",
+      "type": "integer",
+      "notes": "Convert string picklist value to integer (e.g., \"30\" -> 30). Null if not set."
+    },
+    {
+      "source": "Pricebook2Id",
+      "target": "price_book_id",
+      "type": "string",
+      "notes": "Pricebook2 ID reference. Null if not set."
+    },
+    {
+      "source": "OwnerId",
+      "target": "owner_id",
+      "type": "string",
+      "notes": "User ID reference."
+    },
+    {
+      "source": "CreatedDate",
+      "target": "created_at",
+      "type": "datetime",
+      "format": "YYYY-MM-DDTHH:mm:ss.SSSZ",
+      "notes": "ISO 8601 datetime."
+    },
+    {
+      "source": "LastModifiedDate",
+      "target": "updated_at",
+      "type": "datetime",
+      "format": "YYYY-MM-DDTHH:mm:ss.SSSZ",
+      "notes": "ISO 8601 datetime."
+    }
+  ]
+}

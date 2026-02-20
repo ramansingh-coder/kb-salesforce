@@ -1,0 +1,142 @@
+{
+  "object": "Contract",
+  "description": "Required field definitions and default value behaviors for the Salesforce Contract object.",
+  "required_fields": [
+    {
+      "field": "AccountId",
+      "label": "Account ID",
+      "type": "reference",
+      "required_on_create": true,
+      "required_on_update": false,
+      "updateable": false,
+      "notes": "Must reference a valid, existing Account record. Cannot be changed after creation. This is the only strictly required field for contract creation."
+    }
+  ],
+  "auto_defaulted_fields": [
+    {
+      "field": "Status",
+      "label": "Status",
+      "type": "picklist",
+      "default_value": "Draft",
+      "required_on_create": false,
+      "required_on_update": false,
+      "notes": "Automatically defaults to 'Draft' if not specified on create. Valid create values: Draft, InApproval, Activated."
+    },
+    {
+      "field": "OwnerId",
+      "label": "Owner ID",
+      "type": "reference",
+      "default_value": "Current user ID",
+      "required_on_create": false,
+      "required_on_update": false,
+      "notes": "Defaults to the ID of the user creating the record if not explicitly provided."
+    },
+    {
+      "field": "ContractNumber",
+      "label": "Contract Number",
+      "type": "string",
+      "default_value": "Auto-generated",
+      "required_on_create": false,
+      "required_on_update": false,
+      "notes": "System-generated auto-number. Cannot be set or modified via the API."
+    },
+    {
+      "field": "IsDeleted",
+      "label": "Deleted",
+      "type": "boolean",
+      "default_value": false,
+      "required_on_create": false,
+      "required_on_update": false,
+      "notes": "System-managed. Defaults to false on creation."
+    },
+    {
+      "field": "StatusCode",
+      "label": "Status Category",
+      "type": "picklist",
+      "default_value": "Draft",
+      "required_on_create": false,
+      "required_on_update": false,
+      "notes": "System-managed read-only field. Mirrors Status on creation, but includes additional terminal states (Terminated, Expired)."
+    }
+  ],
+  "system_generated_fields": [
+    {
+      "field": "Id",
+      "label": "Contract ID",
+      "notes": "Generated on record creation. 18-character Salesforce ID."
+    },
+    {
+      "field": "ContractNumber",
+      "label": "Contract Number",
+      "notes": "Auto-number generated on record creation."
+    },
+    {
+      "field": "EndDate",
+      "label": "Contract End Date",
+      "notes": "Calculated from StartDate + ContractTerm. Null if either input is null."
+    },
+    {
+      "field": "ActivatedById",
+      "label": "Activated By ID",
+      "notes": "Set when Status changes to Activated. Null until activation."
+    },
+    {
+      "field": "ActivatedDate",
+      "label": "Activated Date",
+      "notes": "Set when Status changes to Activated. Null until activation."
+    },
+    {
+      "field": "CreatedDate",
+      "label": "Created Date",
+      "notes": "Timestamp of record creation."
+    },
+    {
+      "field": "CreatedById",
+      "label": "Created By ID",
+      "notes": "User who created the record."
+    },
+    {
+      "field": "LastModifiedDate",
+      "label": "Last Modified Date",
+      "notes": "Timestamp of last modification."
+    },
+    {
+      "field": "LastModifiedById",
+      "label": "Last Modified By ID",
+      "notes": "User who last modified the record."
+    },
+    {
+      "field": "SystemModstamp",
+      "label": "System Modstamp",
+      "notes": "Timestamp of last system modification."
+    }
+  ],
+  "conditionally_required_fields": [
+    {
+      "field": "StartDate",
+      "label": "Contract Start Date",
+      "condition": "Required for EndDate calculation. Must be set along with ContractTerm for EndDate to be populated.",
+      "strictly_required": false,
+      "notes": "Not enforced as required at the database level, but practically necessary for most contract use cases."
+    },
+    {
+      "field": "ContractTerm",
+      "label": "Contract Term (months)",
+      "condition": "Required for EndDate calculation. Must be set along with StartDate for EndDate to be populated.",
+      "strictly_required": false,
+      "notes": "Not enforced as required at the database level, but practically necessary for most contract use cases."
+    }
+  ],
+  "validation_summary": {
+    "minimum_create_payload": {
+      "AccountId": "0018B000003xYzAABC"
+    },
+    "recommended_create_payload": {
+      "AccountId": "0018B000003xYzAABC",
+      "StartDate": "2025-07-01",
+      "ContractTerm": 12,
+      "OwnerId": "0058B000000gHiJKLM",
+      "OwnerExpirationNotice": "30"
+    }
+  }
+}

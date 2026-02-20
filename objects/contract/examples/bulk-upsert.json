@@ -1,0 +1,64 @@
+{
+  "_comment": "Bulk API 2.0 - Contract upsert job. Uses an external ID field or Salesforce Id for matching.",
+  "_endpoint": "POST /services/data/v62.0/jobs/ingest",
+  "_notes": [
+    "Bulk API 2.0 uses a two-step process: (1) create the job, (2) upload CSV data.",
+    "For upsert operations, specify an externalIdFieldName for matching.",
+    "If using Salesforce Id for matching, set externalIdFieldName to 'Id'.",
+    "AccountId is required for new records (inserts).",
+    "Calculated fields (EndDate, ContractNumber) must be excluded from the CSV.",
+    "System fields (ActivatedById, ActivatedDate, CreatedDate, etc.) must be excluded.",
+    "Address fields must be flat (not nested) in CSV format."
+  ],
+  "job_creation_request": {
+    "object": "Contract",
+    "operation": "upsert",
+    "externalIdFieldName": "Id",
+    "contentType": "CSV",
+    "lineEnding": "LF",
+    "columnDelimiter": "COMMA"
+  },
+  "job_creation_response": {
+    "id": "7508B000001cDeFGHI",
+    "operation": "upsert",
+    "object": "Contract",
+    "createdById": "0058B000000gHiJKLM",
+    "createdDate": "2025-07-01T10:00:00.000+0000",
+    "systemModstamp": "2025-07-01T10:00:00.000+0000",
+    "state": "Open",
+    "externalIdFieldName": "Id",
+    "concurrencyMode": "Parallel",
+    "contentType": "CSV",
+    "apiVersion": 62.0,
+    "contentUrl": "services/data/v62.0/jobs/ingest/7508B000001cDeFGHI/batches",
+    "lineEnding": "LF",
+    "columnDelimiter": "COMMA"
+  },
+  "csv_upload_endpoint": "PUT /services/data/v62.0/jobs/ingest/{jobId}/batches",
+  "csv_content_type": "text/csv",
+  "csv_data_example": "Id,AccountId,StartDate,ContractTerm,Status,OwnerId,OwnerExpirationNotice,BillingStreet,BillingCity,BillingState,BillingPostalCode,BillingCountry,ShippingStreet,ShippingCity,ShippingState,ShippingPostalCode,ShippingCountry,CompanySignedId,CompanySignedDate,CustomerSignedId,CustomerSignedTitle,CustomerSignedDate,SpecialTerms,Description,Pricebook2Id\n8008B000001a2bCDEF,0018B000003xYzAABC,2025-01-01,24,Activated,0058B000000gHiJKLM,30,\"123 Main Street, Suite 400\",San Francisco,CA,94105,United States,\"456 Warehouse Blvd, Dock 7\",Oakland,CA,94607,United States,0058B000000rStUVWX,2024-12-20,0038B000002kLmNOPQ,VP of Operations,2024-12-22,Net 30 payment terms,Enterprise license agreement,01s8B000002nOpQRST\n,0018B000004yAbBCDE,2025-07-01,12,Draft,0058B000000gHiJKLM,60,789 Commerce Dr,Chicago,IL,60601,United States,789 Commerce Dr,Chicago,IL,60601,United States,0058B000000rStUVWX,2025-06-15,0038B000003mNoOPQR,CEO,2025-06-18,Standard terms apply,New annual service contract,01s8B000002nOpQRST\n,0018B000005zCcCDEF,2025-08-01,36,,0058B000000nEwFGHI,90,\"100 Tech Park, Bldg A\",Austin,TX,78701,United States,200 Logistics Way,Houston,TX,77001,United States,,,0038B000004nPpPQRS,Director of IT,2025-07-20,\"Custom SLA: 99.95% uptime, 4-hour response\",Multi-year infrastructure contract,",
+  "csv_data_notes": [
+    "Row 1: Update existing contract (Id provided).",
+    "Row 2: Insert new contract (Id empty, AccountId provided).",
+    "Row 3: Insert new contract with minimal fields (Status will default to Draft).",
+    "Fields with commas must be enclosed in double quotes.",
+    "Empty fields are treated as null (will not clear existing values on update unless explicitly handled).",
+    "EndDate and ContractNumber columns are intentionally excluded (calculated/auto-generated)."
+  ],
+  "close_job_request": {
+    "_endpoint": "PATCH /services/data/v62.0/jobs/ingest/{jobId}",
+    "state": "UploadComplete"
+  },
+  "job_status_response": {
+    "id": "7508B000001cDeFGHI",
+    "operation": "upsert",
+    "object": "Contract",
+    "state": "JobComplete",
+    "numberRecordsProcessed": 3,
+    "numberRecordsFailed": 0,
+    "totalProcessingTime": 1250,
+    "apiActiveProcessingTime": 800,
+    "apexProcessingTime": 200,
+    "retries": 0
+  }
+}

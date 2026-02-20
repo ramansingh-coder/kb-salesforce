@@ -1,0 +1,151 @@
+{
+  "object": "Contract",
+  "description": "Picklist field definitions and valid values for the Salesforce Contract object.",
+  "picklist_fields": [
+    {
+      "field": "Status",
+      "label": "Status",
+      "restricted": true,
+      "dependent": false,
+      "createable": true,
+      "updateable": true,
+      "default_value": "Draft",
+      "description": "Writeable status field controlling the contract lifecycle. Only these values can be set via API.",
+      "values": [
+        {
+          "value": "Draft",
+          "label": "Draft",
+          "active": true,
+          "default": true,
+          "description": "Initial state. Contract is being prepared. All editable fields can be modified.",
+          "valid_transitions_to": ["InApproval", "Activated"]
+        },
+        {
+          "value": "InApproval",
+          "label": "In Approval Process",
+          "active": true,
+          "default": false,
+          "description": "Contract has been submitted to an approval process. Typically set by the approval process, not manually.",
+          "valid_transitions_to": ["Draft", "Activated"]
+        },
+        {
+          "value": "Activated",
+          "label": "Activated",
+          "active": true,
+          "default": false,
+          "description": "Contract is active. Most fields become read-only. Triggers ActivatedById and ActivatedDate auto-population.",
+          "valid_transitions_to": []
+        }
+      ]
+    },
+    {
+      "field": "StatusCode",
+      "label": "Status Category",
+      "restricted": true,
+      "dependent": false,
+      "createable": false,
+      "updateable": false,
+      "default_value": "Draft",
+      "description": "Read-only system field. Mirrors Status but includes additional terminal states managed by the system.",
+      "values": [
+        {
+          "value": "Draft",
+          "label": "Draft",
+          "active": true,
+          "default": true,
+          "description": "Contract is in draft state. Mirrors Status = Draft."
+        },
+        {
+          "value": "InApproval",
+          "label": "In Approval Process",
+          "active": true,
+          "default": false,
+          "description": "Contract is pending approval. Mirrors Status = InApproval."
+        },
+        {
+          "value": "Activated",
+          "label": "Activated",
+          "active": true,
+          "default": false,
+          "description": "Contract is active. Mirrors Status = Activated."
+        },
+        {
+          "value": "Terminated",
+          "label": "Terminated",
+          "active": true,
+          "default": false,
+          "description": "Contract has been manually terminated before its end date. System-managed transition from Activated state."
+        },
+        {
+          "value": "Expired",
+          "label": "Expired",
+          "active": true,
+          "default": false,
+          "description": "Contract has passed its EndDate and expired naturally. Automatic system transition when current date > EndDate."
+        }
+      ]
+    },
+    {
+      "field": "OwnerExpirationNotice",
+      "label": "Owner Expiration Notice",
+      "restricted": true,
+      "dependent": false,
+      "createable": true,
+      "updateable": true,
+      "default_value": null,
+      "description": "Number of days before contract end date to send an expiration notification to the contract owner. Optional field.",
+      "values": [
+        {
+          "value": "15",
+          "label": "15 Days",
+          "active": true,
+          "default": false,
+          "description": "Notify owner 15 days before EndDate."
+        },
+        {
+          "value": "30",
+          "label": "30 Days",
+          "active": true,
+          "default": false,
+          "description": "Notify owner 30 days before EndDate."
+        },
+        {
+          "value": "45",
+          "label": "45 Days",
+          "active": true,
+          "default": false,
+          "description": "Notify owner 45 days before EndDate."
+        },
+        {
+          "value": "60",
+          "label": "60 Days",
+          "active": true,
+          "default": false,
+          "description": "Notify owner 60 days before EndDate."
+        },
+        {
+          "value": "90",
+          "label": "90 Days",
+          "active": true,
+          "default": false,
+          "description": "Notify owner 90 days before EndDate."
+        },
+        {
+          "value": "120",
+          "label": "120 Days",
+          "active": true,
+          "default": false,
+          "description": "Notify owner 120 days before EndDate."
+        }
+      ]
+    }
+  ],
+  "validation_notes": [
+    "Status field values are restricted -- only the defined picklist values are accepted by the API.",
+    "StatusCode is read-only and cannot be set via create or update operations.",
+    "OwnerExpirationNotice values are strings representing days (not integers). Type conversion may be needed when mapping from/to the CDM.",
+    "Custom picklist values can be added to Status and OwnerExpirationNotice by Salesforce administrators, so integrations should handle unexpected values gracefully.",
+    "Setting Status to an invalid value returns INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST error.",
+    "Approval-related status transitions (Draft <-> InApproval) may require an active approval process to be configured."
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Contract",
+  "description": "Common Data Model representation of a Salesforce Contract object. Uses snake_case naming conventions and normalized data types for cross-platform compatibility.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the Contract record.",
+      "maxLength": 18,
+      "examples": ["8008B000001a2bCDEF"]
+    },
+    "account_id": {
+      "type": "string",
+      "description": "Identifier of the associated Account. Required for contract creation.",
+      "maxLength": 18,
+      "examples": ["0018B000001x2yZABC"]
+    },
+    "contract_number": {
+      "type": "string",
+      "description": "Auto-generated unique contract number. Read-only.",
+      "maxLength": 10,
+      "examples": ["00000123"]
+    },
+    "status": {
+      "type": "string",
+      "description": "Current status of the Contract.",
+      "enum": ["Draft", "InApproval", "Activated", "Terminated", "Expired"],
+      "examples": ["Draft"]
+    },
+    "start_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Contract start date in ISO 8601 format (YYYY-MM-DD).",
+      "examples": ["2025-01-01"]
+    },
+    "end_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Auto-calculated contract end date. Derived from start_date + contract_term_months. Read-only.",
+      "examples": ["2026-12-31"]
+    },
+    "contract_term_months": {
+      "type": ["integer", "null"],
+      "description": "Duration of the contract in months. Must be a positive integer.",
+      "minimum": 1,
+      "examples": [24]
+    },
+    "billing_address": {
+      "type": ["object", "null"],
+      "description": "Billing address for the contract. May be inherited from the associated Account.",
+      "properties": {
+        "street": {
+          "type": ["string", "null"],
+          "description": "Street address for billing.",
+          "maxLength": 255,
+          "examples": ["123 Main Street, Suite 400"]
+        },
+        "city": {
+          "type": ["string", "null"],
+          "description": "City for billing address.",
+          "maxLength": 40,
+          "examples": ["San Francisco"]
+        },
+        "state": {
+          "type": ["string", "null"],
+          "description": "State or province for billing address.",
+          "maxLength": 80,
+          "examples": ["CA"]
+        },
+        "postal_code": {
+          "type": ["string", "null"],
+          "description": "Zip or postal code for billing address.",
+          "maxLength": 20,
+          "examples": ["94105"]
+        },
+        "country": {
+          "type": ["string", "null"],
+          "description": "Country for billing address.",
+          "maxLength": 80,
+          "examples": ["United States"]
+        },
+        "latitude": {
+          "type": ["number", "null"],
+          "description": "Latitude coordinate for billing address geolocation.",
+          "minimum": -90,
+          "maximum": 90,
+          "examples": [37.7749]
+        },
+        "longitude": {
+          "type": ["number", "null"],
+          "description": "Longitude coordinate for billing address geolocation.",
+          "minimum": -180,
+          "maximum": 180,
+          "examples": [-122.4194]
+        }
+      },
+      "additionalProperties": false
+    },
+    "shipping_address": {
+      "type": ["object", "null"],
+      "description": "Shipping address for the contract. May be inherited from the associated Account.",
+      "properties": {
+        "street": {
+          "type": ["string", "null"],
+          "description": "Street address for shipping.",
+          "maxLength": 255,
+          "examples": ["456 Warehouse Blvd"]
+        },
+        "city": {
+          "type": ["string", "null"],
+          "description": "City for shipping address.",
+          "maxLength": 40,
+          "examples": ["Oakland"]
+        },
+        "state": {
+          "type": ["string", "null"],
+          "description": "State or province for shipping address.",
+          "maxLength": 80,
+          "examples": ["CA"]
+        },
+        "postal_code": {
+          "type": ["string", "null"],
+          "description": "Zip or postal code for shipping address.",
+          "maxLength": 20,
+          "examples": ["94607"]
+        },
+        "country": {
+          "type": ["string", "null"],
+          "description": "Country for shipping address.",
+          "maxLength": 80,
+          "examples": ["United States"]
+        },
+        "latitude": {
+          "type": ["number", "null"],
+          "description": "Latitude coordinate for shipping address geolocation.",
+          "minimum": -90,
+          "maximum": 90,
+          "examples": [37.8044]
+        },
+        "longitude": {
+          "type": ["number", "null"],
+          "description": "Longitude coordinate for shipping address geolocation.",
+          "minimum": -180,
+          "maximum": 180,
+          "examples": [-122.2712]
+        }
+      },
+      "additionalProperties": false
+    },
+    "company_signer_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the User who signed the contract on behalf of the company.",
+      "maxLength": 18,
+      "examples": ["0058B000000gHiJKLM"]
+    },
+    "company_signed_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date on which the company representative signed the contract (YYYY-MM-DD).",
+      "examples": ["2025-01-10"]
+    },
+    "customer_signer_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the Contact who signed the contract on behalf of the customer.",
+      "maxLength": 18,
+      "examples": ["0038B000002kLmNOPQ"]
+    },
+    "customer_signer_title": {
+      "type": ["string", "null"],
+      "description": "Title of the customer representative who signed the contract.",
+      "maxLength": 40,
+      "examples": ["VP of Operations"]
+    },
+    "customer_signed_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date on which the customer representative signed the contract (YYYY-MM-DD).",
+      "examples": ["2025-01-12"]
+    },
+    "special_terms": {
+      "type": ["string", "null"],
+      "description": "Special terms or conditions that apply to this contract.",
+      "maxLength": 4000,
+      "examples": ["Net 30 payment terms. Early termination requires 90-day written notice."]
+    },
+    "description": {
+      "type": ["string", "null"],
+      "description": "Free-text description or notes about the contract.",
+      "maxLength": 32000,
+      "examples": ["Enterprise software license agreement for Acme Corp covering all product modules."]
+    },
+    "activated_by_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the User who activated the contract. System-set on activation. Read-only.",
+      "maxLength": 18,
+      "examples": ["0058B000000gHiJKLM"]
+    },
+    "activated_date": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Date and time when the contract was activated. System-set on activation. Read-only.",
+      "examples": ["2025-01-15T14:30:00.000Z"]
+    },
+    "owner_expiration_notice_days": {
+      "type": ["integer", "null"],
+      "description": "Number of days before contract end date to notify the owner of upcoming expiration.",
+      "enum": [null, 15, 30, 45, 60, 90, 120],
+      "examples": [30]
+    },
+    "price_book_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the Price Book associated with this contract.",
+      "maxLength": 18,
+      "examples": ["01s8B000002nOpQRST"]
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "Identifier of the User who owns this contract.",
+      "maxLength": 18,
+      "examples": ["0058B000000gHiJKLM"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of when the Contract record was created. Read-only.",
+      "examples": ["2025-01-01T09:00:00.000Z"]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of when the Contract record was last modified. Read-only.",
+      "examples": ["2025-06-15T16:45:00.000Z"]
+    }
+  },
+  "required": ["id", "account_id", "status", "owner_id", "created_at", "updated_at"],
+  "additionalProperties": false
+}
