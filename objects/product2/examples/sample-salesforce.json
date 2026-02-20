@@ -1,0 +1,118 @@
+{
+  "description": "Sample Salesforce Product2 record as returned by the REST API. Represents a fully populated product with all standard fields.",
+  "record": {
+    "attributes": {
+      "type": "Product2",
+      "url": "/services/data/v59.0/sobjects/Product2/01t5g00000BcQfPAAV"
+    },
+    "Id": "01t5g00000BcQfPAAV",
+    "Name": "Enterprise Analytics Platform",
+    "ProductCode": "EAP-2024",
+    "Description": "Cloud-based analytics platform with real-time dashboards, predictive modeling, and AI-powered insights. Supports up to 500 concurrent users with role-based access controls.",
+    "IsActive": true,
+    "Family": "Software",
+    "ExternalDataSourceId": null,
+    "ExternalId": "ERP-PROD-00452",
+    "DisplayUrl": null,
+    "QuantityUnitOfMeasure": "Each",
+    "StockKeepingUnit": "SKU-EAP-2024-ENT",
+    "IsDeleted": false,
+    "IsArchived": false,
+    "CreatedDate": "2024-03-15T10:30:00.000+0000",
+    "CreatedById": "0055g00000A1b2CAAR",
+    "LastModifiedDate": "2024-06-20T14:45:00.000+0000",
+    "LastModifiedById": "0055g00000A1b2CAAR",
+    "SystemModstamp": "2024-06-20T14:45:00.000+0000",
+    "LastViewedDate": "2024-07-10T09:15:00.000+0000",
+    "LastReferencedDate": "2024-07-10T09:15:00.000+0000"
+  },
+  "additionalExamples": [
+    {
+      "description": "Hardware product with SKU and unit of measure",
+      "record": {
+        "attributes": {
+          "type": "Product2",
+          "url": "/services/data/v59.0/sobjects/Product2/01t5g00000DdRgQAAV"
+        },
+        "Id": "01t5g00000DdRgQAAV",
+        "Name": "ProConnect Wireless Router X500",
+        "ProductCode": "HW-RTR-X500",
+        "Description": "Enterprise-grade wireless router with Wi-Fi 6E support, 10Gbps throughput, and advanced security features. Includes wall-mount kit and 3-year hardware warranty.",
+        "IsActive": true,
+        "Family": "Hardware",
+        "ExternalDataSourceId": null,
+        "ExternalId": "ERP-PROD-01087",
+        "DisplayUrl": null,
+        "QuantityUnitOfMeasure": "Each",
+        "StockKeepingUnit": "SKU-HW-RTR-X500",
+        "IsDeleted": false,
+        "IsArchived": false,
+        "CreatedDate": "2024-01-10T08:00:00.000+0000",
+        "CreatedById": "0055g00000A1b2CAAR",
+        "LastModifiedDate": "2024-05-18T16:20:00.000+0000",
+        "LastModifiedById": "0055g00000B2c3DBBR",
+        "SystemModstamp": "2024-05-18T16:20:00.000+0000",
+        "LastViewedDate": "2024-07-08T11:30:00.000+0000",
+        "LastReferencedDate": "2024-07-09T14:00:00.000+0000"
+      }
+    },
+    {
+      "description": "Subscription service product",
+      "record": {
+        "attributes": {
+          "type": "Product2",
+          "url": "/services/data/v59.0/sobjects/Product2/01t5g00000EeShRAAV"
+        },
+        "Id": "01t5g00000EeShRAAV",
+        "Name": "Premium Support Plan - Annual",
+        "ProductCode": "SVC-SUP-PREM-ANN",
+        "Description": "Annual premium support plan including 24/7 phone and email support, 4-hour response time SLA, dedicated account manager, and quarterly business reviews.",
+        "IsActive": true,
+        "Family": "Support",
+        "ExternalDataSourceId": null,
+        "ExternalId": "ERP-PROD-02341",
+        "DisplayUrl": null,
+        "QuantityUnitOfMeasure": "Year",
+        "StockKeepingUnit": "SKU-SVC-SUP-PREM-ANN",
+        "IsDeleted": false,
+        "IsArchived": false,
+        "CreatedDate": "2023-11-05T12:00:00.000+0000",
+        "CreatedById": "0055g00000A1b2CAAR",
+        "LastModifiedDate": "2024-04-02T09:10:00.000+0000",
+        "LastModifiedById": "0055g00000A1b2CAAR",
+        "SystemModstamp": "2024-04-02T09:10:00.000+0000",
+        "LastViewedDate": null,
+        "LastReferencedDate": null
+      }
+    },
+    {
+      "description": "Inactive (deactivated) product",
+      "record": {
+        "attributes": {
+          "type": "Product2",
+          "url": "/services/data/v59.0/sobjects/Product2/01t5g00000FfTiSAAV"
+        },
+        "Id": "01t5g00000FfTiSAAV",
+        "Name": "Legacy Data Connector v1",
+        "ProductCode": "SW-LDC-V1",
+        "Description": "Legacy data connector for on-premise database integration. Superseded by Cloud Data Connector v2.",
+        "IsActive": false,
+        "Family": "Software",
+        "ExternalDataSourceId": null,
+        "ExternalId": "ERP-PROD-00198",
+        "DisplayUrl": null,
+        "QuantityUnitOfMeasure": "Each",
+        "StockKeepingUnit": "SKU-SW-LDC-V1",
+        "IsDeleted": false,
+        "IsArchived": true,
+        "CreatedDate": "2022-06-01T09:00:00.000+0000",
+        "CreatedById": "0055g00000A1b2CAAR",
+        "LastModifiedDate": "2024-02-15T11:30:00.000+0000",
+        "LastModifiedById": "0055g00000B2c3DBBR",
+        "SystemModstamp": "2024-02-15T11:30:00.000+0000",
+        "LastViewedDate": null,
+        "LastReferencedDate": null
+      }
+    }
+  ]
+}

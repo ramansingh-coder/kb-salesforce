@@ -1,0 +1,89 @@
+{
+  "object": "Product2",
+  "description": "Required field definitions for the Salesforce Product2 object. Specifies which fields are mandatory for create and update operations.",
+  "requiredForCreate": [
+    {
+      "field": "Name",
+      "label": "Product Name",
+      "type": "string",
+      "maxLength": 255,
+      "errorOnMissing": "REQUIRED_FIELD_MISSING",
+      "errorMessage": "Required fields are missing: [Name]",
+      "notes": "The only explicitly required field for creating a Product2 record. Must be a non-null, non-empty string."
+    }
+  ],
+  "requiredForUpdate": [
+    {
+      "field": "Id",
+      "label": "Product ID",
+      "type": "id",
+      "notes": "Required in the URL path for PATCH requests. Not required in the body when using upsert by ExternalId."
+    }
+  ],
+  "conditionallyRequired": [
+    {
+      "field": "ExternalId",
+      "condition": "Required when using upsert operations via the ExternalId endpoint.",
+      "notes": "The value is specified in the URL path, not in the request body: PATCH /sobjects/Product2/ExternalId/{value}"
+    }
+  ],
+  "nonNillableFields": [
+    {
+      "field": "Name",
+      "type": "string",
+      "defaultValue": null,
+      "notes": "Cannot be set to null after creation. Must always have a non-empty value."
+    },
+    {
+      "field": "IsActive",
+      "type": "boolean",
+      "defaultValue": true,
+      "notes": "Cannot be null. Defaults to true on create if not specified."
+    },
+    {
+      "field": "IsArchived",
+      "type": "boolean",
+      "defaultValue": false,
+      "notes": "Cannot be null. Defaults to false. Not createable; only updateable."
+    },
+    {
+      "field": "IsDeleted",
+      "type": "boolean",
+      "defaultValue": false,
+      "notes": "System-managed. Cannot be null. Not createable or updateable via standard API."
+    }
+  ],
+  "systemRequiredFields": [
+    {
+      "field": "Id",
+      "notes": "System-generated on create. Always populated."
+    },
+    {
+      "field": "CreatedDate",
+      "notes": "System-generated on create. Always populated."
+    },
+    {
+      "field": "CreatedById",
+      "notes": "System-generated on create. Always populated."
+    },
+    {
+      "field": "LastModifiedDate",
+      "notes": "System-generated. Updated on every modification."
+    },
+    {
+      "field": "LastModifiedById",
+      "notes": "System-generated. Updated on every modification."
+    },
+    {
+      "field": "SystemModstamp",
+      "notes": "System-generated. Updated on every modification including automated processes."
+    }
+  ],
+  "validationNotes": [
+    "Only the Name field is required by the Salesforce platform for Product2 creation.",
+    "Organizations may add custom required fields or custom validation rules that impose additional requirements.",
+    "When integrating, always query the Describe API to detect org-specific required fields: GET /services/data/v59.0/sobjects/Product2/describe",
+    "Page layouts may show additional fields as required in the UI, but these are UI-only requirements and are not enforced by the API unless backed by a validation rule.",
+    "The StockKeepingUnit field is not required but is unique when populated. Sending a duplicate value will fail with DUPLICATE_VALUE."
+  ]
+}

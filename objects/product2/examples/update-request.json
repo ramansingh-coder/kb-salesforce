@@ -1,0 +1,135 @@
+{
+  "description": "Example Salesforce REST API request bodies for updating Product2 records. PATCH to /services/data/v59.0/sobjects/Product2/{Id}",
+  "examples": [
+    {
+      "description": "Update product name and description",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/01t5g00000BcQfPAAV",
+      "body": {
+        "Name": "Enterprise Analytics Platform v2",
+        "Description": "Next-generation cloud analytics platform with real-time dashboards, predictive modeling, generative AI insights, and natural language querying. Supports up to 1,000 concurrent users."
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Successful PATCH returns HTTP 204 No Content with an empty response body. Only include fields that need to be updated."
+    },
+    {
+      "description": "Deactivate a product",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/01t5g00000BcQfPAAV",
+      "body": {
+        "IsActive": false
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Sets the product to inactive. The product will no longer appear in product selection lists, but existing line items referencing it are preserved."
+    },
+    {
+      "description": "Archive a retired product",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/01t5g00000FfTiSAAV",
+      "body": {
+        "IsActive": false,
+        "IsArchived": true
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Archives the product, hiding it from search results and list views while preserving historical references. Best practice is to also set IsActive to false when archiving."
+    },
+    {
+      "description": "Update product family and SKU",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/01t5g00000DdRgQAAV",
+      "body": {
+        "Family": "Subscription",
+        "StockKeepingUnit": "SKU-HW-RTR-X500-SUB",
+        "QuantityUnitOfMeasure": "Month"
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Changing the Family does not affect existing OpportunityLineItems. SKU must remain unique across all Product2 records."
+    },
+    {
+      "description": "Clear optional fields by setting to null",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/01t5g00000BcQfPAAV",
+      "body": {
+        "ProductCode": null,
+        "Description": null,
+        "Family": null,
+        "ExternalId": null,
+        "StockKeepingUnit": null,
+        "QuantityUnitOfMeasure": null
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Nillable fields can be cleared by setting them to null. Non-nillable fields like Name and IsActive cannot be set to null."
+    },
+    {
+      "description": "Reactivate and unarchive a product",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/01t5g00000FfTiSAAV",
+      "body": {
+        "IsActive": true,
+        "IsArchived": false
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Restores an archived product to full availability. Ensure the associated PricebookEntry records are also reactivated."
+    },
+    {
+      "description": "Update via upsert by ExternalId",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/ExternalId/ERP-PROD-00452",
+      "body": {
+        "Name": "Enterprise Analytics Platform v2",
+        "ProductCode": "EAP-2024-V2",
+        "Description": "Updated cloud analytics platform with enhanced AI capabilities.",
+        "Family": "Software"
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "body": null
+      },
+      "notes": "Updates the existing Product2 record matched by ExternalId. If no match is found, a new record is created (HTTP 201)."
+    }
+  ],
+  "commonErrors": [
+    {
+      "error": "NOT_FOUND",
+      "message": "Provided external ID field does not exist or is not accessible: ...",
+      "cause": "The Product2 ID in the URL does not match any existing record.",
+      "resolution": "Verify the record ID exists. Use SOQL query to confirm."
+    },
+    {
+      "error": "DUPLICATE_VALUE",
+      "message": "duplicate value found: StockKeepingUnit duplicates value on record with id: 01t...",
+      "cause": "The new StockKeepingUnit value conflicts with another Product2 record.",
+      "resolution": "Use a unique SKU value or update the conflicting record instead."
+    },
+    {
+      "error": "REQUIRED_FIELD_MISSING",
+      "message": "Required fields are missing: [Name]",
+      "cause": "Attempted to set Name to null or empty string.",
+      "resolution": "Name cannot be null. Provide a non-empty value."
+    },
+    {
+      "error": "INVALID_FIELD_FOR_INSERT_UPDATE",
+      "message": "Unable to create/update fields: CreatedDate. Please check the security settings of this field.",
+      "cause": "Attempted to update a read-only system field.",
+      "resolution": "Remove system-generated fields (CreatedDate, CreatedById, LastModifiedDate, etc.) from the request body."
+    }
+  ]
+}

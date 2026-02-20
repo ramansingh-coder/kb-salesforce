@@ -1,0 +1,120 @@
+{
+  "mappingName": "CDM Product to Salesforce Product2",
+  "description": "Maps Common Data Model (CDM) product fields to Salesforce Product2 object fields. Used for creating and updating Product2 records from a platform-agnostic JSON representation.",
+  "sourceFormat": "CDM JSON (snake_case)",
+  "targetFormat": "Salesforce Product2 API",
+  "mappings": [
+    {
+      "source": "id",
+      "target": "Id",
+      "direction": "read-only",
+      "notes": "System-generated. Cannot be set on create. Used for update/delete operations."
+    },
+    {
+      "source": "product_name",
+      "target": "Name",
+      "required": true,
+      "notes": "Required field. Maximum 255 characters."
+    },
+    {
+      "source": "product_code",
+      "target": "ProductCode",
+      "required": false,
+      "notes": "Maximum 255 characters. Recommended to maintain uniqueness."
+    },
+    {
+      "source": "description",
+      "target": "Description",
+      "required": false,
+      "notes": "Maximum 4,000 characters. Plain text only."
+    },
+    {
+      "source": "is_active",
+      "target": "IsActive",
+      "required": false,
+      "defaultValue": true,
+      "notes": "Boolean. Defaults to true if not provided."
+    },
+    {
+      "source": "product_family",
+      "target": "Family",
+      "required": false,
+      "notes": "Must match an active picklist value. Standard values: None, Hardware, Software, Services, Subscription, Support, Training, Consulting."
+    },
+    {
+      "source": "external_data_source_id",
+      "target": "ExternalDataSourceId",
+      "required": false,
+      "notes": "Set only on create. Cannot be updated after record creation."
+    },
+    {
+      "source": "external_id",
+      "target": "ExternalId",
+      "required": false,
+      "notes": "Maximum 255 characters. Can be used as the external ID for upsert operations."
+    },
+    {
+      "source": "display_url",
+      "target": "DisplayUrl",
+      "required": false,
+      "notes": "Maximum 1,000 characters. Must be a valid URL format."
+    },
+    {
+      "source": "quantity_unit_of_measure",
+      "target": "QuantityUnitOfMeasure",
+      "required": false,
+      "notes": "Must match an active picklist value. Flows through to line items."
+    },
+    {
+      "source": "sku",
+      "target": "StockKeepingUnit",
+      "required": false,
+      "notes": "Maximum 180 characters. Must be unique (case-insensitive) across all Product2 records."
+    },
+    {
+      "source": "is_archived",
+      "target": "IsArchived",
+      "required": false,
+      "notes": "Boolean. Cannot be set on create; updateable only."
+    },
+    {
+      "source": "created_at",
+      "target": "CreatedDate",
+      "direction": "read-only",
+      "notes": "System-generated. Read-only. ISO 8601 format."
+    },
+    {
+      "source": "updated_at",
+      "target": "LastModifiedDate",
+      "direction": "read-only",
+      "notes": "System-generated. Read-only. ISO 8601 format."
+    }
+  ],
+  "unmappedSourceFields": [],
+  "unmappedTargetFields": [
+    {
+      "field": "CreatedById",
+      "reason": "System-generated audit field. Not included in CDM for write operations."
+    },
+    {
+      "field": "LastModifiedById",
+      "reason": "System-generated audit field. Not included in CDM for write operations."
+    },
+    {
+      "field": "SystemModstamp",
+      "reason": "System-generated timestamp. Not exposed in CDM."
+    },
+    {
+      "field": "LastViewedDate",
+      "reason": "User-specific system field. Not relevant for data transfer."
+    },
+    {
+      "field": "LastReferencedDate",
+      "reason": "User-specific system field. Not relevant for data transfer."
+    },
+    {
+      "field": "IsDeleted",
+      "reason": "System-managed soft-delete flag. Not settable via standard API."
+    }
+  ]
+}

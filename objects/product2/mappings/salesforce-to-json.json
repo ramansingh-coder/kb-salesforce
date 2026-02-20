@@ -1,0 +1,107 @@
+{
+  "mappingName": "Salesforce Product2 to CDM Product",
+  "description": "Maps Salesforce Product2 object fields to Common Data Model (CDM) product fields. Used for extracting Product2 data into a platform-agnostic JSON representation.",
+  "sourceFormat": "Salesforce Product2 API",
+  "targetFormat": "CDM JSON (snake_case)",
+  "mappings": [
+    {
+      "source": "Id",
+      "target": "id",
+      "notes": "18-character Salesforce ID."
+    },
+    {
+      "source": "Name",
+      "target": "product_name",
+      "notes": "Product display name. Always populated."
+    },
+    {
+      "source": "ProductCode",
+      "target": "product_code",
+      "notes": "May be null if not set."
+    },
+    {
+      "source": "Description",
+      "target": "description",
+      "notes": "May be null. Maximum 4,000 characters."
+    },
+    {
+      "source": "IsActive",
+      "target": "is_active",
+      "notes": "Boolean. Always populated; defaults to true."
+    },
+    {
+      "source": "Family",
+      "target": "product_family",
+      "notes": "Picklist value. May be null if no family assigned."
+    },
+    {
+      "source": "ExternalDataSourceId",
+      "target": "external_data_source_id",
+      "notes": "Reference ID. May be null if product is not from an external data source."
+    },
+    {
+      "source": "ExternalId",
+      "target": "external_id",
+      "notes": "External system identifier. May be null."
+    },
+    {
+      "source": "DisplayUrl",
+      "target": "display_url",
+      "notes": "URL string. May be null."
+    },
+    {
+      "source": "QuantityUnitOfMeasure",
+      "target": "quantity_unit_of_measure",
+      "notes": "Picklist value. May be null."
+    },
+    {
+      "source": "StockKeepingUnit",
+      "target": "sku",
+      "notes": "Unique SKU. May be null."
+    },
+    {
+      "source": "IsArchived",
+      "target": "is_archived",
+      "notes": "Boolean. Always populated; defaults to false."
+    },
+    {
+      "source": "CreatedDate",
+      "target": "created_at",
+      "transform": "ISO 8601 datetime string. No transformation required.",
+      "notes": "System-generated creation timestamp."
+    },
+    {
+      "source": "LastModifiedDate",
+      "target": "updated_at",
+      "transform": "ISO 8601 datetime string. No transformation required.",
+      "notes": "System-generated last modification timestamp."
+    }
+  ],
+  "unmappedSourceFields": [
+    {
+      "field": "CreatedById",
+      "reason": "Audit field. Can be included if audit trail is needed in the CDM consumer."
+    },
+    {
+      "field": "LastModifiedById",
+      "reason": "Audit field. Can be included if audit trail is needed in the CDM consumer."
+    },
+    {
+      "field": "SystemModstamp",
+      "reason": "Internal system timestamp. LastModifiedDate is mapped to updated_at instead."
+    },
+    {
+      "field": "LastViewedDate",
+      "reason": "User-specific field. Not relevant for cross-system data transfer."
+    },
+    {
+      "field": "LastReferencedDate",
+      "reason": "User-specific field. Not relevant for cross-system data transfer."
+    },
+    {
+      "field": "IsDeleted",
+      "reason": "Soft-delete flag. Only available via queryAll(). Excluded from standard extracts."
+    }
+  ],
+  "unmappedTargetFields": []
+}

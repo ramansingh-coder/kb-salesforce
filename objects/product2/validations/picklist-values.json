@@ -1,0 +1,219 @@
+{
+  "object": "Product2",
+  "description": "Picklist field definitions and valid values for the Salesforce Product2 object. Values are customizable per org; these represent typical default configurations.",
+  "picklistFields": [
+    {
+      "field": "Family",
+      "label": "Product Family",
+      "restricted": false,
+      "allowNull": true,
+      "defaultValue": "None",
+      "description": "Product family or category for grouping, reporting, and forecasting. Commonly customized per organization.",
+      "values": [
+        {
+          "value": "None",
+          "label": "None",
+          "active": true,
+          "defaultValue": true,
+          "description": "No product family assigned. Used as the default when no specific category applies."
+        },
+        {
+          "value": "Hardware",
+          "label": "Hardware",
+          "active": true,
+          "defaultValue": false,
+          "description": "Physical hardware products including devices, components, peripherals, and equipment."
+        },
+        {
+          "value": "Software",
+          "label": "Software",
+          "active": true,
+          "defaultValue": false,
+          "description": "Software licenses, applications, platforms, and digital products."
+        },
+        {
+          "value": "Services",
+          "label": "Services",
+          "active": true,
+          "defaultValue": false,
+          "description": "Professional services, implementation engagements, and custom development work."
+        },
+        {
+          "value": "Subscription",
+          "label": "Subscription",
+          "active": true,
+          "defaultValue": false,
+          "description": "Recurring subscription-based products and SaaS offerings with periodic billing."
+        },
+        {
+          "value": "Support",
+          "label": "Support",
+          "active": true,
+          "defaultValue": false,
+          "description": "Support plans, maintenance agreements, warranty extensions, and technical support tiers."
+        },
+        {
+          "value": "Training",
+          "label": "Training",
+          "active": true,
+          "defaultValue": false,
+          "description": "Training programs, certification courses, workshops, and educational content."
+        },
+        {
+          "value": "Consulting",
+          "label": "Consulting",
+          "active": true,
+          "defaultValue": false,
+          "description": "Advisory engagements, strategic consulting, and assessment services."
+        }
+      ],
+      "validationBehavior": {
+        "whenRestricted": "API returns INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST if the value is not in the active picklist.",
+        "whenUnrestricted": "API accepts any string value, even if not in the picklist. The value is stored but may appear as an unrecognized value in the UI.",
+        "whenNull": "Accepted. The field is nillable."
+      },
+      "integrationNotes": [
+        "Query active picklist values dynamically before sync: GET /services/data/v59.0/sobjects/Product2/describe and inspect the Family field's picklistValues array.",
+        "Product Family values affect opportunity forecasting by product family. Changes to picklist values may impact forecast categories.",
+        "When mapping from external systems, implement a value mapping table to translate external categories to Salesforce picklist values.",
+        "Consider creating a fallback value (e.g., 'Other' or 'None') for external values that do not map to any Salesforce picklist option."
+      ]
+    },
+    {
+      "field": "QuantityUnitOfMeasure",
+      "label": "Quantity Unit Of Measure",
+      "restricted": false,
+      "allowNull": true,
+      "defaultValue": "Each",
+      "description": "Default unit of measure for the product. Flows through to line items on opportunities, quotes, and orders.",
+      "values": [
+        {
+          "value": "Each",
+          "label": "Each",
+          "active": true,
+          "defaultValue": true,
+          "description": "Individual units. Default for most discrete products."
+        },
+        {
+          "value": "Box",
+          "label": "Box",
+          "active": true,
+          "defaultValue": false,
+          "description": "Boxed units for products sold in box quantities."
+        },
+        {
+          "value": "Case",
+          "label": "Case",
+          "active": true,
+          "defaultValue": false,
+          "description": "Case quantities for bulk packaging."
+        },
+        {
+          "value": "Dozen",
+          "label": "Dozen",
+          "active": true,
+          "defaultValue": false,
+          "description": "Twelve-unit groupings."
+        },
+        {
+          "value": "Hour",
+          "label": "Hour",
+          "active": true,
+          "defaultValue": false,
+          "description": "Hourly billing for services and consulting."
+        },
+        {
+          "value": "Day",
+          "label": "Day",
+          "active": true,
+          "defaultValue": false,
+          "description": "Daily billing for services and rentals."
+        },
+        {
+          "value": "Month",
+          "label": "Month",
+          "active": true,
+          "defaultValue": false,
+          "description": "Monthly billing for subscriptions and recurring services."
+        },
+        {
+          "value": "Year",
+          "label": "Year",
+          "active": true,
+          "defaultValue": false,
+          "description": "Annual billing for subscriptions, support plans, and licenses."
+        },
+        {
+          "value": "Gallon",
+          "label": "Gallon",
+          "active": true,
+          "defaultValue": false,
+          "description": "Volume measurement in gallons."
+        },
+        {
+          "value": "Kilogram",
+          "label": "Kilogram",
+          "active": true,
+          "defaultValue": false,
+          "description": "Weight measurement in kilograms."
+        },
+        {
+          "value": "Liter",
+          "label": "Liter",
+          "active": true,
+          "defaultValue": false,
+          "description": "Volume measurement in liters."
+        },
+        {
+          "value": "Meter",
+          "label": "Meter",
+          "active": true,
+          "defaultValue": false,
+          "description": "Length measurement in meters."
+        },
+        {
+          "value": "Pound",
+          "label": "Pound",
+          "active": true,
+          "defaultValue": false,
+          "description": "Weight measurement in pounds."
+        },
+        {
+          "value": "Unit",
+          "label": "Unit",
+          "active": true,
+          "defaultValue": false,
+          "description": "Generic unit. Similar to Each but used when a more specific term is preferred."
+        }
+      ],
+      "validationBehavior": {
+        "whenRestricted": "API returns INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST if the value is not in the active picklist.",
+        "whenUnrestricted": "API accepts any string value.",
+        "whenNull": "Accepted. The field is nillable. Line items will not have a pre-populated unit of measure."
+      },
+      "integrationNotes": [
+        "The QuantityUnitOfMeasure value propagates to OpportunityLineItem and QuoteLineItem when the product is added.",
+        "If the external system uses different unit names (e.g., 'ea' instead of 'Each'), implement a value normalization mapping.",
+        "Custom units of measure can be added by the Salesforce administrator to match industry-specific requirements."
+      ]
+    }
+  ],
+  "discoverPicklistValues": {
+    "description": "To discover the active picklist values for a specific Salesforce org, use the Describe API.",
+    "endpoint": "GET /services/data/v59.0/sobjects/Product2/describe",
+    "responseExample": {
+      "fields": [
+        {
+          "name": "Family",
+          "type": "picklist",
+          "restrictedPicklist": false,
+          "picklistValues": [
+            { "value": "None", "active": true, "defaultValue": true, "label": "None" },
+            { "value": "Hardware", "active": true, "defaultValue": false, "label": "Hardware" }
+          ]
+        }
+      ]
+    },
+    "notes": "Always check the 'active' flag. Inactive picklist values will be rejected by the API even if they exist in the metadata."
+  }
+}

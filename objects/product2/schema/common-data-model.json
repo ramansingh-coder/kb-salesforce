@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDM Product",
+  "description": "Common Data Model schema for Product entity. Platform-agnostic representation using snake_case naming conventions. Designed to serve as a canonical interchange format between Salesforce, ERP systems, e-commerce platforms, and other catalog management systems.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the product record in the source system."
+    },
+    "product_name": {
+      "type": "string",
+      "maxLength": 255,
+      "description": "Primary name of the product. Used as the main display name in catalogs, opportunities, and quotes."
+    },
+    "product_code": {
+      "type": ["string", "null"],
+      "maxLength": 255,
+      "description": "Internal product code or part number used to identify the product within the organization's catalog."
+    },
+    "description": {
+      "type": ["string", "null"],
+      "maxLength": 4000,
+      "description": "Free-text description of the product, including features, specifications, or other relevant details."
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Indicates whether the product is currently active and available for sale. Inactive products cannot be added to new opportunities or quotes."
+    },
+    "product_family": {
+      "type": ["string", "null"],
+      "enum": [
+        "None",
+        "Hardware",
+        "Software",
+        "Services",
+        "Subscription",
+        "Support",
+        "Training",
+        "Consulting",
+        null
+      ],
+      "description": "Product family or category classification for grouping and reporting purposes."
+    },
+    "external_id": {
+      "type": ["string", "null"],
+      "maxLength": 255,
+      "description": "External identifier for cross-system reference, typically from an ERP, PIM, or external catalog system."
+    },
+    "external_data_source_id": {
+      "type": ["string", "null"],
+      "description": "Identifier of the external data source when the product originates from an external system."
+    },
+    "display_url": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "maxLength": 1000,
+      "description": "URL linking to the product in an external system or product catalog page."
+    },
+    "quantity_unit_of_measure": {
+      "type": ["string", "null"],
+      "description": "Default unit of measure for product quantities (e.g., Each, Box, Hour, Month, Kilogram)."
+    },
+    "sku": {
+      "type": ["string", "null"],
+      "maxLength": 180,
+      "description": "Stock Keeping Unit. Unique identifier used for inventory management and fulfillment."
+    },
+    "is_archived": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indicates whether the product has been archived. Archived products are hidden from active views but retained for historical reference."
+    },
+    "created_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the product record was created."
+    },
+    "updated_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the product record was last modified."
+    }
+  },
+  "required": ["product_name"],
+  "additionalProperties": true
+}

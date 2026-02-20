@@ -1,0 +1,286 @@
+{
+  "description": "Example bulk upsert operations for Product2 records using Salesforce Composite API and Bulk API 2.0.",
+  "compositeExample": {
+    "description": "Composite API request to upsert multiple Product2 records in a single API call. Limited to 25 subrequests per call. Uses ExternalId as the upsert key.",
+    "method": "POST",
+    "endpoint": "/services/data/v59.0/composite",
+    "body": {
+      "allOrNone": false,
+      "compositeRequest": [
+        {
+          "method": "PATCH",
+          "url": "/services/data/v59.0/sobjects/Product2/ExternalId/ERP-PROD-00452",
+          "referenceId": "product_1",
+          "body": {
+            "Name": "Enterprise Analytics Platform",
+            "ProductCode": "EAP-2024",
+            "Description": "Cloud-based analytics platform with real-time dashboards, predictive modeling, and AI-powered insights.",
+            "IsActive": true,
+            "Family": "Software",
+            "StockKeepingUnit": "SKU-EAP-2024-ENT",
+            "QuantityUnitOfMeasure": "Each"
+          }
+        },
+        {
+          "method": "PATCH",
+          "url": "/services/data/v59.0/sobjects/Product2/ExternalId/ERP-PROD-01087",
+          "referenceId": "product_2",
+          "body": {
+            "Name": "ProConnect Wireless Router X500",
+            "ProductCode": "HW-RTR-X500",
+            "Description": "Enterprise-grade wireless router with Wi-Fi 6E support, 10Gbps throughput, and advanced security features.",
+            "IsActive": true,
+            "Family": "Hardware",
+            "StockKeepingUnit": "SKU-HW-RTR-X500",
+            "QuantityUnitOfMeasure": "Each"
+          }
+        },
+        {
+          "method": "PATCH",
+          "url": "/services/data/v59.0/sobjects/Product2/ExternalId/ERP-PROD-02341",
+          "referenceId": "product_3",
+          "body": {
+            "Name": "Premium Support Plan - Annual",
+            "ProductCode": "SVC-SUP-PREM-ANN",
+            "Description": "Annual premium support plan including 24/7 phone and email support, 4-hour response time SLA, and dedicated account manager.",
+            "IsActive": true,
+            "Family": "Support",
+            "StockKeepingUnit": "SKU-SVC-SUP-PREM-ANN",
+            "QuantityUnitOfMeasure": "Year"
+          }
+        },
+        {
+          "method": "PATCH",
+          "url": "/services/data/v59.0/sobjects/Product2/ExternalId/ERP-PROD-03210",
+          "referenceId": "product_4",
+          "body": {
+            "Name": "Cloud Migration Assessment",
+            "ProductCode": "SVC-CMA-001",
+            "Description": "Professional services engagement for infrastructure assessment, migration planning, and cost-benefit analysis.",
+            "IsActive": true,
+            "Family": "Consulting",
+            "StockKeepingUnit": "SKU-SVC-CMA-001",
+            "QuantityUnitOfMeasure": "Each"
+          }
+        },
+        {
+          "method": "PATCH",
+          "url": "/services/data/v59.0/sobjects/Product2/ExternalId/ERP-PROD-04500",
+          "referenceId": "product_5",
+          "body": {
+            "Name": "Security Compliance Toolkit",
+            "ProductCode": "SW-SCT-001",
+            "Description": "Automated compliance scanning and reporting toolkit supporting SOC 2, ISO 27001, HIPAA, and GDPR frameworks.",
+            "IsActive": true,
+            "Family": "Software",
+            "StockKeepingUnit": "SKU-SW-SCT-001",
+            "QuantityUnitOfMeasure": "Each"
+          }
+        }
+      ]
+    },
+    "expectedResponse": {
+      "compositeResponse": [
+        {
+          "referenceId": "product_1",
+          "httpStatusCode": 200,
+          "body": {
+            "id": "01t5g00000BcQfPAAV",
+            "success": true,
+            "errors": [],
+            "created": false
+          }
+        },
+        {
+          "referenceId": "product_2",
+          "httpStatusCode": 201,
+          "body": {
+            "id": "01t5g00000DdRgQAAV",
+            "success": true,
+            "errors": [],
+            "created": true
+          }
+        },
+        {
+          "referenceId": "product_3",
+          "httpStatusCode": 200,
+          "body": {
+            "id": "01t5g00000EeShRAAV",
+            "success": true,
+            "errors": [],
+            "created": false
+          }
+        },
+        {
+          "referenceId": "product_4",
+          "httpStatusCode": 201,
+          "body": {
+            "id": "01t5g00000HhVkUAAV",
+            "success": true,
+            "errors": [],
+            "created": true
+          }
+        },
+        {
+          "referenceId": "product_5",
+          "httpStatusCode": 201,
+          "body": {
+            "id": "01t5g00000IiWlVAAV",
+            "success": true,
+            "errors": [],
+            "created": true
+          }
+        }
+      ]
+    },
+    "notes": "allOrNone: false allows partial success. HTTP 200 indicates an existing record was updated; HTTP 201 indicates a new record was created."
+  },
+  "bulkApi2Example": {
+    "description": "Bulk API 2.0 upsert job for large-volume Product2 data loads. Recommended for more than 200 records.",
+    "steps": [
+      {
+        "step": 1,
+        "description": "Create the bulk job",
+        "method": "POST",
+        "endpoint": "/services/data/v59.0/jobs/ingest",
+        "body": {
+          "object": "Product2",
+          "externalIdFieldName": "ExternalId",
+          "contentType": "CSV",
+          "operation": "upsert",
+          "lineEnding": "LF"
+        },
+        "expectedResponse": {
+          "id": "7505g000008KXYZABC",
+          "operation": "upsert",
+          "object": "Product2",
+          "externalIdFieldName": "ExternalId",
+          "state": "Open",
+          "contentType": "CSV",
+          "lineEnding": "LF"
+        }
+      },
+      {
+        "step": 2,
+        "description": "Upload CSV data to the job",
+        "method": "PUT",
+        "endpoint": "/services/data/v59.0/jobs/ingest/7505g000008KXYZABC/batches",
+        "contentType": "text/csv",
+        "body": "ExternalId,Name,ProductCode,Description,IsActive,Family,StockKeepingUnit,QuantityUnitOfMeasure\nERP-PROD-00452,Enterprise Analytics Platform,EAP-2024,\"Cloud-based analytics platform with real-time dashboards.\",true,Software,SKU-EAP-2024-ENT,Each\nERP-PROD-01087,ProConnect Wireless Router X500,HW-RTR-X500,\"Enterprise-grade wireless router with Wi-Fi 6E.\",true,Hardware,SKU-HW-RTR-X500,Each\nERP-PROD-02341,Premium Support Plan - Annual,SVC-SUP-PREM-ANN,\"Annual premium support plan with 24/7 access.\",true,Support,SKU-SVC-SUP-PREM-ANN,Year\nERP-PROD-03210,Cloud Migration Assessment,SVC-CMA-001,\"Professional services for cloud migration planning.\",true,Consulting,SKU-SVC-CMA-001,Each\nERP-PROD-04500,Security Compliance Toolkit,SW-SCT-001,\"Automated compliance scanning for SOC 2 and ISO 27001.\",true,Software,SKU-SW-SCT-001,Each\nERP-PROD-05600,Developer Training Bootcamp,TRN-DEV-001,\"5-day intensive developer training with hands-on labs.\",true,Training,SKU-TRN-DEV-001,Each\nERP-PROD-06700,Managed Infrastructure Service,SVC-MIS-001,\"Fully managed cloud infrastructure with 99.99% SLA.\",true,Subscription,SKU-SVC-MIS-001,Month\nERP-PROD-07800,Network Security Appliance T200,HW-NSA-T200,\"Next-gen firewall appliance with IPS and SSL inspection.\",true,Hardware,SKU-HW-NSA-T200,Each\n",
+        "notes": "CSV data must match the column headers. Enclose values containing commas in double quotes."
+      },
+      {
+        "step": 3,
+        "description": "Close the job to begin processing",
+        "method": "PATCH",
+        "endpoint": "/services/data/v59.0/jobs/ingest/7505g000008KXYZABC",
+        "body": {
+          "state": "UploadComplete"
+        },
+        "expectedResponse": {
+          "id": "7505g000008KXYZABC",
+          "state": "UploadComplete"
+        }
+      },
+      {
+        "step": 4,
+        "description": "Poll for job completion",
+        "method": "GET",
+        "endpoint": "/services/data/v59.0/jobs/ingest/7505g000008KXYZABC",
+        "expectedResponse": {
+          "id": "7505g000008KXYZABC",
+          "state": "JobComplete",
+          "numberRecordsProcessed": 8,
+          "numberRecordsFailed": 0,
+          "totalProcessingTime": 1250,
+          "retries": 0
+        }
+      },
+      {
+        "step": 5,
+        "description": "Retrieve successful results (optional)",
+        "method": "GET",
+        "endpoint": "/services/data/v59.0/jobs/ingest/7505g000008KXYZABC/successfulResults",
+        "notes": "Returns CSV of successfully processed records with their Salesforce IDs and created/updated status."
+      },
+      {
+        "step": 6,
+        "description": "Retrieve failed results (if any)",
+        "method": "GET",
+        "endpoint": "/services/data/v59.0/jobs/ingest/7505g000008KXYZABC/failedResults",
+        "notes": "Returns CSV of failed records with error codes and messages. Common failures: DUPLICATE_VALUE for SKU conflicts, INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST for invalid Family values."
+      }
+    ]
+  },
+  "sObjectCollectionExample": {
+    "description": "sObject Collections API for creating up to 200 Product2 records in a single request. Suitable for moderate-volume operations.",
+    "method": "POST",
+    "endpoint": "/services/data/v59.0/composite/sobjects",
+    "body": {
+      "allOrNone": false,
+      "records": [
+        {
+          "attributes": { "type": "Product2" },
+          "Name": "API Gateway Pro",
+          "ProductCode": "SW-AGP-001",
+          "Description": "High-performance API gateway with rate limiting, authentication, and analytics.",
+          "IsActive": true,
+          "Family": "Software",
+          "ExternalId": "ERP-PROD-08900",
+          "StockKeepingUnit": "SKU-SW-AGP-001",
+          "QuantityUnitOfMeasure": "Each"
+        },
+        {
+          "attributes": { "type": "Product2" },
+          "Name": "Data Integration Connector Pack",
+          "ProductCode": "SW-DIC-001",
+          "Description": "Pre-built connectors for 50+ enterprise applications including SAP, Oracle, and Workday.",
+          "IsActive": true,
+          "Family": "Software",
+          "ExternalId": "ERP-PROD-09100",
+          "StockKeepingUnit": "SKU-SW-DIC-001",
+          "QuantityUnitOfMeasure": "Each"
+        },
+        {
+          "attributes": { "type": "Product2" },
+          "Name": "Onsite Implementation - 10 Days",
+          "ProductCode": "SVC-ONS-010",
+          "Description": "Onsite implementation services for 10 business days including configuration, customization, and go-live support.",
+          "IsActive": true,
+          "Family": "Services",
+          "ExternalId": "ERP-PROD-09200",
+          "StockKeepingUnit": "SKU-SVC-ONS-010",
+          "QuantityUnitOfMeasure": "Day"
+        }
+      ]
+    },
+    "expectedResponse": [
+      {
+        "id": "01t5g00000JjXmWAAV",
+        "success": true,
+        "errors": []
+      },
+      {
+        "id": "01t5g00000KkYnXAAV",
+        "success": true,
+        "errors": []
+      },
+      {
+        "id": "01t5g00000LlZoYAAV",
+        "success": true,
+        "errors": []
+      }
+    ],
+    "notes": "sObject Collections supports up to 200 records per request. Use allOrNone: false for partial success or allOrNone: true to roll back all records if any fail."
+  },
+  "bestPractices": [
+    "Use ExternalId as the upsert key for idempotent operations from external systems.",
+    "Set allOrNone to false in bulk operations to allow partial success and handle individual failures.",
+    "For volumes over 2,000 records, use Bulk API 2.0 instead of Composite or sObject Collections.",
+    "Pre-validate StockKeepingUnit uniqueness before bulk insert to avoid DUPLICATE_VALUE failures.",
+    "Pre-validate Family picklist values against the org's active picklist to avoid INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST errors.",
+    "After bulk-creating Product2 records, create PricebookEntry records in a separate operation to establish pricing.",
+    "Monitor Bulk API 2.0 job status by polling the job endpoint. Use exponential backoff for polling intervals.",
+    "Review failedResults after each bulk job to identify and remediate data quality issues."
+  ]
+}

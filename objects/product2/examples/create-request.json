@@ -1,0 +1,115 @@
+{
+  "description": "Example Salesforce REST API request bodies for creating Product2 records. POST to /services/data/v59.0/sobjects/Product2/",
+  "examples": [
+    {
+      "description": "Minimal create request with only the required Name field",
+      "method": "POST",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/",
+      "body": {
+        "Name": "Basic Widget"
+      },
+      "expectedResponse": {
+        "id": "01t5g00000GgUjTAAV",
+        "success": true,
+        "errors": []
+      },
+      "notes": "Name is the only required field. IsActive defaults to true. All other fields default to null or their defined defaults."
+    },
+    {
+      "description": "Full create request with all commonly used fields",
+      "method": "POST",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/",
+      "body": {
+        "Name": "Enterprise Analytics Platform",
+        "ProductCode": "EAP-2024",
+        "Description": "Cloud-based analytics platform with real-time dashboards, predictive modeling, and AI-powered insights. Supports up to 500 concurrent users with role-based access controls.",
+        "IsActive": true,
+        "Family": "Software",
+        "ExternalId": "ERP-PROD-00452",
+        "StockKeepingUnit": "SKU-EAP-2024-ENT",
+        "QuantityUnitOfMeasure": "Each"
+      },
+      "expectedResponse": {
+        "id": "01t5g00000BcQfPAAV",
+        "success": true,
+        "errors": []
+      },
+      "notes": "Includes product code, family, SKU, and external ID. The ExternalId field enables future upsert operations."
+    },
+    {
+      "description": "Create request for a services product with external data source",
+      "method": "POST",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/",
+      "body": {
+        "Name": "Cloud Migration Assessment",
+        "ProductCode": "SVC-CMA-001",
+        "Description": "Professional services engagement to assess current infrastructure, design migration plan, and provide cost-benefit analysis for cloud migration. Delivered over 4-6 weeks.",
+        "IsActive": true,
+        "Family": "Consulting",
+        "ExternalId": "ERP-PROD-03210",
+        "StockKeepingUnit": "SKU-SVC-CMA-001",
+        "QuantityUnitOfMeasure": "Each",
+        "DisplayUrl": "https://erp.example.com/products/SVC-CMA-001"
+      },
+      "expectedResponse": {
+        "id": "01t5g00000HhVkUAAV",
+        "success": true,
+        "errors": []
+      },
+      "notes": "Consulting product with a DisplayUrl linking back to the external ERP product page."
+    },
+    {
+      "description": "Create request using upsert by ExternalId (idempotent create-or-update)",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/Product2/ExternalId/ERP-PROD-04500",
+      "body": {
+        "Name": "Security Compliance Toolkit",
+        "ProductCode": "SW-SCT-001",
+        "Description": "Automated compliance scanning and reporting toolkit supporting SOC 2, ISO 27001, HIPAA, and GDPR frameworks.",
+        "IsActive": true,
+        "Family": "Software",
+        "StockKeepingUnit": "SKU-SW-SCT-001",
+        "QuantityUnitOfMeasure": "Each"
+      },
+      "expectedResponseCreate": {
+        "id": "01t5g00000IiWlVAAV",
+        "success": true,
+        "errors": [],
+        "created": true
+      },
+      "expectedResponseUpdate": {
+        "id": "01t5g00000IiWlVAAV",
+        "success": true,
+        "errors": [],
+        "created": false
+      },
+      "notes": "Upsert via ExternalId. If no Product2 exists with ExternalId 'ERP-PROD-04500', a new record is created. If one exists, it is updated. The ExternalId value is specified in the URL, not in the body."
+    }
+  ],
+  "commonErrors": [
+    {
+      "error": "REQUIRED_FIELD_MISSING",
+      "message": "Required fields are missing: [Name]",
+      "cause": "The Name field was not included in the request body.",
+      "resolution": "Include the Name field with a non-null, non-empty string value."
+    },
+    {
+      "error": "DUPLICATE_VALUE",
+      "message": "duplicate value found: StockKeepingUnit duplicates value on record with id: 01t...",
+      "cause": "The StockKeepingUnit value already exists on another Product2 record.",
+      "resolution": "Use a unique SKU value, or use upsert to update the existing record."
+    },
+    {
+      "error": "INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST",
+      "message": "Product Family: bad value for restricted picklist field: InvalidValue",
+      "cause": "The Family value does not match any active picklist value.",
+      "resolution": "Use a valid picklist value. Query active values via the Describe API."
+    },
+    {
+      "error": "STRING_TOO_LONG",
+      "message": "Product Name: data value too large: ... (max length=255)",
+      "cause": "The Name field value exceeds 255 characters.",
+      "resolution": "Truncate the Name to 255 characters or fewer."
+    }
+  ]
+}
