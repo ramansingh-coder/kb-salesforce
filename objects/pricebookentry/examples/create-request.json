@@ -1,0 +1,132 @@
+{
+  "description": "Example create requests for PricebookEntry records via the Salesforce REST API. Demonstrates creating entries in both the standard price book and a custom price book, including the required field pattern and UseStandardPrice usage.",
+  "examples": [
+    {
+      "title": "Create Standard Price Book Entry",
+      "description": "Creates a new entry in the standard price book. This must be done before adding the product to any custom price book. Pricebook2Id, Product2Id, and UnitPrice are all required.",
+      "method": "POST",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry",
+      "request_body": {
+        "Pricebook2Id": "01sRM000001NkuBYAS",
+        "Product2Id": "01tRM000003FhLgYAK",
+        "UnitPrice": 12500.00,
+        "IsActive": true
+      },
+      "expected_response": {
+        "id": "01uRM000004GjVBYA0",
+        "success": true,
+        "errors": []
+      }
+    },
+    {
+      "title": "Create Custom Price Book Entry with Independent Price",
+      "description": "Creates an entry in a custom price book with its own price that differs from the standard price. The product must already have a standard price book entry.",
+      "method": "POST",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry",
+      "request_body": {
+        "Pricebook2Id": "01sRM000001NkuCYAS",
+        "Product2Id": "01tRM000003FhLgYAK",
+        "UnitPrice": 11250.00,
+        "IsActive": true,
+        "UseStandardPrice": false
+      },
+      "expected_response": {
+        "id": "01uRM000004GjVCYA0",
+        "success": true,
+        "errors": []
+      }
+    },
+    {
+      "title": "Create Custom Price Book Entry Inheriting Standard Price",
+      "description": "Creates a custom price book entry that inherits its UnitPrice from the standard price book entry. UnitPrice is not required when UseStandardPrice is true.",
+      "method": "POST",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry",
+      "request_body": {
+        "Pricebook2Id": "01sRM000001NkuDYAS",
+        "Product2Id": "01tRM000003FhLgYAK",
+        "UseStandardPrice": true,
+        "IsActive": true
+      },
+      "expected_response": {
+        "id": "01uRM000004GjVDYA0",
+        "success": true,
+        "errors": []
+      }
+    },
+    {
+      "title": "Create Inactive Price Book Entry",
+      "description": "Creates a price book entry that is not yet active. Useful for staging pricing before making it available for use on Opportunities, Quotes, and Orders.",
+      "method": "POST",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry",
+      "request_body": {
+        "Pricebook2Id": "01sRM000001NkuBYAS",
+        "Product2Id": "01tRM000003FhLhYAK",
+        "UnitPrice": 0.00,
+        "IsActive": false
+      },
+      "expected_response": {
+        "id": "01uRM000004GjVEYA0",
+        "success": true,
+        "errors": []
+      }
+    },
+    {
+      "title": "Create with Minimum Required Fields",
+      "description": "Minimum payload for creating a standard price book entry. Only the three required fields are provided. IsActive defaults to false and UseStandardPrice defaults to false.",
+      "method": "POST",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry",
+      "request_body": {
+        "Pricebook2Id": "01sRM000001NkuBYAS",
+        "Product2Id": "01tRM000003FhLiYAK",
+        "UnitPrice": 999.99
+      },
+      "expected_response": {
+        "id": "01uRM000004GjVFYA0",
+        "success": true,
+        "errors": []
+      }
+    }
+  ],
+  "common_errors": [
+    {
+      "scenario": "Missing standard price book entry",
+      "request_body": {
+        "Pricebook2Id": "01sRM000001NkuCYAS",
+        "Product2Id": "01tRM000003NoStdEntry",
+        "UnitPrice": 5000.00,
+        "IsActive": true
+      },
+      "error_response": {
+        "message": "This product must have a standard price before it can be added to a custom pricebook.",
+        "errorCode": "FIELD_INTEGRITY_EXCEPTION",
+        "fields": ["Product2Id"]
+      }
+    },
+    {
+      "scenario": "Duplicate entry in same price book",
+      "request_body": {
+        "Pricebook2Id": "01sRM000001NkuBYAS",
+        "Product2Id": "01tRM000003FhLdYAK",
+        "UnitPrice": 20000.00,
+        "IsActive": true
+      },
+      "error_response": {
+        "message": "This entry already exists in this price book.",
+        "errorCode": "DUPLICATE_VALUE",
+        "fields": []
+      }
+    },
+    {
+      "scenario": "Missing required field UnitPrice",
+      "request_body": {
+        "Pricebook2Id": "01sRM000001NkuBYAS",
+        "Product2Id": "01tRM000003FhLgYAK"
+      },
+      "error_response": {
+        "message": "Required fields are missing: [UnitPrice]",
+        "errorCode": "REQUIRED_FIELD_MISSING",
+        "fields": ["UnitPrice"]
+      }
+    }
+  ]
+}

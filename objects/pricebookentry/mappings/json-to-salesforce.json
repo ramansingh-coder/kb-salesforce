@@ -1,0 +1,112 @@
+{
+  "source": "common-data-model",
+  "target": "salesforce",
+  "object": "PricebookEntry",
+  "version": "1.0",
+  "description": "Mapping from Common Data Model (snake_case) to Salesforce PricebookEntry API field names. Used when creating or updating PricebookEntry records via the Salesforce REST or Bulk API.",
+  "mappings": [
+    {
+      "source_field": "id",
+      "target_field": "Id",
+      "source_type": "string",
+      "target_type": "id",
+      "direction": "inbound",
+      "required": false,
+      "notes": "Salesforce auto-generates Id on create. Only include when performing updates or upserts to identify existing records."
+    },
+    {
+      "source_field": "name",
+      "target_field": "Name",
+      "source_type": "string",
+      "target_type": "string",
+      "direction": "read-only",
+      "required": false,
+      "notes": "Read-only. Auto-populated from Product2.Name. Do not include in create or update payloads."
+    },
+    {
+      "source_field": "price_book_id",
+      "target_field": "Pricebook2Id",
+      "source_type": "string",
+      "target_type": "reference",
+      "direction": "create-only",
+      "required": true,
+      "notes": "Required on create. Cannot be updated after creation. Must reference a valid Pricebook2 record."
+    },
+    {
+      "source_field": "product_id",
+      "target_field": "Product2Id",
+      "source_type": "string",
+      "target_type": "reference",
+      "direction": "create-only",
+      "required": true,
+      "notes": "Required on create. Cannot be updated after creation. Must reference a valid Product2 record. Product must have an entry in the standard price book before it can be added to a custom price book."
+    },
+    {
+      "source_field": "unit_price",
+      "target_field": "UnitPrice",
+      "source_type": "number",
+      "target_type": "currency",
+      "direction": "inbound",
+      "required": true,
+      "notes": "Required on create unless UseStandardPrice is true. Must be non-negative (>= 0). Precision: 18 digits, scale: 2 decimal places. In multi-currency orgs, value is in the price book's currency."
+    },
+    {
+      "source_field": "is_active",
+      "target_field": "IsActive",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "direction": "inbound",
+      "required": false,
+      "default_value": false,
+      "notes": "Defaults to false if not specified. Both PricebookEntry.IsActive and Product2.IsActive must be true for the entry to be selectable."
+    },
+    {
+      "source_field": "use_standard_price",
+      "target_field": "UseStandardPrice",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "direction": "inbound",
+      "required": false,
+      "default_value": false,
+      "notes": "Only applicable for custom price book entries. When true, UnitPrice is inherited from the standard price book entry and becomes read-only. Always false for standard price book entries."
+    },
+    {
+      "source_field": "product_code",
+      "target_field": "ProductCode",
+      "source_type": "string",
+      "target_type": "string",
+      "direction": "read-only",
+      "required": false,
+      "notes": "Read-only. Inherited from Product2.ProductCode. Do not include in create or update payloads."
+    },
+    {
+      "source_field": "is_archived",
+      "target_field": "IsArchived",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "direction": "read-only",
+      "required": false,
+      "notes": "Read-only. Controlled by the parent Product2's IsArchived status. Do not include in create or update payloads."
+    },
+    {
+      "source_field": "created_at",
+      "target_field": "CreatedDate",
+      "source_type": "datetime",
+      "target_type": "datetime",
+      "direction": "read-only",
+      "required": false,
+      "transform": "ISO 8601 string to Salesforce datetime",
+      "notes": "Read-only. Automatically set by Salesforce on creation. Do not include in payloads."
+    },
+    {
+      "source_field": "updated_at",
+      "target_field": "LastModifiedDate",
+      "source_type": "datetime",
+      "target_type": "datetime",
+      "direction": "read-only",
+      "required": false,
+      "transform": "ISO 8601 string to Salesforce datetime",
+      "notes": "Read-only. Automatically updated by Salesforce. Do not include in payloads."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "object": "PricebookEntry",
+  "version": "1.0",
+  "description": "Picklist and constrained value definitions for the PricebookEntry object. PricebookEntry has no standard picklist fields. This file documents the CurrencyIsoCode field that appears in multi-currency organizations and boolean field value constraints.",
+  "picklist_fields": [],
+  "picklist_notes": "The PricebookEntry object does not have any standard picklist fields. All constrained values are either boolean fields or reference (lookup) fields.",
+  "currency_iso_code": {
+    "field": "CurrencyIsoCode",
+    "label": "Currency ISO Code",
+    "type": "picklist",
+    "availability": "Only present in organizations with multi-currency enabled",
+    "createable": false,
+    "updateable": false,
+    "description": "ISO 4217 currency code for the price book entry. Inherited from the parent Pricebook2 record's CurrencyIsoCode. Read-only on PricebookEntry.",
+    "common_values": [
+      { "value": "USD", "label": "U.S. Dollar", "active": true },
+      { "value": "EUR", "label": "Euro", "active": true },
+      { "value": "GBP", "label": "British Pound", "active": true },
+      { "value": "JPY", "label": "Japanese Yen", "active": true },
+      { "value": "CAD", "label": "Canadian Dollar", "active": true },
+      { "value": "AUD", "label": "Australian Dollar", "active": true },
+      { "value": "CHF", "label": "Swiss Franc", "active": true },
+      { "value": "CNY", "label": "Chinese Yuan", "active": true },
+      { "value": "INR", "label": "Indian Rupee", "active": true },
+      { "value": "BRL", "label": "Brazilian Real", "active": true },
+      { "value": "MXN", "label": "Mexican Peso", "active": true },
+      { "value": "SGD", "label": "Singapore Dollar", "active": true },
+      { "value": "HKD", "label": "Hong Kong Dollar", "active": true },
+      { "value": "KRW", "label": "South Korean Won", "active": true },
+      { "value": "SEK", "label": "Swedish Krona", "active": true },
+      { "value": "NOK", "label": "Norwegian Krone", "active": true },
+      { "value": "DKK", "label": "Danish Krone", "active": true },
+      { "value": "NZD", "label": "New Zealand Dollar", "active": true },
+      { "value": "ZAR", "label": "South African Rand", "active": true },
+      { "value": "AED", "label": "UAE Dirham", "active": true }
+    ],
+    "notes": "The available currency codes depend on the organization's enabled currencies. The list above shows commonly enabled currencies. The actual active values can be queried via: SELECT IsoCode, DecimalPlaces, IsActive FROM CurrencyType WHERE IsActive = true"
+  },
+  "boolean_fields": [
+    {
+      "field": "IsActive",
+      "values": [true, false],
+      "default": false,
+      "description": "Controls whether the price book entry is available for product selection. Both this field and Product2.IsActive and Pricebook2.IsActive must be true for the entry to be selectable."
+    },
+    {
+      "field": "UseStandardPrice",
+      "values": [true, false],
+      "default": false,
+      "description": "Controls whether a custom price book entry inherits pricing from the standard price book. Only applicable for custom price book entries. Always false for standard price book entries."
+    },
+    {
+      "field": "IsArchived",
+      "values": [true, false],
+      "default": false,
+      "read_only": true,
+      "description": "Indicates whether the entry is archived. Inherited from the parent Product2 record. Read-only."
+    },
+    {
+      "field": "IsDeleted",
+      "values": [true, false],
+      "default": false,
+      "read_only": true,
+      "description": "Indicates whether the record has been soft-deleted. System-managed. Read-only."
+    }
+  ]
+}

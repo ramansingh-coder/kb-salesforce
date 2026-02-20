@@ -1,0 +1,110 @@
+{
+  "description": "Sample Salesforce PricebookEntry records as returned by the Salesforce REST API. Includes entries from both the standard price book and a custom price book to illustrate typical response structure and field values.",
+  "records": [
+    {
+      "attributes": {
+        "type": "PricebookEntry",
+        "url": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV6YAK"
+      },
+      "Id": "01uRM000004GjV6YAK",
+      "Name": "GenWatt Diesel 1000kW",
+      "Pricebook2Id": "01sRM000001NkuBYAS",
+      "Product2Id": "01tRM000003FhLdYAK",
+      "UnitPrice": 19500.00,
+      "IsActive": true,
+      "UseStandardPrice": false,
+      "CreatedDate": "2025-06-15T10:30:00.000+0000",
+      "CreatedById": "005RM000002Hb1fYAC",
+      "LastModifiedDate": "2026-01-20T14:45:00.000+0000",
+      "LastModifiedById": "005RM000002Hb1fYAC",
+      "SystemModstamp": "2026-01-20T14:45:00.000+0000",
+      "ProductCode": "GC1060",
+      "IsDeleted": false,
+      "IsArchived": false
+    },
+    {
+      "attributes": {
+        "type": "PricebookEntry",
+        "url": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV7YAK"
+      },
+      "Id": "01uRM000004GjV7YAK",
+      "Name": "GenWatt Diesel 1000kW",
+      "Pricebook2Id": "01sRM000001NkuCYAS",
+      "Product2Id": "01tRM000003FhLdYAK",
+      "UnitPrice": 19500.00,
+      "IsActive": true,
+      "UseStandardPrice": true,
+      "CreatedDate": "2025-06-15T11:00:00.000+0000",
+      "CreatedById": "005RM000002Hb1fYAC",
+      "LastModifiedDate": "2026-01-20T14:45:00.000+0000",
+      "LastModifiedById": "005RM000002Hb1fYAC",
+      "SystemModstamp": "2026-01-20T14:45:00.000+0000",
+      "ProductCode": "GC1060",
+      "IsDeleted": false,
+      "IsArchived": false
+    },
+    {
+      "attributes": {
+        "type": "PricebookEntry",
+        "url": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV8YAK"
+      },
+      "Id": "01uRM000004GjV8YAK",
+      "Name": "SLA: Platinum Support",
+      "Pricebook2Id": "01sRM000001NkuBYAS",
+      "Product2Id": "01tRM000003FhLeYAK",
+      "UnitPrice": 7500.00,
+      "IsActive": true,
+      "UseStandardPrice": false,
+      "CreatedDate": "2025-07-01T08:15:00.000+0000",
+      "CreatedById": "005RM000002Hb1fYAC",
+      "LastModifiedDate": "2025-12-10T16:30:00.000+0000",
+      "LastModifiedById": "005RM000002Kp4mYAC",
+      "SystemModstamp": "2025-12-10T16:30:00.000+0000",
+      "ProductCode": "SLA-PLAT-001",
+      "IsDeleted": false,
+      "IsArchived": false
+    },
+    {
+      "attributes": {
+        "type": "PricebookEntry",
+        "url": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV9YAK"
+      },
+      "Id": "01uRM000004GjV9YAK",
+      "Name": "SLA: Platinum Support",
+      "Pricebook2Id": "01sRM000001NkuCYAS",
+      "Product2Id": "01tRM000003FhLeYAK",
+      "UnitPrice": 6750.00,
+      "IsActive": true,
+      "UseStandardPrice": false,
+      "CreatedDate": "2025-07-01T08:20:00.000+0000",
+      "CreatedById": "005RM000002Hb1fYAC",
+      "LastModifiedDate": "2025-12-10T16:30:00.000+0000",
+      "LastModifiedById": "005RM000002Kp4mYAC",
+      "SystemModstamp": "2025-12-10T16:30:00.000+0000",
+      "ProductCode": "SLA-PLAT-001",
+      "IsDeleted": false,
+      "IsArchived": false
+    },
+    {
+      "attributes": {
+        "type": "PricebookEntry",
+        "url": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjVAYA0"
+      },
+      "Id": "01uRM000004GjVAYA0",
+      "Name": "Installation Service - Enterprise",
+      "Pricebook2Id": "01sRM000001NkuBYAS",
+      "Product2Id": "01tRM000003FhLfYAK",
+      "UnitPrice": 0.00,
+      "IsActive": false,
+      "UseStandardPrice": false,
+      "CreatedDate": "2025-08-20T12:00:00.000+0000",
+      "CreatedById": "005RM000002Kp4mYAC",
+      "LastModifiedDate": "2026-02-01T09:00:00.000+0000",
+      "LastModifiedById": "005RM000002Kp4mYAC",
+      "SystemModstamp": "2026-02-01T09:00:00.000+0000",
+      "ProductCode": "INST-ENT-001",
+      "IsDeleted": false,
+      "IsArchived": false
+    }
+  ]
+}

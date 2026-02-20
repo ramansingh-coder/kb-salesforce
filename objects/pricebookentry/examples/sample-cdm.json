@@ -1,0 +1,70 @@
+{
+  "description": "Sample PricebookEntry records in Common Data Model (CDM) format using snake_case field naming. These correspond to the Salesforce records in sample-salesforce.json after field mapping and transformation.",
+  "records": [
+    {
+      "id": "01uRM000004GjV6YAK",
+      "name": "GenWatt Diesel 1000kW",
+      "price_book_id": "01sRM000001NkuBYAS",
+      "product_id": "01tRM000003FhLdYAK",
+      "unit_price": 19500.00,
+      "is_active": true,
+      "use_standard_price": false,
+      "product_code": "GC1060",
+      "is_archived": false,
+      "created_at": "2025-06-15T10:30:00.000Z",
+      "updated_at": "2026-01-20T14:45:00.000Z"
+    },
+    {
+      "id": "01uRM000004GjV7YAK",
+      "name": "GenWatt Diesel 1000kW",
+      "price_book_id": "01sRM000001NkuCYAS",
+      "product_id": "01tRM000003FhLdYAK",
+      "unit_price": 19500.00,
+      "is_active": true,
+      "use_standard_price": true,
+      "product_code": "GC1060",
+      "is_archived": false,
+      "created_at": "2025-06-15T11:00:00.000Z",
+      "updated_at": "2026-01-20T14:45:00.000Z"
+    },
+    {
+      "id": "01uRM000004GjV8YAK",
+      "name": "SLA: Platinum Support",
+      "price_book_id": "01sRM000001NkuBYAS",
+      "product_id": "01tRM000003FhLeYAK",
+      "unit_price": 7500.00,
+      "is_active": true,
+      "use_standard_price": false,
+      "product_code": "SLA-PLAT-001",
+      "is_archived": false,
+      "created_at": "2025-07-01T08:15:00.000Z",
+      "updated_at": "2025-12-10T16:30:00.000Z"
+    },
+    {
+      "id": "01uRM000004GjV9YAK",
+      "name": "SLA: Platinum Support",
+      "price_book_id": "01sRM000001NkuCYAS",
+      "product_id": "01tRM000003FhLeYAK",
+      "unit_price": 6750.00,
+      "is_active": true,
+      "use_standard_price": false,
+      "product_code": "SLA-PLAT-001",
+      "is_archived": false,
+      "created_at": "2025-07-01T08:20:00.000Z",
+      "updated_at": "2025-12-10T16:30:00.000Z"
+    },
+    {
+      "id": "01uRM000004GjVAYA0",
+      "name": "Installation Service - Enterprise",
+      "price_book_id": "01sRM000001NkuBYAS",
+      "product_id": "01tRM000003FhLfYAK",
+      "unit_price": 0.00,
+      "is_active": false,
+      "use_standard_price": false,
+      "product_code": "INST-ENT-001",
+      "is_archived": false,
+      "created_at": "2025-08-20T12:00:00.000Z",
+      "updated_at": "2026-02-01T09:00:00.000Z"
+    }
+  ]
+}

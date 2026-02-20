@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PricebookEntry",
+  "description": "Common Data Model schema for the Salesforce PricebookEntry object. Uses snake_case field naming conventions for cross-platform compatibility. PricebookEntry serves as the junction object between Product2 and Pricebook2, defining the price of a product within a specific price book.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the Price Book Entry record.",
+      "maxLength": 18,
+      "examples": ["01uHn00001ABcDEF"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Auto-populated name derived from the associated product's name. Read-only.",
+      "maxLength": 255,
+      "examples": ["GenWatt Diesel 1000kW"]
+    },
+    "price_book_id": {
+      "type": "string",
+      "description": "Identifier of the Price Book this entry belongs to. Required on create, not updateable.",
+      "maxLength": 18,
+      "examples": ["01s5e000001AbCdEF"]
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Identifier of the Product associated with this price book entry. Required on create, not updateable.",
+      "maxLength": 18,
+      "examples": ["01tHn00001XyZAbC"]
+    },
+    "unit_price": {
+      "type": "number",
+      "description": "List price of the product in this price book. Currency value with up to 2 decimal places. Must be non-negative.",
+      "minimum": 0,
+      "examples": [4999.99]
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Whether this price book entry is active and available for use on Opportunities, Quotes, and Orders.",
+      "default": false,
+      "examples": [true]
+    },
+    "use_standard_price": {
+      "type": "boolean",
+      "description": "Whether this custom price book entry inherits its price from the standard price book entry. Only applicable to custom price book entries.",
+      "default": false,
+      "examples": [false]
+    },
+    "product_code": {
+      "type": ["string", "null"],
+      "description": "Product code inherited from the associated Product record. Read-only.",
+      "maxLength": 255,
+      "examples": ["GC1060"]
+    },
+    "is_archived": {
+      "type": "boolean",
+      "description": "Whether this price book entry has been archived. Archived entries are retained for historical reference only.",
+      "default": false,
+      "examples": [false]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was created in ISO 8601 format.",
+      "examples": ["2026-01-15T09:30:00.000Z"]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was last modified in ISO 8601 format.",
+      "examples": ["2026-02-10T14:22:00.000Z"]
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "price_book_id",
+    "product_id",
+    "unit_price",
+    "is_active",
+    "use_standard_price",
+    "is_archived",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

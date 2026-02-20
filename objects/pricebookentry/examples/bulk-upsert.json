@@ -1,0 +1,187 @@
+{
+  "description": "Example bulk upsert operations for PricebookEntry records using the Salesforce Bulk API 2.0 and Composite API. Demonstrates patterns for efficiently managing price book entries at scale.",
+  "bulk_api_2": {
+    "title": "Bulk API 2.0: Upsert Price Book Entries by ID",
+    "description": "Upsert multiple PricebookEntry records using the Bulk API 2.0. Records with an existing Id are updated; records without Id are inserted. Since PricebookEntry has no standard external ID field, upsert by Id or a custom external ID is required.",
+    "step_1_create_job": {
+      "method": "POST",
+      "endpoint": "/services/data/v59.0/jobs/ingest",
+      "request_body": {
+        "object": "PricebookEntry",
+        "operation": "upsert",
+        "externalIdFieldName": "Id",
+        "contentType": "CSV",
+        "lineEnding": "LF"
+      },
+      "expected_response": {
+        "id": "750RM00000BsQx1YAF",
+        "operation": "upsert",
+        "object": "PricebookEntry",
+        "state": "Open",
+        "externalIdFieldName": "Id",
+        "contentType": "CSV",
+        "lineEnding": "LF"
+      }
+    },
+    "step_2_upload_csv": {
+      "method": "PUT",
+      "endpoint": "/services/data/v59.0/jobs/ingest/750RM00000BsQx1YAF/batches",
+      "content_type": "text/csv",
+      "csv_data": "Id,Pricebook2Id,Product2Id,UnitPrice,IsActive,UseStandardPrice\n,01sRM000001NkuBYAS,01tRM000003FhLjYAK,8500.00,true,false\n,01sRM000001NkuBYAS,01tRM000003FhLkYAK,3200.00,true,false\n01uRM000004GjV6YAK,,,21000.00,true,\n01uRM000004GjV8YAK,,,7750.00,true,\n01uRM000004GjVAYA0,,,0.00,true,",
+      "notes": "Rows without an Id are inserted (require Pricebook2Id, Product2Id, UnitPrice). Rows with an Id are updated (only updateable fields: UnitPrice, IsActive, UseStandardPrice). Leave non-applicable fields empty for updates."
+    },
+    "step_3_close_job": {
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/jobs/ingest/750RM00000BsQx1YAF",
+      "request_body": {
+        "state": "UploadComplete"
+      }
+    },
+    "step_4_check_status": {
+      "method": "GET",
+      "endpoint": "/services/data/v59.0/jobs/ingest/750RM00000BsQx1YAF",
+      "expected_response": {
+        "id": "750RM00000BsQx1YAF",
+        "operation": "upsert",
+        "object": "PricebookEntry",
+        "state": "JobComplete",
+        "numberRecordsProcessed": 5,
+        "numberRecordsFailed": 0,
+        "totalProcessingTime": 1250
+      }
+    }
+  },
+  "composite_api": {
+    "title": "Composite API: Create Standard and Custom Price Book Entries in Sequence",
+    "description": "Uses the Composite API to create a standard price book entry and then a custom price book entry for the same product in a single API call. This ensures the prerequisite order is maintained.",
+    "method": "POST",
+    "endpoint": "/services/data/v59.0/composite",
+    "request_body": {
+      "allOrNone": true,
+      "compositeRequest": [
+        {
+          "method": "POST",
+          "url": "/services/data/v59.0/sobjects/PricebookEntry",
+          "referenceId": "standardEntry",
+          "body": {
+            "Pricebook2Id": "01sRM000001NkuBYAS",
+            "Product2Id": "01tRM000003FhLlYAK",
+            "UnitPrice": 15000.00,
+            "IsActive": true
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/services/data/v59.0/sobjects/PricebookEntry",
+          "referenceId": "customEntry",
+          "body": {
+            "Pricebook2Id": "01sRM000001NkuCYAS",
+            "Product2Id": "01tRM000003FhLlYAK",
+            "UnitPrice": 13500.00,
+            "IsActive": true,
+            "UseStandardPrice": false
+          }
+        }
+      ]
+    },
+    "expected_response": {
+      "compositeResponse": [
+        {
+          "body": {
+            "id": "01uRM000004GjVGYA0",
+            "success": true,
+            "errors": []
+          },
+          "httpHeaders": {},
+          "httpStatusCode": 201,
+          "referenceId": "standardEntry"
+        },
+        {
+          "body": {
+            "id": "01uRM000004GjVHYA0",
+            "success": true,
+            "errors": []
+          },
+          "httpHeaders": {},
+          "httpStatusCode": 201,
+          "referenceId": "customEntry"
+        }
+      ]
+    },
+    "notes": "Using allOrNone: true ensures that if the custom price book entry fails (e.g., standard entry creation failed), the entire transaction is rolled back."
+  },
+  "sobject_collection": {
+    "title": "SObject Collection: Batch Update Prices",
+    "description": "Uses the SObject Collection API to update up to 200 PricebookEntry records in a single request. Ideal for batch price adjustments.",
+    "method": "PATCH",
+    "endpoint": "/services/data/v59.0/composite/sobjects",
+    "request_body": {
+      "allOrNone": false,
+      "records": [
+        {
+          "attributes": { "type": "PricebookEntry" },
+          "id": "01uRM000004GjV6YAK",
+          "UnitPrice": 21000.00,
+          "IsActive": true
+        },
+        {
+          "attributes": { "type": "PricebookEntry" },
+          "id": "01uRM000004GjV8YAK",
+          "UnitPrice": 7750.00,
+          "IsActive": true
+        },
+        {
+          "attributes": { "type": "PricebookEntry" },
+          "id": "01uRM000004GjV9YAK",
+          "UnitPrice": 6975.00,
+          "IsActive": true
+        },
+        {
+          "attributes": { "type": "PricebookEntry" },
+          "id": "01uRM000004GjVAYA0",
+          "UnitPrice": 250.00,
+          "IsActive": true
+        }
+      ]
+    },
+    "expected_response": [
+      { "id": "01uRM000004GjV6YAK", "success": true, "errors": [] },
+      { "id": "01uRM000004GjV8YAK", "success": true, "errors": [] },
+      { "id": "01uRM000004GjV9YAK", "success": true, "errors": [] },
+      { "id": "01uRM000004GjVAYA0", "success": true, "errors": [] }
+    ],
+    "notes": "SObject Collection supports up to 200 records per request. For larger datasets, use the Bulk API 2.0 instead. Setting allOrNone to false allows partial success."
+  },
+  "integration_pattern": {
+    "title": "Recommended Bulk Sync Pattern",
+    "description": "Step-by-step pattern for syncing price book entries from an external system.",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Query existing entries",
+        "soql": "SELECT Id, Pricebook2Id, Product2Id, UnitPrice, IsActive, UseStandardPrice FROM PricebookEntry WHERE Pricebook2Id IN ('01sRM000001NkuBYAS', '01sRM000001NkuCYAS') AND IsDeleted = false",
+        "purpose": "Build a lookup map of existing Product2Id + Pricebook2Id combinations to determine insert vs. update."
+      },
+      {
+        "step": 2,
+        "action": "Separate inserts from updates",
+        "purpose": "New combinations go to the insert batch (include Pricebook2Id, Product2Id, UnitPrice). Existing combinations go to the update batch (include only Id, UnitPrice, IsActive)."
+      },
+      {
+        "step": 3,
+        "action": "Process standard price book inserts first",
+        "purpose": "Ensure standard price book entries exist before creating custom price book entries."
+      },
+      {
+        "step": 4,
+        "action": "Process custom price book inserts",
+        "purpose": "Create custom price book entries after standard entries are confirmed."
+      },
+      {
+        "step": 5,
+        "action": "Process all updates",
+        "purpose": "Update existing entries with new prices and active status. Order does not matter for updates."
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "source": "salesforce",
+  "target": "common-data-model",
+  "object": "PricebookEntry",
+  "version": "1.0",
+  "description": "Mapping from Salesforce PricebookEntry API field names to Common Data Model (snake_case). Used when reading PricebookEntry records from Salesforce and transforming them into the standardized CDM format.",
+  "mappings": [
+    {
+      "source_field": "Id",
+      "target_field": "id",
+      "source_type": "id",
+      "target_type": "string",
+      "required": true,
+      "notes": "18-character Salesforce ID. Always present on query results."
+    },
+    {
+      "source_field": "Name",
+      "target_field": "name",
+      "source_type": "string",
+      "target_type": "string",
+      "required": true,
+      "notes": "Auto-populated from Product2.Name. Always present and non-null."
+    },
+    {
+      "source_field": "Pricebook2Id",
+      "target_field": "price_book_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": true,
+      "notes": "18-character Salesforce ID referencing the Pricebook2 object. Always present and non-null."
+    },
+    {
+      "source_field": "Product2Id",
+      "target_field": "product_id",
+      "source_type": "reference",
+      "target_type": "string",
+      "required": true,
+      "notes": "18-character Salesforce ID referencing the Product2 object. Always present and non-null."
+    },
+    {
+      "source_field": "UnitPrice",
+      "target_field": "unit_price",
+      "source_type": "currency",
+      "target_type": "number",
+      "required": true,
+      "transform": "Salesforce currency value to number with up to 2 decimal places",
+      "notes": "Always present and non-null. In multi-currency orgs, this is in the price book's currency."
+    },
+    {
+      "source_field": "IsActive",
+      "target_field": "is_active",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "required": true,
+      "notes": "Always present. Indicates whether the price book entry is active."
+    },
+    {
+      "source_field": "UseStandardPrice",
+      "target_field": "use_standard_price",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "required": true,
+      "notes": "Always present. True only for custom price book entries that inherit the standard price."
+    },
+    {
+      "source_field": "ProductCode",
+      "target_field": "product_code",
+      "source_type": "string",
+      "target_type": "string",
+      "required": false,
+      "notes": "May be null if Product2.ProductCode is not set. Inherited read-only field."
+    },
+    {
+      "source_field": "IsArchived",
+      "target_field": "is_archived",
+      "source_type": "boolean",
+      "target_type": "boolean",
+      "required": true,
+      "notes": "Always present. Reflects the archived status from the parent Product2."
+    },
+    {
+      "source_field": "CreatedDate",
+      "target_field": "created_at",
+      "source_type": "datetime",
+      "target_type": "datetime",
+      "required": true,
+      "transform": "Salesforce datetime to ISO 8601 string",
+      "notes": "Always present. Convert from Salesforce datetime format to ISO 8601 (e.g., '2026-01-15T09:30:00.000Z')."
+    },
+    {
+      "source_field": "LastModifiedDate",
+      "target_field": "updated_at",
+      "source_type": "datetime",
+      "target_type": "datetime",
+      "required": true,
+      "transform": "Salesforce datetime to ISO 8601 string",
+      "notes": "Always present. Convert from Salesforce datetime format to ISO 8601."
+    }
+  ]
+}

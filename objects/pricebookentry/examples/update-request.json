@@ -1,0 +1,114 @@
+{
+  "description": "Example update requests for PricebookEntry records via the Salesforce REST API. Demonstrates updating price, active status, and UseStandardPrice. Note that Product2Id and Pricebook2Id cannot be updated after creation.",
+  "examples": [
+    {
+      "title": "Update Unit Price",
+      "description": "Updates the list price for an existing price book entry. This is the most common update operation.",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV6YAK",
+      "request_body": {
+        "UnitPrice": 21000.00
+      },
+      "expected_response_code": 204,
+      "notes": "Returns HTTP 204 No Content on success. UnitPrice can only be updated if UseStandardPrice is false."
+    },
+    {
+      "title": "Activate a Price Book Entry",
+      "description": "Activates a previously inactive price book entry, making it available for use on Opportunities, Quotes, and Orders.",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjVAYA0",
+      "request_body": {
+        "IsActive": true
+      },
+      "expected_response_code": 204,
+      "notes": "The parent Product2 and Pricebook2 must also be active for the entry to be selectable."
+    },
+    {
+      "title": "Deactivate a Price Book Entry",
+      "description": "Deactivates a price book entry. Existing line items referencing this entry are not affected, but the entry can no longer be selected for new line items.",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV8YAK",
+      "request_body": {
+        "IsActive": false
+      },
+      "expected_response_code": 204,
+      "notes": "Deactivation is preferred over deletion when line items may reference this entry."
+    },
+    {
+      "title": "Enable Standard Price Inheritance",
+      "description": "Switches a custom price book entry to inherit its price from the standard price book entry. The UnitPrice becomes read-only and mirrors the standard price.",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV9YAK",
+      "request_body": {
+        "UseStandardPrice": true
+      },
+      "expected_response_code": 204,
+      "notes": "After this update, the UnitPrice will automatically sync with the standard price book entry. Only applicable to custom price book entries."
+    },
+    {
+      "title": "Disable Standard Price Inheritance and Set Custom Price",
+      "description": "Switches a custom price book entry from inheriting the standard price to using an independent custom price.",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV7YAK",
+      "request_body": {
+        "UseStandardPrice": false,
+        "UnitPrice": 17500.00
+      },
+      "expected_response_code": 204,
+      "notes": "When switching from UseStandardPrice=true to false, you should also set the new UnitPrice in the same request."
+    },
+    {
+      "title": "Update Multiple Fields",
+      "description": "Updates both the price and active status in a single request.",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV6YAK",
+      "request_body": {
+        "UnitPrice": 22000.00,
+        "IsActive": true
+      },
+      "expected_response_code": 204,
+      "notes": "Multiple updateable fields can be modified in a single PATCH request."
+    }
+  ],
+  "common_errors": [
+    {
+      "scenario": "Attempting to update Product2Id (immutable field)",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV6YAK",
+      "request_body": {
+        "Product2Id": "01tRM000003NewProdYAK"
+      },
+      "error_response": {
+        "message": "Unable to create/update fields: Product2Id. Please check the security settings of this field and verify that it is read/write for your profile or permission set.",
+        "errorCode": "INVALID_FIELD_FOR_INSERT_UPDATE",
+        "fields": ["Product2Id"]
+      }
+    },
+    {
+      "scenario": "Attempting to update Pricebook2Id (immutable field)",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV6YAK",
+      "request_body": {
+        "Pricebook2Id": "01sRM000001NewPbYAK"
+      },
+      "error_response": {
+        "message": "Unable to create/update fields: Pricebook2Id. Please check the security settings of this field and verify that it is read/write for your profile or permission set.",
+        "errorCode": "INVALID_FIELD_FOR_INSERT_UPDATE",
+        "fields": ["Pricebook2Id"]
+      }
+    },
+    {
+      "scenario": "Attempting to update UnitPrice when UseStandardPrice is true",
+      "method": "PATCH",
+      "endpoint": "/services/data/v59.0/sobjects/PricebookEntry/01uRM000004GjV7YAK",
+      "request_body": {
+        "UnitPrice": 18000.00
+      },
+      "error_response": {
+        "message": "UnitPrice cannot be modified when UseStandardPrice is true.",
+        "errorCode": "FIELD_INTEGRITY_EXCEPTION",
+        "fields": ["UnitPrice"]
+      }
+    }
+  ]
+}
